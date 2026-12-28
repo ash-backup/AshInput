@@ -1,0 +1,28 @@
+{
+  "continuous_keys": 107086,
+  "counts": {
+    "direct_rows": 33242,
+    "expanded_rows": 107656,
+    "indexed_characters": 38664,
+    "intermediate_ids": 10487,
+    "without_candidate_reading": 32879,
+    "without_readable_signature": 3208,
+    "without_usable_decomposition": 0
+  },
+  "index_sha256": "bc8d443301238238c04c7120f484e71762e0e5ce21487a1f0eddee7be0c86abb",
+  "max_component_expansions": 4,
+  "max_components": 8,
+  "rows": 140898,
+  "skipped_unclear_repetition_relations": {
+    "r/a": 1,
+    "rsq": 1
+  },
+  "source_kmandarin_characters": 44348,
+  "source_relations": 85238,
+  "source_sha256": {
+    "LICENSE-Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "LICENSE-Unicode.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+    "source/Unihan.zip": "f7a48b2b545acfaa77b2d607ae28747404ce02baefee16396c5d2d7a8ef34b5e",
+    "source/cjk-decomp.txt": "5accf5661dd509d4bc5966afaeb7f763231a39f23b00acda89d6c040740b8ab6"
+  }
+}

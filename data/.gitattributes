@@ -1,0 +1,6 @@
+lexicon.tsv text eol=lf
+cedict.zip binary
+SUBTLEX-CH.zip binary
+rime-pinyin-simp.dict.yaml -text
+Apache-2.0.txt -text
+CC-BY-SA-4.0.txt -text

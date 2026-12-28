@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ash输入法设置</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="dictionary.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <aside id="sidebar" aria-label="设置导航" inert></aside>
+    <main id="content" aria-label="设置内容" tabindex="-1">
+      <h1>Ash输入法设置</h1>
+      <p role="status">正在读取账号设置…</p>
+    </main>
+    <dialog id="popup" aria-labelledby="dialog-title"></dialog>
+    <div id="preview-status" class="visually-hidden" role="status" aria-atomic="true"></div>
+    <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

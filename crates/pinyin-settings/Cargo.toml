@@ -1,0 +1,26 @@
+[package]
+name = "pinyin-settings"
+version.workspace = true
+license.workspace = true
+edition = "2021"
+rust-version = "1.89"
+
+[dependencies]
+pinyin-profiles = { path = "../pinyin-profiles" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+uuid = { version = "1", features = ["serde", "v4"] }
+
+[target.'cfg(windows)'.dependencies]
+tao = { version = "0.34", default-features = false, features = ["rwh_06"] }
+windows = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_Registry",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+wry = { version = "0.53.5", default-features = false, features = ["protocol"] }
