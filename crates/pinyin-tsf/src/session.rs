@@ -293,6 +293,7 @@ impl Session {
         Settings {
             english: data.input.english,
             western_punctuation: data.input.western_punctuation,
+            punctuation_follows_language: data.input.punctuation_follows_language,
             traditional: data.input.traditional,
             full_width: false,
             learning: data.input.learning,

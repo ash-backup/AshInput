@@ -13,6 +13,7 @@ pub type FrequencySnapshot = std::collections::BTreeMap<String, i32>;
 pub struct Settings {
     pub english: bool,
     pub western_punctuation: bool,
+    pub punctuation_follows_language: bool,
     pub traditional: bool,
     pub learning: bool,
     pub associations: bool,
@@ -72,11 +73,14 @@ impl Engine {
 
 `load_default()` 使用编译时嵌入的仓库 `data/lexicon.tsv`，运行时无需工作目录或网络。更新内置词库后需要重新编译。也可用 `from_tsv` 载入 UTF-8 内容，每行依次为拼音、简体、繁体、i32 权重，以 Tab 分隔，无表头。可直接用 `new` 注入小词库。调用 `new_session()` 共享只读索引，设置恢复默认，词频和组合均为空。
 
+`load_default()` 和 `load_with_entries()` 在建索引前通过 zhhz 内置的 OpenCC 台湾正体规则（`s2tw`）统一内置词和账号词的繁体列。按整词转换可区分「後」与「皇后」，保留「發」「髮」等不同候选。简体列、原始权重和账号词频键保持不变。直接用 `new` 或 `from_tsv` 注入的词库沿用调用方提供的字形。
+
 账号正式词库可用 `user_words.iter().map(Entry::from).collect()` 转为词条，再调用 `Engine::load_with_entries(extra)` 合并建索引。以简体词和归一化拼音为键，账号词条覆盖同键内置词条，采用账号设置的权重。正式词保存或调权后，宿主使用最新列表重建会话并恢复账号设置和词频快照。仅在词库完全相同的输入上下文之间使用 `new_session()`。将 `InputSettings` 的五个同名开关复制到 `Settings`，匹配选项取 `InputSettings::match_options()`，词频可直接用 `ProfileData::frequencies` 恢复。
 
 ## 按键与上屏
 
-- 每次调用 `handle_key` 后用返回的 `preedit` 整体替换旧视图。仅将 `Some` 中的字符串上屏一次。`handled == false` 时把原键交还宿主，此时没有提交，候选仍可能需要关闭。英文模式下字母和数字直通，标点模式独立生效。
+- 每次调用 `handle_key` 后用返回的 `preedit` 整体替换旧视图。仅将 `Some` 中的字符串上屏一次。`handled == false` 时把原键交还宿主，此时没有提交，候选仍可能需要关闭。英文模式下字母和数字直通。
+- `punctuation_follows_language` 默认为 `true`。`ToggleLanguage` 切到英文时使用英文标点，切回中文时使用中文标点。设为 `false` 时保留当前标点。两种设置下均可用 `TogglePunctuation` 手动切换标点。
 - 拼音输入保留原串，支持字母、ü 和音节分隔符。候选的 `entry.pinyin` 提供标准拼写，`entry.simplified` 为完整简体词频键。`text` 是当前字形的实际待上屏文本。数字 1–9 对应下标 0–8，点击用 `Select(下标)`。越界点击忽略。
 - 中文模式有完整英文命中时，与覆盖整个输入的准确拼音候选按词频权重排序，中文权重包含账号的学习增量。同分时中文在前。中文简拼、音节补全、模糊音和逐音节候选随后，中文纠错再后，英文纠错排在列表末尾。不完整拼音占满候选时，至少两项的列表为最匹配的英文纠错保留一个末位。
 - 空格选择第一项，无匹配时提交原串。回车提交原串。退格删末字符，Esc 取消。切换英文前提交未完成的原串。直接用 `set_settings` 改变语言会取消组合。切换标点不改变输入语言，切换简繁立即刷新候选。

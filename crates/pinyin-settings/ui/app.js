@@ -364,6 +364,7 @@
     return versionInfo() + group("默认输入状态",
       row("中英文", "新输入会话使用的语言", binary("english", "默认中英文", "中文", "英文")) +
       row("标点", "可通过快捷键独立切换", binary("western_punctuation", "默认标点", "中文标点", "英文标点")) +
+      toggle("punctuation_follows_language", "标点跟随输入模式", "切换中英文输入时，同步切换中英文标点。") +
       row("字形", "中文候选和上屏文字的字形", binary("traditional", "默认字形", "简体", "繁体")) +
       toggle("mode_indicator", "模式提示", "切换语言、标点或字形时显示当前状态。") +
       toggle("show_status_window", "输入状态浮窗", "显示可切换中英文和打开设置的浮窗。")) +
@@ -795,7 +796,7 @@
     const account = current();
     const target = page;
     const reset = {
-      general: ["input", { english: false, western_punctuation: false, traditional: false, mode_indicator: true, show_status_window: true }],
+      general: ["input", { english: false, western_punctuation: false, punctuation_follows_language: true, traditional: false, mode_indicator: true, show_status_window: true }],
       edit: ["input", { correction: false, associations: true, learning: true, fuzzy_enabled: false, fuzzy_retroflex: true, fuzzy_n_l: false, fuzzy_nasal_finals: false }],
       look: ["appearance", defaultAppearance],
       keys: ["shortcuts", defaultShortcuts],
@@ -908,7 +909,7 @@
       body = `<p>每个本地账号分别保存输入设置、快捷键、词库和词频。</p>${field("account-name", "账号名称", name)}`;
       focus = "#account-name";
     } else if (step === 1) {
-      body = `<div class="box">${row("默认语言", "初始标点随语言设置，之后可独立切换。",
+      body = `<div class="box">${row("默认语言", input.punctuation_follows_language ? "初始标点随语言设置，之后可独立切换。" : "更改语言时保留当前标点设置。",
         segment("draft/english", [[false, "中文"], [true, "英文"]], input.english, "默认语言"))}
         ${row("默认字形", "", segment("draft/traditional", [[false, "简体"], [true, "繁体"]], input.traditional, "默认字形"))}
         ${row("收集临时词", "临时词经你确认后才加入用户词库。", btn(`draft/collect_temporary_words/${!input.collect_temporary_words}`,
@@ -973,7 +974,7 @@
   function setDraft(groupName, key, value, focusOn) {
     const target = wizard[groupName];
     const parsed = typeof target[key] === "boolean" ? value === "true" : value;
-    if (key === "english" && target.english !== parsed) target.western_punctuation = parsed;
+    if (key === "english" && target.punctuation_follows_language && target.english !== parsed) target.western_punctuation = parsed;
     target[key] = parsed;
     drawWizard();
     const action = key === "collect_temporary_words" ? `draft/${key}/${!parsed}` : focusOn;
@@ -1034,6 +1035,9 @@
       case "preview-mode": {
         const input = model().input;
         previewModes[key] = !(previewModes[key] ?? input[key]);
+        if (key === "english" && input.punctuation_follows_language) {
+          previewModes.western_punctuation = previewModes.english;
+        }
         render();
         break;
       }

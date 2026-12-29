@@ -20,6 +20,8 @@ pub type FrequencySnapshot = BTreeMap<String, i32>;
 pub struct Settings {
     pub english: bool,
     pub western_punctuation: bool,
+    #[serde(default = "Settings::default_true")]
+    pub punctuation_follows_language: bool,
     pub traditional: bool,
     #[serde(default)]
     pub full_width: bool,
@@ -36,6 +38,7 @@ impl Default for Settings {
         Self {
             english: false,
             western_punctuation: false,
+            punctuation_follows_language: Self::default_true(),
             traditional: false,
             full_width: false,
             learning: true,
@@ -47,6 +50,10 @@ impl Default for Settings {
 }
 
 impl Settings {
+    fn default_true() -> bool {
+        true
+    }
+
     pub fn apply_width(&self, ch: char) -> char {
         if !self.full_width {
             return ch;
@@ -579,6 +586,9 @@ impl Engine {
         let commit = match key {
             ToggleLanguage => {
                 self.settings.english = !self.settings.english;
+                if self.settings.punctuation_follows_language {
+                    self.settings.western_punctuation = self.settings.english;
+                }
                 if rare {
                     self.clear();
                     None

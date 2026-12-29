@@ -127,12 +127,14 @@ pub struct AccountId(Uuid);
 pub struct InputSettings {
     pub english: bool,
     pub western_punctuation: bool,
+    #[serde(default = "InputSettings::default_true")]
+    pub punctuation_follows_language: bool,
     pub traditional: bool,
     pub learning: bool,
     pub associations: bool,
     pub correction: bool,
     pub mode_indicator: bool,
-    #[serde(default = "InputSettings::default_show_status_window")]
+    #[serde(default = "InputSettings::default_true")]
     pub show_status_window: bool,
     pub collect_temporary_words: bool,
     pub fuzzy_enabled: bool,
@@ -146,12 +148,13 @@ impl Default for InputSettings {
         Self {
             english: false,
             western_punctuation: false,
+            punctuation_follows_language: Self::default_true(),
             traditional: false,
             learning: true,
             associations: true,
             correction: false,
             mode_indicator: true,
-            show_status_window: Self::default_show_status_window(),
+            show_status_window: Self::default_true(),
             collect_temporary_words: true,
             fuzzy_enabled: false,
             fuzzy_retroflex: true,
@@ -162,7 +165,7 @@ impl Default for InputSettings {
 }
 
 impl InputSettings {
-    fn default_show_status_window() -> bool {
+    fn default_true() -> bool {
         true
     }
 
@@ -1285,7 +1288,7 @@ mod tests {
     }
 
     #[test]
-    fn status_window_defaults_on_for_legacy_accounts_and_exports() {
+    fn missing_options_default_on_for_legacy_accounts_and_exports() {
         let directory = TempDir::new();
         let store = directory.open();
         let id = store.snapshot().unwrap().current;
@@ -1294,24 +1297,27 @@ mod tests {
             Ok(())
         }).unwrap();
 
-        let remove_status_window = |input: &mut serde_json::Value| {
+        let remove_new_options = |input: &mut serde_json::Value| {
             assert!(input.as_object_mut().unwrap().remove("show_status_window").is_some());
+            assert!(input.as_object_mut().unwrap().remove("punctuation_follows_language").is_some());
         };
         let bytes = store.export_account(id, ExportSections::default()).unwrap();
         let mut export: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
-        remove_status_window(&mut export["settings"]["input"]);
+        remove_new_options(&mut export["settings"]["input"]);
         let preview = ProfileStore::preview_import(&serde_json::to_vec(&export).unwrap()).unwrap();
         assert!(preview.data.input.show_status_window);
+        assert!(preview.data.input.punctuation_follows_language);
         assert!(!preview.data.input.mode_indicator);
 
         let slot = directory.0.join(SLOTS[store.load().unwrap().unwrap().slot]);
         let mut state: serde_json::Value = serde_json::from_slice(&fs::read(&slot).unwrap()).unwrap();
-        remove_status_window(&mut state["accounts"][0]["data"]["input"]);
+        remove_new_options(&mut state["accounts"][0]["data"]["input"]);
         fs::write(slot, serde_json::to_vec(&state).unwrap()).unwrap();
         let snapshot = directory.open().snapshot().unwrap();
         assert!(!snapshot.recovered_from_backup);
         let input = &snapshot.account(id).unwrap().data.input;
         assert!(input.show_status_window);
+        assert!(input.punctuation_follows_language);
         assert!(!input.mode_indicator);
     }
 

@@ -36,7 +36,6 @@ fn full_width_applies_to_literal_input_without_changing_pinyin_or_chinese_punctu
     assert_eq!(engine.handle_key(Enter).commit.as_deref(), Some("ｎｉｈａｏ"));
 
     engine.handle_key(ToggleLanguage);
-    engine.handle_key(TogglePunctuation);
     assert_eq!(engine.handle_key(Char('A')).commit.as_deref(), Some("Ａ"));
     assert_eq!(engine.handle_key(Char('.')).commit.as_deref(), Some("．"));
     assert_eq!(engine.handle_key(InsertSymbol("!".into())).commit.as_deref(), Some("!"));
@@ -430,8 +429,23 @@ fn new_input_and_symbols_dismiss_suggestions_without_selecting_them() {
 }
 
 #[test]
+fn punctuation_follows_the_target_language_by_default() {
+    let mut engine = session();
+    engine.handle_key(ToggleLanguage);
+    commits(&mut engine, Char('.'), ".");
+    engine.handle_key(ToggleLanguage);
+    commits(&mut engine, Char('.'), "。");
+    engine.handle_key(TogglePunctuation);
+    engine.handle_key(ToggleLanguage);
+    commits(&mut engine, Char('.'), ".");
+}
+
+#[test]
 fn language_and_punctuation_switch_independently() {
     let mut engine = session();
+    let mut settings = engine.settings().clone();
+    settings.punctuation_follows_language = false;
+    engine.set_settings(settings);
     engine.handle_key(ToggleLanguage);
     for ch in ['A', 'y', '2', ' '] {
         let result = engine.handle_key(Char(ch));

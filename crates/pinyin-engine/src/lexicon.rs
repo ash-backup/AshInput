@@ -2,6 +2,7 @@ use crate::{Engine, EnglishLexicon, Entry};
 use pinyin_matcher::Matcher;
 use std::io;
 use std::sync::Arc;
+use zhhz::{Config, Converter};
 
 impl Engine {
     pub fn load_default() -> io::Result<Self> {
@@ -9,8 +10,14 @@ impl Engine {
     }
 
     /// Build an account-specific index without changing the built-in lexicon.
-    pub fn load_with_entries(extra: Vec<Entry>) -> io::Result<Self> {
-        let entries = Self::parse_tsv(include_str!("../../../data/lexicon.tsv"))?;
+    pub fn load_with_entries(mut extra: Vec<Entry>) -> io::Result<Self> {
+        let mut entries = Self::parse_tsv(include_str!("../../../data/lexicon.tsv"))?;
+        // Normalize before indexing so ranking, composition and associations
+        // all deduplicate the same display forms. Keep the original learning key.
+        let converter = Converter::new(Config::S2tw);
+        for entry in entries.iter_mut().chain(&mut extra) {
+            entry.traditional = converter.convert(entry.text(true));
+        }
         Ok(Self::with_matcher(
             Arc::new(Matcher::with_overrides(entries, extra)),
             Some(EnglishLexicon::bundled()),

@@ -946,6 +946,9 @@ fn msctf_status_window_syncs_click_shortcut_and_language_bar() -> Result<()> {
         assert!(!focus.input(InputKey::Engine(KeyEvent::Char('a')), Mode::Key));
         assert_eq!(text.value(), "ni'hao");
 
+        assert!(frame().modes.western_punctuation);
+        assert!(frame().action(UiAction::TogglePunctuation));
+        assert!(pump_until(|| !frame().modes.western_punctuation));
         assert!(frame().action(UiAction::TogglePunctuation));
         assert!(pump_until(|| frame().modes.western_punctuation));
         assert!(frame().action(UiAction::ToggleScript));
@@ -961,13 +964,18 @@ fn msctf_status_window_syncs_click_shortcut_and_language_bar() -> Result<()> {
         assert!(focus.input(KeyDispatch::key_down(VK_W, 0, &keyboard, false, false).unwrap(), Mode::Key));
         assert!(!frame().modes.full_width);
 
-        store.update_profile(account, |data| { data.input.show_status_window = false; Ok(()) }).unwrap();
+        store.update_profile(account, |data| {
+            data.input.punctuation_follows_language = false;
+            data.input.show_status_window = false;
+            Ok(())
+        }).unwrap();
         let hidden = frame();
         hidden.refresh();
         assert!(pump_until(|| window.2.borrow().is_none()));
         assert!(!hidden.action(UiAction::ToggleLanguage));
         owner.shell_click(Click::Toggle(POINT::default()), Anchor::at_pointer()).unwrap();
         assert!(pump_until(|| window.1.borrow().as_ref().is_some_and(|notice| notice.starts_with("中文"))));
+        assert!(focus.session.borrow().as_ref().unwrap().input.modes().1);
         window.1.take();
         text.layout_unavailable.set(true);
         owner.shell_click(Click::Toggle(POINT::default()), Anchor::at_pointer()).unwrap();

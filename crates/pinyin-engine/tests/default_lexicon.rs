@@ -44,6 +44,58 @@ fn fresh_account_ranks_common_words_and_matches_whole_phrases() {
 }
 
 #[test]
+fn traditional_forms_are_normalized_before_ranking_and_learning() {
+    let mut engine = Engine::load_with_entries(vec![Entry {
+        pinyin: "shi".into(),
+        simplified: "时".into(),
+        traditional: "时".into(),
+        weight: 40,
+    }])
+    .unwrap();
+    let mut settings = engine.settings().clone();
+    settings.candidate_limit = usize::MAX;
+    settings.traditional = true;
+    engine.set_settings(settings);
+    for (raw, simplified, traditional) in [
+        ("hou", "后", "後"),
+        ("li", "里", "裡"),
+        ("yun", "云", "雲"),
+        ("shi", "时", "時"),
+        ("taiwan", "台湾", "臺灣"),
+    ] {
+        let view = type_pinyin(&mut engine, raw);
+        let forms: Vec<_> = view
+            .candidates
+            .iter()
+            .filter(|item| item.entry.simplified == simplified)
+            .map(|item| item.text.as_str())
+            .collect();
+        assert_eq!(forms, [traditional], "{raw}");
+        engine.handle_key(KeyEvent::Escape);
+    }
+    for (raw, expected) in [
+        ("huanghou", "皇后"),
+        ("gongli", "公里"),
+        ("toufa", "頭髮"),
+        ("fazhan", "發展"),
+    ] {
+        assert_eq!(type_pinyin(&mut engine, raw).candidates[0].text, expected);
+        engine.handle_key(KeyEvent::Escape);
+    }
+    assert_eq!(type_pinyin(&mut engine, "shi").candidates[0].text, "是");
+    engine.adjust_frequency("时", 20);
+    assert_eq!(engine.preedit().candidates[0].text, "時");
+    assert_eq!(
+        engine.handle_key(KeyEvent::Space).commit.as_deref(),
+        Some("時")
+    );
+    assert_eq!(engine.frequency_snapshot()["时"], 21);
+    assert!(!engine.frequency_snapshot().contains_key("時"));
+    engine.handle_key(KeyEvent::ToggleScript);
+    assert_eq!(type_pinyin(&mut engine, "shi").candidates[0].text, "时");
+}
+
+#[test]
 fn bundled_lexicon_keeps_whole_phrases_and_ambiguous_splits_selectable() {
     let mut engine = Engine::load_default().unwrap();
     let mut settings = engine.settings().clone();

@@ -11,7 +11,7 @@ const browserCandidates = [
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
 ].filter(Boolean);
 const input = {
-  english: false, western_punctuation: false, traditional: false, learning: true,
+  english: false, western_punctuation: false, punctuation_follows_language: true, traditional: false, learning: true,
   associations: true, correction: false, mode_indicator: true, show_status_window: true, collect_temporary_words: true,
   fuzzy_enabled: false, fuzzy_retroflex: true, fuzzy_n_l: false, fuzzy_nasal_finals: false,
 };
@@ -820,20 +820,27 @@ async function verifyCandidateShortcuts(page, t, narrow) {
     await t.saved("settings.input");
     assert.equal(await statusWindow.isChecked(), false);
     assert.deepEqual((await inputWrites()).at(-1), { account_id: "personal", patch: { show_status_window: false } });
+    const follow = page.getByRole("switch", { name: "标点跟随输入模式" });
+    assert.equal(await follow.isChecked(), true);
+    await follow.click();
+    await t.saved("settings.input");
+    assert.deepEqual((await inputWrites()).at(-1), { account_id: "personal", patch: { punctuation_follows_language: false } });
     for (const [id, checked] of [["work", true], ["personal", false]]) {
       await t.click("picker");
       await t.click(`switch/${id}`);
       await page.getByRole("dialog").waitFor({ state: "hidden" });
       assert.equal((await t.state()).current, id);
       assert.equal(await statusWindow.isChecked(), checked);
+      assert.equal(await follow.isChecked(), checked);
     }
     await t.click("reset");
     await t.click("submit", "#popup");
     await page.getByRole("dialog").waitFor({ state: "hidden" });
     assert.equal(await statusWindow.isChecked(), true);
+    assert.equal(await follow.isChecked(), true);
     assert.deepEqual((await inputWrites()).at(-1), {
       account_id: "personal",
-      patch: { english: false, western_punctuation: false, traditional: false, mode_indicator: true, show_status_window: true },
+      patch: { english: false, western_punctuation: false, punctuation_follows_language: true, traditional: false, mode_indicator: true, show_status_window: true },
     });
     console.log("通过：输入状态浮窗默认开启、账号隔离和恢复默认");
     await t.click("set/input/traditional/true");
@@ -846,6 +853,8 @@ async function verifyCandidateShortcuts(page, t, narrow) {
     await t.click("page/look");
     assert.match(await page.locator(".candidate").innerText(), /春風/);
     const writesBeforePreview = await t.count("settings.input");
+    await t.click("preview-mode/english");
+    assert.equal(await page.locator('[data-action="preview-mode/western_punctuation"]').innerText(), ". ,");
     await t.click("preview-mode/traditional");
     assert.match(await page.locator(".candidate").innerText(), /春风/);
     assert.equal(await t.count("settings.input"), writesBeforePreview);
