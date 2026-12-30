@@ -1013,8 +1013,48 @@ fn msctf_status_window_opens_rare_mode_and_inserts_symbols() -> Result<()> {
 }
 
 #[test]
+fn msctf_modes_follow_focus_before_first_keystroke() -> Result<()> {
+    with_profile_host_in_thread(|focus, _, window, store, tid| unsafe {
+        let owner = focus.owner.upgrade().unwrap();
+        owner.status_test_host.set(Some(HWND(1_usize as _)));
+        let original = owner.manager.GetFocus().unwrap();
+        let (other, _text) = document(&owner.manager, tid).unwrap();
+        let documents: ITfThreadMgrEventSink = owner.subscribe().unwrap().cast().unwrap();
+        focus.layout(true);
+        assert!(pump_until(|| window.2.borrow().is_some()));
+        let frame = || window.2.borrow().as_ref().unwrap().clone();
+        assert!(frame().action(UiAction::ToggleScript));
+        assert!(pump_until(|| frame().modes.traditional));
+
+        owner.manager.SetFocus(&other).unwrap();
+        documents.OnSetFocus(&other, &original).unwrap();
+        let search = owner.for_context(&other.GetTop().unwrap()).unwrap();
+        assert!(pump_until(|| window.2.borrow().as_ref().is_some_and(|f| f.modes.traditional)));
+        assert!(search.session.borrow().is_none());
+        type_pinyin(&search, "zhongguo");
+        assert!(candidate_index(&search, "中國").is_some());
+        assert!(search.input(InputKey::Engine(KeyEvent::Escape), Mode::Key));
+        for event in [KeyEvent::ToggleLanguage, KeyEvent::ToggleWidth, KeyEvent::TogglePunctuation] {
+            assert!(search.input(InputKey::Engine(event), Mode::Key));
+        }
+        owner.manager.SetFocus(&original).unwrap();
+        documents.OnSetFocus(&original, &other).unwrap();
+        assert!(pump_until(|| window.2.borrow().as_ref().is_some_and(|f| {
+            f.modes.english && !f.modes.western_punctuation && f.modes.full_width && f.modes.traditional
+        })));
+        let reopened = Profiles::new(ProfileStore::open(store.directory()).unwrap());
+        let mut session = None;
+        reopened.refresh(&mut session).unwrap();
+        let input = session.unwrap().input;
+        assert_eq!(input.modes(), (true, false, true));
+        assert!(input.full_width());
+        other.Pop(TF_POPF_ALL).unwrap();
+    })
+}
+
+#[test]
 fn msctf_status_window_preserves_language_after_rejected_commit() -> Result<()> {
-    with_profile_host(|focus, text, window, _| {
+    with_profile_host(|focus, text, window, store| {
         let owner = focus.owner.upgrade().unwrap();
         owner.status_test_host.set(Some(HWND(1_usize as _)));
         type_pinyin(focus, "ni'hao");
@@ -1027,6 +1067,8 @@ fn msctf_status_window_preserves_language_after_rejected_commit() -> Result<()> 
         assert!(window.2.borrow().as_ref().is_some_and(|frame| !frame.modes.english));
         assert!(window.1.borrow().as_ref().is_some_and(|text| text.contains("切换语言失败")));
         assert!(!active.action(UiAction::ToggleLanguage));
+        let snapshot = store.snapshot().unwrap();
+        assert!(!snapshot.account(snapshot.current).unwrap().data.input.english);
     })
 }
 

@@ -289,35 +289,19 @@ impl Session {
         self.reset();
     }
 
-    pub fn profile_settings(data: &ProfileData) -> Settings {
-        Settings {
+    pub fn apply_profile(&mut self, data: &ProfileData) {
+        let settings = Settings {
             english: data.input.english,
             western_punctuation: data.input.western_punctuation,
             punctuation_follows_language: data.input.punctuation_follows_language,
             traditional: data.input.traditional,
-            full_width: false,
+            full_width: data.input.full_width,
             learning: data.input.learning,
             associations: data.input.associations,
             candidate_limit: CANDIDATE_LIMIT,
             match_options: data.input.match_options(),
-        }
-    }
-
-    pub fn apply_profile(&mut self, data: &ProfileData, previous: &Settings, settings: &Settings) {
-        let mut current = settings.clone();
-        // Keep context-local mode toggles until the user's corresponding setting changes.
-        let live = self.engine.settings();
-        current.full_width = live.full_width;
-        if previous.english == settings.english {
-            current.english = live.english;
-        }
-        if previous.western_punctuation == settings.western_punctuation {
-            current.western_punctuation = live.western_punctuation;
-        }
-        if previous.traditional == settings.traditional {
-            current.traditional = live.traditional;
-        }
-        self.engine.configure(current, &data.frequencies);
+        };
+        self.engine.configure(settings, &data.frequencies);
         let preedit = self.engine.preedit();
         if preedit != self.view.preedit || self.engine.rare_active() != self.view.rare_active {
             self.view = CandidateView::new(preedit, self.engine.rare_active(), self.view.page_size, None);

@@ -457,13 +457,12 @@ impl Activation {
         });
         let mut bindings = account.as_ref().map(|profile| Bindings::new(&profile.data.shortcuts));
         let editable = focus.is_some_and(|focus| focus.can_edit());
-        if let Some((focus, account)) = focus.zip(account.as_ref()) {
+        if let Some(focus) = focus {
             if let Some(session) = focus.session.borrow().as_ref() {
                 let frozen = session.input.composing() || focus.panel.borrow().is_some();
-                if frozen || session.account == account.id {
-                    modes = session.menu_modes(&account.data.input, frozen);
-                }
                 if frozen {
+                    let (english, western_punctuation, traditional) = session.input.modes();
+                    modes = Modes { english, western_punctuation, traditional, rare: session.input.rare_active() };
                     bindings = Some(session.bindings.clone());
                 }
             }
@@ -1231,7 +1230,7 @@ impl Focus {
         let input = profile.input;
         let modes = ModeSnapshot {
             account: profile.account, english: input.english, western_punctuation: input.western_punctuation,
-            traditional: input.traditional, full_width: false, rare: false, shortcuts: profile.shortcuts,
+            traditional: input.traditional, full_width: input.full_width, rare: false, shortcuts: profile.shortcuts,
         };
         Some((profile.appearance, modes, input.show_status_window))
     }
@@ -1752,16 +1751,20 @@ impl Focus {
     fn engine_key(self: &Rc<Self>, ec: u32, selection: &ITfRange, key: InputKey, caret_back: i32) -> Result<bool> {
         let owner = self.owner.upgrade().ok_or(TF_E_DISCONNECTED)?;
         let toggle_language = matches!(key, InputKey::Engine(KeyEvent::ToggleLanguage));
-        let toggle_mode = toggle_language
-            || matches!(key, InputKey::Engine(KeyEvent::TogglePunctuation | KeyEvent::ToggleScript | KeyEvent::ToggleWidth));
-        let (previous_display, result, account, commit_info) = {
+        let toggle = match &key {
+            InputKey::Engine(event @ (KeyEvent::ToggleLanguage | KeyEvent::TogglePunctuation
+                | KeyEvent::ToggleScript | KeyEvent::ToggleWidth)) => Some(event.clone()),
+            _ => None,
+        };
+        let (previous_display, result, account, commit_info, switched) = {
             let mut slot = self.session.borrow_mut();
             let session = slot.as_mut().ok_or(E_FAIL)?;
             let previous_display = session.input.display_text().to_owned();
             let result = session.input.handle(key);
             // Keep the receipt local to this edit attempt. SetText can reenter TSF.
             let commit_info = result.commit.as_ref().and_then(|_| session.take_commit_info());
-            (previous_display, result, session.account, commit_info)
+            let switched = toggle.filter(|_| result.handled).map(|event| (event, ModeSnapshot::from_session(session)));
+            (previous_display, result, session.account, commit_info, switched)
         };
         let generation = self.advance();
         let association = result.preedit.candidates.first()
@@ -1803,16 +1806,22 @@ impl Focus {
             let session = slot.as_deref_mut().and_then(Option::as_mut).filter(|_| current);
             let _ = owner.profiles()?.record_session_commit(account, session, info);
         }
+        // Publish only after the host accepted any pending text, even if SetText moved focus.
+        let saved = switched.as_ref().is_none_or(|(event, modes)| {
+            owner.profiles().is_ok_and(|profiles| profiles.save_mode(event, modes).is_ok())
+        });
         if self.current(generation) {
-            if result.handled && toggle_mode {
-                let modes = ModeSnapshot::from_session(self.session.borrow().as_ref().ok_or(E_FAIL)?);
+            if let Some((_, modes)) = switched {
                 let (english, western, traditional) = (modes.english, modes.western_punctuation, modes.traditional);
                 owner.update_language(english);
                 if !self.current(generation) { return Ok(result.handled); }
                 let message = format!("{} · {} · {} · {}", if english { "英文" } else { "中文" },
                     if western { "英文标点" } else { "中文标点" },
                     if modes.full_width { "全角" } else { "半角" }, if traditional { "繁体" } else { "简体" });
-                if toggle_language {
+                if !saved {
+                    self.notify("输入模式未能保存，仅当前窗口生效");
+                    self.render(ec, generation);
+                } else if toggle_language {
                     let shown = self.render(ec, generation);
                     let generation = self.generation.get();
                     if !shown && edit::selection(&self.context, ec).and_then(|range| edit::anchor(&self.context, ec, &range))

@@ -747,7 +747,7 @@ mod tests {
             .unwrap();
         fixture.ok(
             "settings.input",
-            json!({"account_id": work, "patch": {"learning": false}}),
+            json!({"account_id": work, "patch": {"learning": false, "english": true, "full_width": true}}),
         );
         fixture.ok(
             "settings.appearance",
@@ -793,6 +793,8 @@ mod tests {
         let profile = snapshot.account(snapshot.current).unwrap();
         assert_eq!(profile.name, "Work");
         assert!(!profile.data.input.learning);
+        assert!(profile.data.input.english && profile.data.input.western_punctuation);
+        assert!(profile.data.input.full_width);
         assert_eq!(profile.data.user_words, [word]);
         assert_eq!(profile.data.appearance.candidate_limit, 9);
         assert_eq!(profile.data.shortcuts.symbols, None);

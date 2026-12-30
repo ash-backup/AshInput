@@ -1,9 +1,9 @@
 use crate::session::{Session, SessionEngine};
 use crate::shortcut::Bindings;
 use crate::worker::{WorkerEngine, WorkerInstall};
-use pinyin_engine::{CommitInfo, Engine, Entry, Settings};
+use pinyin_engine::{CommitInfo, Engine, Entry, KeyEvent};
 use pinyin_profiles::{
-    AccountId, Appearance, Error, InputControls, InputSettings, Profile, ProfileStore, Result, Shortcuts,
+    AccountId, Appearance, Error, InputControls, Profile, ProfileStore, Result, Shortcuts,
     SnapshotRevision, UserWord, Word,
 };
 use std::cell::{OnceCell, RefCell};
@@ -51,7 +51,6 @@ pub(crate) struct ProfileSession {
     pub mode_indicator: bool,
     pub show_status_window: bool,
     pub input: Session,
-    settings: Settings,
     lexicon: Rc<Lexicon>,
     revision: Option<SnapshotRevision>,
     appearance_revision: Option<SnapshotRevision>,
@@ -68,18 +67,6 @@ impl ProfileSession {
             self.revision.clone()
         };
         Some(ProfileCommit { info, revision })
-    }
-
-    pub fn menu_modes(&self, defaults: &InputSettings, frozen: bool) -> crate::shell::Modes {
-        let (mut english, mut western_punctuation, mut traditional) = self.input.modes();
-        if !frozen {
-            if defaults.english != self.settings.english { english = defaults.english; }
-            if defaults.western_punctuation != self.settings.western_punctuation {
-                western_punctuation = defaults.western_punctuation;
-            }
-            if defaults.traditional != self.settings.traditional { traditional = defaults.traditional; }
-        }
-        crate::shell::Modes { english, western_punctuation, traditional, rare: self.input.rare_active() }
     }
 }
 
@@ -144,14 +131,13 @@ impl Profiles {
     fn session(&self, account: &Profile) -> Result<ProfileSession> {
         let data = &account.data;
         let lexicon = self.lexicon(&data.user_words);
-        let settings = Session::profile_settings(data);
         let mut input = Session::with_engine(self.input_engine(&lexicon)?);
-        input.apply_profile(data, &Settings::default(), &settings);
+        input.apply_profile(data);
         Ok(ProfileSession {
             account: account.id, appearance: data.appearance.clone(), shortcuts: data.shortcuts.clone(),
             bindings: Bindings::new(&data.shortcuts), mode_indicator: data.input.mode_indicator,
             show_status_window: data.input.show_status_window,
-            input, settings, lexicon,
+            input, lexicon,
             revision: None,
             appearance_revision: None,
         })
@@ -198,7 +184,6 @@ impl Profiles {
             .account(snapshot.current)
             .ok_or(Error::AccountNotFound(snapshot.current))?;
         let data = &account.data;
-        let settings = Session::profile_settings(data);
         let session = if let Some(session) = slot
             .as_mut()
             .filter(|session| session.account == account.id)
@@ -208,10 +193,7 @@ impl Profiles {
                 session.input.replace_backend(self.input_engine(&lexicon)?);
                 session.lexicon = lexicon;
             }
-            session
-                .input
-                .apply_profile(data, &session.settings, &settings);
-            session.settings = settings;
+            session.input.apply_profile(data);
             session.appearance = data.appearance.clone();
             session.shortcuts = data.shortcuts.clone();
             session.bindings = Bindings::new(&data.shortcuts);
@@ -224,6 +206,26 @@ impl Profiles {
         session.appearance_revision = Some(revision.clone());
         session.revision = Some(revision);
         Ok(())
+    }
+
+    // Patch only the selected mode so a frozen composition cannot undo edits from another window.
+    pub fn save_mode(&self, event: &KeyEvent, modes: &crate::service::ModeSnapshot) -> Result<()> {
+        self.store.update_profile(modes.account, |data| {
+            let input = &mut data.input;
+            match event {
+                KeyEvent::ToggleLanguage => {
+                    input.english = modes.english;
+                    if input.punctuation_follows_language {
+                        input.western_punctuation = modes.english;
+                    }
+                }
+                KeyEvent::TogglePunctuation => input.western_punctuation = modes.western_punctuation,
+                KeyEvent::ToggleScript => input.traditional = modes.traditional,
+                KeyEvent::ToggleWidth => input.full_width = modes.full_width,
+                _ => unreachable!("expected a mode switch"),
+            }
+            Ok(())
+        })
     }
 
     pub fn record_session_commit(

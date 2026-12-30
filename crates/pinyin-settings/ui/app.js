@@ -360,12 +360,13 @@
   function generalPage() {
     const input = model().input;
     const binary = (key, title, left, right) =>
-      segment(`set/input/${key}`, [[false, left], [true, right]], input[key], title);
+      segment(`set/input/${key}`, [[false, left], [true, right]], !!input[key], title);
     return versionInfo() + group("默认输入状态",
-      row("中英文", "新输入会话使用的语言", binary("english", "默认中英文", "中文", "英文")) +
+      row("中英文", "同一账号的输入状态在各窗口间共享", binary("english", "默认中英文", "中文", "英文")) +
       row("标点", "可通过快捷键独立切换", binary("western_punctuation", "默认标点", "中文标点", "英文标点")) +
       toggle("punctuation_follows_language", "标点跟随输入模式", "切换中英文输入时，同步切换中英文标点。") +
       row("字形", "中文候选和上屏文字的字形", binary("traditional", "默认字形", "简体", "繁体")) +
+      row("字符宽度", "切换半角或全角输入", binary("full_width", "字符宽度", "半角", "全角")) +
       toggle("mode_indicator", "模式提示", "切换语言、标点或字形时显示当前状态。") +
       toggle("show_status_window", "输入状态浮窗", "显示可切换中英文和打开设置的浮窗。")) +
       group("输入工具",
@@ -796,7 +797,7 @@
     const account = current();
     const target = page;
     const reset = {
-      general: ["input", { english: false, western_punctuation: false, punctuation_follows_language: true, traditional: false, mode_indicator: true, show_status_window: true }],
+      general: ["input", { english: false, western_punctuation: false, punctuation_follows_language: true, traditional: false, full_width: false, mode_indicator: true, show_status_window: true }],
       edit: ["input", { correction: false, associations: true, learning: true, fuzzy_enabled: false, fuzzy_retroflex: true, fuzzy_n_l: false, fuzzy_nasal_finals: false }],
       look: ["appearance", defaultAppearance],
       keys: ["shortcuts", defaultShortcuts],

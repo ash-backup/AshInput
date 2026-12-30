@@ -820,6 +820,11 @@ async function verifyCandidateShortcuts(page, t, narrow) {
     await t.saved("settings.input");
     assert.equal(await statusWindow.isChecked(), false);
     assert.deepEqual((await inputWrites()).at(-1), { account_id: "personal", patch: { show_status_window: false } });
+    const wide = page.locator('[data-action="set/input/full_width/true"]');
+    assert.equal(await wide.getAttribute("aria-pressed"), "false");
+    await wide.click();
+    await t.saved("settings.input");
+    assert.deepEqual((await inputWrites()).at(-1), { account_id: "personal", patch: { full_width: true } });
     const follow = page.getByRole("switch", { name: "标点跟随输入模式" });
     assert.equal(await follow.isChecked(), true);
     await follow.click();
@@ -832,6 +837,7 @@ async function verifyCandidateShortcuts(page, t, narrow) {
       assert.equal((await t.state()).current, id);
       assert.equal(await statusWindow.isChecked(), checked);
       assert.equal(await follow.isChecked(), checked);
+      assert.equal(await wide.getAttribute("aria-pressed"), String(id === "personal"));
     }
     await t.click("reset");
     await t.click("submit", "#popup");
@@ -840,9 +846,10 @@ async function verifyCandidateShortcuts(page, t, narrow) {
     assert.equal(await follow.isChecked(), true);
     assert.deepEqual((await inputWrites()).at(-1), {
       account_id: "personal",
-      patch: { english: false, western_punctuation: false, punctuation_follows_language: true, traditional: false, mode_indicator: true, show_status_window: true },
+      patch: { english: false, western_punctuation: false, punctuation_follows_language: true, traditional: false, full_width: false, mode_indicator: true, show_status_window: true },
     });
-    console.log("通过：输入状态浮窗默认开启、账号隔离和恢复默认");
+    assert.equal(await wide.getAttribute("aria-pressed"), "false");
+    console.log("通过：状态浮窗、全半角切换、账号隔离和恢复默认");
     await t.click("set/input/traditional/true");
     await t.saved("settings.input");
     await t.click("page/edit");

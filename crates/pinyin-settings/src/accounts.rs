@@ -179,7 +179,13 @@ impl Accounts {
                 store
                     .update_profile(account_id, |data| {
                         if cmd == "settings.input" {
-                            apply_patch(&mut data.input, patch)
+                            let english = data.input.english;
+                            let explicit_punctuation = patch.contains_key("western_punctuation");
+                            apply_patch(&mut data.input, patch)?;
+                            if !explicit_punctuation && data.input.punctuation_follows_language && english != data.input.english {
+                                data.input.western_punctuation = data.input.english;
+                            }
+                            Ok(())
                         } else {
                             apply_patch(&mut data.appearance, patch)
                         }

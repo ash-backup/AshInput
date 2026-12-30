@@ -130,6 +130,8 @@ pub struct InputSettings {
     #[serde(default = "InputSettings::default_true")]
     pub punctuation_follows_language: bool,
     pub traditional: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub full_width: bool,
     pub learning: bool,
     pub associations: bool,
     pub correction: bool,
@@ -150,6 +152,7 @@ impl Default for InputSettings {
             western_punctuation: false,
             punctuation_follows_language: Self::default_true(),
             traditional: false,
+            full_width: false,
             learning: true,
             associations: true,
             correction: false,
