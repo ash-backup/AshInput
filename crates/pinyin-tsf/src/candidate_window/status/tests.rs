@@ -12,6 +12,7 @@ fn status_window_scales_pixel_bounds_and_hit_targets() {
         let size = size(scale);
         assert_eq!((size.cx, size.cy), expected);
         let geometry = Geometry {
+            travel: RECT::default(),
             bounds: layout::rect(-400, -200, size.cx, size.cy),
             work: layout::rect(-1600, -900, 1600, 900),
             scale,
@@ -57,31 +58,68 @@ fn status_window_keeps_its_side_and_recovers_in_negative_work_area() {
     let work = layout::rect(-1600, -920, 1520, 880);
     let host = layout::rect(-1100, -500, 1090, 490);
     let scale = Scale(120);
-    let (right, right_geometry) = place(host, work, scale, Side::Right, &[]).unwrap();
+    let (right, right_geometry) = place(host, work, scale, Side::Right, None, &[]).unwrap();
     assert_eq!(right, Side::Right);
-    assert_eq!(right_geometry.bounds, layout::rect(-413, -100, 323, 50));
+    assert_eq!(right_geometry.bounds, layout::rect(-413, -163, 323, 50));
 
-    let candidate = layout::rect(-390, -135, 181, 30);
-    let (left, left_geometry) = place(host, work, scale, right, &[candidate]).unwrap();
+    let candidate = layout::rect(-390, -155, 181, 30);
+    let (left, left_geometry) = place(host, work, scale, right, None, &[candidate]).unwrap();
     assert_eq!(left, Side::Left);
-    assert_eq!(left_geometry.bounds, layout::rect(-1090, -100, 323, 50));
-    let notice = layout::rect(-1100, -102, 162, 29);
-    assert!(place(host, work, scale, left, &[candidate, notice]).is_none());
+    assert_eq!(left_geometry.bounds, layout::rect(-1090, -163, 323, 50));
+    let notice = layout::rect(-1100, -150, 162, 29);
+    assert!(place(host, work, scale, left, None, &[candidate, notice]).is_none());
     assert_eq!(
-        place(host, work, scale, left, &[]),
+        place(host, work, scale, left, None, &[]),
         Some((left, left_geometry))
     );
-    assert!(place(layout::rect(-1100, -500, 129, 490), work, scale, left, &[]).is_none());
+    assert!(place(layout::rect(-1100, -500, 129, 490), work, scale, left, None, &[]).is_none());
     assert_eq!(
-        place(host, work, scale, left, &[]),
+        place(host, work, scale, left, None, &[]),
         Some((left, left_geometry))
     );
 
-    let caret = layout::rect(-95, -70, 0, 18);
+    let caret = layout::rect(-95, -140, 0, 18);
     assert_eq!(
-        place(host, work, scale, right, &[caret]).unwrap().0,
+        place(host, work, scale, right, None, &[caret]).unwrap().0,
         Side::Left
     );
+}
+
+#[test]
+fn status_window_raises_defaults_without_restricting_dragging() {
+    let host = layout::rect(0, 0, 800, 600);
+    let scale = Scale(96);
+    for side in [Side::Right, Side::Left] {
+        let panel = place(host, host, scale, side, None, &[]).unwrap().1;
+        assert_eq!(panel.bounds.bottom, 600 - 8 - 50);
+    }
+    let bottom = Relative { x: 1.0, y: 1.0 };
+    let manual = place(host, host, scale, Side::Right, Some(bottom), &[]).unwrap().1;
+    assert_eq!(manual.bounds.bottom, 600 - 8);
+    let short = layout::rect(0, 0, 800, 70);
+    let panel = place(short, host, scale, Side::Right, None, &[]).unwrap().1;
+    assert_eq!(panel.bounds.top, 8);
+}
+
+#[test]
+fn status_window_scales_custom_position_and_restores_it_after_avoidance() {
+    let work = layout::rect(-2000, -1000, 2000, 1000);
+    let host = layout::rect(-1800, -900, 1074, 456);
+    let position = Relative { x: 0.25, y: 0.5 };
+    let at = |host, scale, obstacles: &[RECT]| {
+        place(host, work, scale, Side::Right, Some(position), obstacles).unwrap().1
+    };
+    let panel = at(host, Scale(96), &[]);
+    assert_eq!(panel.bounds, layout::rect(-1592, -692, 258, 40));
+    assert_eq!(Relative::from_origin(panel.travel, -3000, 0), Relative { x: 0.0, y: 1.0 });
+    let blocked = at(host, Scale(96), &[panel.bounds]);
+    assert!(!overlaps(blocked.bounds, panel.bounds, 8));
+    assert_eq!(at(host, Scale(96), &[]), panel);
+
+    let resized = layout::rect(-1700, -800, 948, 712);
+    assert_eq!(at(resized, Scale(192), &[]).bounds, layout::rect(-1584, -484, 516, 80));
+    let exact = at(layout::rect(-500, -200, 274, 56), Scale(96), &[]);
+    assert_eq!(Relative::from_origin(exact.travel, 0, 0).origin(exact.travel), POINT { x: -492, y: -192 });
 }
 
 #[test]
@@ -353,6 +391,32 @@ pub(crate) fn exercise_window(current: impl Fn() -> StatusFrame, wait_mode: impl
     assert_eq!(visible_bounds(hwnd), Some(expected_bounds()));
     assert_eq!(status.state.borrow().hover, None);
     assert_eq!(status.draw_count.get(), draws + 1);
+
+    // After the popup moves, the same physical grab point is again over Language.
+    let send = |message, dy: i32| unsafe {
+        let lp = LPARAM(moved_language_point.0 + ((dy as isize) << 16));
+        SendMessageW(hwnd, message, None, Some(lp));
+    };
+    let initial = status.state.borrow().geometry.unwrap().bounds;
+    send(WM_LBUTTONDOWN, 0);
+    send(WM_MOUSEMOVE, -1);
+    assert_eq!(visible_bounds(hwnd), Some(initial));
+    send(WM_MOUSEMOVE, -32);
+    let dragged = paint::offset(initial, 0, -32);
+    assert_eq!(visible_bounds(hwnd), Some(dragged));
+    status.sync(&window.core);
+    send(WM_LBUTTONUP, 0);
+    assert_eq!(visible_bounds(hwnd), Some(dragged));
+    window.hide_status();
+    show();
+    assert_eq!(visible_bounds(hwnd), Some(dragged));
+    send(WM_LBUTTONDOWN, 0);
+    send(WM_MOUSEMOVE, -16);
+    assert_ne!(visible_bounds(hwnd), Some(dragged));
+    send(WM_CANCELMODE, 0);
+    assert_eq!(visible_bounds(hwnd), Some(dragged));
+    assert_eq!(unsafe { GetFocus() }, focus);
+    assert!(!current().modes.english);
 
     assert!(!status.hwnd.get().is_invalid());
     drop(window);

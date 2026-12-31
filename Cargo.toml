@@ -3,5 +3,5 @@ members = ["crates/*"]
 resolver = "2"
 
 [workspace.package]
-version = "1.0.2"
+version = "1.0.3"
 license = "GPL-3.0-only"
