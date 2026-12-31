@@ -253,6 +253,11 @@ impl Canvas<'_> {
     }
 
     fn label(&self, value: &str, font: Font, bounds: RECT, center: bool, color: Color) {
+        // Symbol tabs replace the header. DrawTextW can dereference the
+        // dangling pointer of an empty Vec even with a zero character count.
+        if value.is_empty() {
+            return;
+        }
         let mut b = offset(bounds, self.inset, self.inset);
         let mut utf16: Vec<_> = value.encode_utf16().collect();
         let _selected = Selected::new(self.dc, self.fonts.font(font, value));

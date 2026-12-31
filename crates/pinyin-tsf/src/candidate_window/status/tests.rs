@@ -185,7 +185,7 @@ fn accessible_name(item: &IRawElementProviderFragment) -> String {
     }
 }
 
-pub(crate) fn exercise_window(current: impl Fn() -> StatusFrame, wait_mode: impl Fn(bool)) {
+pub(crate) fn exercise_window(current: impl Fn() -> StatusFrame, wait_mode: impl Fn(bool), check_symbols: impl FnOnce(&dyn CandidatePresenter)) {
     let window = CandidateWindow {
         core: Rc::default(),
     };
@@ -237,6 +237,18 @@ pub(crate) fn exercise_window(current: impl Fn() -> StatusFrame, wait_mode: impl
     let settings = item;
     let symbols = unsafe { settings.Navigate(NavigateDirection_PreviousSibling) }.unwrap();
     assert_eq!(accessible_name(&symbols), "打开符号面板");
+
+    let symbols_point = super::super::tests::item_point(
+        hwnd,
+        POINT { x: geometry.bounds.left, y: geometry.bounds.top },
+        Button::Symbols.bounds(geometry.scale),
+    );
+    unsafe {
+        SendMessageW(hwnd, WM_LBUTTONDOWN, None, Some(symbols_point));
+        SendMessageW(hwnd, WM_LBUTTONUP, None, Some(symbols_point));
+    }
+    check_symbols(&window);
+    show();
 
     let language_point = super::super::tests::item_point(
         hwnd,

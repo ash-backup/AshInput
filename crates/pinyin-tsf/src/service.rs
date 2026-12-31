@@ -644,11 +644,29 @@ unsafe extern "system" fn system_key_message(code: i32, wparam: WPARAM, lparam: 
 
 impl Activation {
     // Some hosts leave Ctrl+Alt messages in their queue without dispatching
-    // the letter to TSF. Limit this path to paging and rare-character mode.
+    // the letter to TSF. Handle paging, symbols and rare-character mode here.
     fn system_key(&self, message: &MSG, focused: HWND) -> bool {
         let key = VIRTUAL_KEY(message.wParam.0 as u16);
         let same_editor = !focused.is_invalid() && message.hwnd == focused;
-        if matches!(message.message, WM_KEYUP | WM_SYSKEYUP) {
+        // Hosts may omit either TSF modifier callback. Share the pending press
+        // with TSF so only the first release can act on it.
+        let scan = ((message.lParam.0 >> 16) & 0xff) as u32;
+        let context_alt = message.lParam.0 & (1 << 29) != 0;
+        let repeat = message.lParam.0 & (1 << 30) != 0;
+        let up = matches!(message.message, WM_KEYUP | WM_SYSKEYUP);
+        let current = self.focus.borrow().clone();
+        if let Some(focus) = current {
+            if let Some(shift) = shift_key(key, scan) {
+                if same_editor && !self.shell_open.get() && focus.current(focus.generation.get()) {
+                    if let Some(state) = keyboard_state() {
+                        return focus.handle_shift(shift, &state, context_alt, repeat, up, Mode::Key);
+                    }
+                }
+            }
+            // A chord may also bypass the TSF sink entirely.
+            focus.shift.set(None);
+        }
+        if up {
             if same_editor && self.system_alt.get() == Some(message.hwnd) && !self.shell_open.get() {
                 if let Some(focus) = self.top().and_then(|context| self.for_context(&context)) {
                     if focus.holds_key(key) {
@@ -663,7 +681,6 @@ impl Activation {
                 && self.system_alt.take() == Some(message.hwnd)
                 && same_editor && self.has_focus() && !self.shell_open.get();
         }
-        let context_alt = message.lParam.0 & (1 << 29) != 0;
         if !context_alt && message.message != WM_SYSKEYDOWN { return false; }
         self.system_alt.take();
         if !same_editor || !self.has_focus() || self.shell_open.get() { return false; }
@@ -672,17 +689,14 @@ impl Activation {
             || (!context_alt && state[VK_MENU.0 as usize] & 0x80 == 0) {
             return false;
         }
-        let scan = ((message.lParam.0 >> 16) & 0xff) as u32;
-        let repeat = message.lParam.0 & (1 << 30) != 0;
         let Some(dispatch) = KeyDispatch::key_down(key, scan, &state, context_alt, repeat) else { return false; };
         let Some(chord) = dispatch.chord else { return false; };
         let Some(focus) = self.top().and_then(|context| self.for_context(&context)) else { return false; };
         if focus.session.borrow().is_none() {
             // Avoid loading the lexicon for an unrelated chord in an idle editor.
-            let rare = self.profiles().ok().and_then(|profiles| profiles.idle_profile(true).ok())
-                .and_then(|profile| profile.shortcuts.rare_character)
-                .as_deref().and_then(Shortcut::parse);
-            if rare != Some(chord) { return false; }
+            let action = self.profiles().ok().and_then(|profiles| profiles.idle_profile(true).ok())
+                .and_then(|profile| Bindings::new(&profile.shortcuts).action(chord));
+            if !matches!(action, Some(UiAction::ToggleRareCharacter | UiAction::Symbols)) { return false; }
         }
         let handled = focus.input(dispatch, Mode::SystemKey);
         if handled { self.system_alt.set(Some(message.hwnd)); }
@@ -895,16 +909,7 @@ impl ThreadSink {
         let context_alt = l.0 & (1 << 29) != 0;
         let scan = ((l.0 >> 16) & 0xff) as u32;
         if let Some(shift) = shift_key(vk, scan) {
-            let alone = !context_alt && shift_alone(shift, &state);
-            if !up {
-                if !alone || focus.shift.get().is_some_and(|down| down != shift) {
-                    focus.shift.set(None);
-                } else if !repeat {
-                    focus.shift.set(Some(shift));
-                }
-                return false;
-            }
-            return focus.release_shift(alone.then_some(shift), mode);
+            return focus.handle_shift(shift, &state, context_alt, repeat, up, mode);
         }
         // Even when the host processed the down event itself, a release of a
         // different key proves Shift was part of a chord.
@@ -1348,6 +1353,20 @@ impl Focus {
         }).is_ok_and(|code| code.is_ok())
     }
 
+    fn handle_shift(self: &Rc<Self>, shift: VIRTUAL_KEY, state: &[u8; 256], context_alt: bool,
+        repeat: bool, up: bool, mode: Mode) -> bool {
+        let alone = !context_alt && shift_alone(shift, state);
+        if !up {
+            if !alone || self.shift.get().is_some_and(|down| down != shift) {
+                self.shift.set(None);
+            } else if !repeat {
+                self.shift.set(Some(shift));
+            }
+            return false;
+        }
+        self.release_shift(alone.then_some(shift), mode)
+    }
+
     fn release_shift(self: &Rc<Self>, released: Option<VIRTUAL_KEY>, mode: Mode) -> bool {
         let tap = self.shift.get().zip(released).is_some_and(|(pressed, released)| {
             pressed == released || pressed == VK_SHIFT || released == VK_SHIFT
@@ -1452,7 +1471,7 @@ impl Focus {
             }
         }
         let bound = key.chord.and_then(|chord| self.session.borrow().as_ref()?.bindings.action(chord));
-        if mode == Mode::SystemKey && bound != Some(UiAction::ToggleRareCharacter)
+        if mode == Mode::SystemKey && !matches!(bound, Some(UiAction::ToggleRareCharacter | UiAction::Symbols))
             && (bound.is_some() || tool_open
                 || !matches!(self.candidate_input(key.chord, None), Some((InputKey::PageUp | InputKey::PageDown, false)))) {
             return Ok(false);

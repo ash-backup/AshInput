@@ -83,6 +83,15 @@ pub(super) fn object(core: &Rc<Core>, hwnd: HWND, wp: WPARAM, lp: LPARAM) -> Opt
 }
 
 pub(super) fn destroy(hwnd: HWND) {
+    // TSF may release the last processor during process detach. UIA can
+    // activate COM objects here, after the host has already shut COM down.
+    #[link(name = "ntdll")]
+    extern "system" {
+        fn RtlDllShutdownInProgress() -> u8;
+    }
+    if unsafe { RtlDllShutdownInProgress() } != 0 {
+        return;
+    }
     unsafe {
         UiaReturnRawElementProvider(
             hwnd,

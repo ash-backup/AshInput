@@ -354,6 +354,46 @@ fn msctf_store_isolated_writes_and_stale_focus() -> Result<()> {
 }
 
 #[test]
+fn msctf_language_shortcut_with_missing_key_callbacks() -> Result<()> {
+    with_profile_host(|focus, _, _, _| unsafe {
+        let owner = focus.owner.upgrade().unwrap();
+        let keys = owner.subscribe().unwrap();
+        let editor = HWND(1usize as _);
+        let queued = |message, key: VIRTUAL_KEY, flags| owner.system_key(&MSG {
+            hwnd: editor, message, wParam: WPARAM(key.0.into()), lParam: LPARAM(flags),
+            ..MSG::default()
+        }, editor);
+        let shift = WPARAM(VK_SHIFT.0.into());
+        let press = 0x2a << 16;
+        let release = press | (0xc000_0000u32 as i32 as isize);
+        let begin = || {
+            direct_keyboard(&[VK_SHIFT, VK_LSHIFT], false);
+            assert!(!queued(WM_KEYDOWN, VK_SHIFT, press));
+        };
+        let english = || focus.session.borrow().as_ref().unwrap().input.modes().0;
+
+        begin();
+        direct_keyboard(&[], false);
+        assert!(queued(WM_KEYUP, VK_SHIFT, release));
+        assert!(english());
+        assert!(!keys.OnPreservedKey(&focus.context, &SHIFT_RELEASE).unwrap().as_bool());
+        assert!(!keys.OnKeyUp(&focus.context, shift, LPARAM(release)).unwrap().as_bool());
+        assert!(english());
+
+        begin();
+        assert!(!queued(WM_KEYDOWN, VK_A, 0));
+        direct_keyboard(&[], false);
+        assert!(!queued(WM_KEYUP, VK_SHIFT, release));
+        assert!(english());
+
+        begin();
+        direct_keyboard(&[], false);
+        assert!(keys.OnKeyUp(&focus.context, shift, LPARAM(release)).unwrap().as_bool());
+        assert!(!english());
+    })
+}
+
+#[test]
 fn msctf_language_shortcut_with_read_only_edit_lock() -> Result<()> {
     with_profile_host(|focus, text, _, store| unsafe {
         let owner = focus.owner.upgrade().unwrap();
@@ -1105,6 +1145,15 @@ fn msctf_native_status_window_mouse_and_uia() -> Result<()> {
             || recording.2.borrow().as_ref().unwrap().clone(),
             |english| assert!(pump_until(|| recording.2.borrow().as_ref()
                 .is_some_and(|frame| frame.modes.english == english))),
+            |native| {
+                assert!(pump_until(|| recording.0.borrow().as_ref().is_some_and(|frame|
+                    frame.panel.as_ref().is_some_and(|panel| matches!(panel.kind, PanelKind::Symbols(_))))));
+                native.show(recording.0.borrow().as_ref().unwrap().clone());
+                assert!(native.has_native_scene());
+                assert_eq!(GetFocus(), host.0);
+                assert!(focus.input(InputKey::Engine(KeyEvent::Escape), Mode::Key));
+                native.hide();
+            },
         );
         text.layout_unavailable.set(true);
         focus.layout(false);
@@ -2724,6 +2773,36 @@ fn msctf_notepad_system_chord_pages_and_leaves_unbound_keys_to_the_host() -> Res
         tsf(VK_J);
         assert_eq!(page(), 0);
         SetKeyboardState(&[0; 256]).unwrap();
+    })
+}
+
+#[test]
+fn msctf_system_symbols_shortcut_uses_the_active_binding() -> Result<()> {
+    with_profile_host(|focus, text, window, store| {
+        let owner = focus.owner.upgrade().unwrap();
+        let editor = HWND(1usize as _);
+        let key = |message, vk: VIRTUAL_KEY| owner.system_key(&MSG {
+            hwnd: editor, message, wParam: WPARAM(vk.0.into()), lParam: LPARAM(1 << 29),
+            ..MSG::default()
+        }, editor);
+        direct_keyboard(&[VK_CONTROL, VK_MENU], false);
+        let open = |vk| {
+            assert!(key(WM_SYSKEYDOWN, vk));
+            assert!(window.0.borrow().as_ref().is_some_and(|frame| frame.panel.as_ref()
+                .is_some_and(|panel| matches!(panel.kind, PanelKind::Symbols(_)))));
+            assert!(key(WM_SYSKEYUP, vk));
+            assert!(key(WM_SYSKEYUP, VK_MENU));
+            assert!(focus.input(InputKey::Engine(KeyEvent::Escape), Mode::Key));
+        };
+        open(VK_S);
+        store.update_profile(store.snapshot().unwrap().current, |data| {
+            data.shortcuts.symbols = Some("Ctrl + Alt + J".into());
+            Ok(())
+        }).unwrap();
+        assert!(!key(WM_SYSKEYDOWN, VK_S));
+        open(VK_J);
+        assert_eq!(text.writes.get(), 0);
+        direct_keyboard(&[], false);
     })
 }
 
