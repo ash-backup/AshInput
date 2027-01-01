@@ -287,7 +287,7 @@ fn composition_uses_original_utf8_ranges_for_fuzzy_and_corrected_spelling() {
 }
 
 #[test]
-fn composition_falls_back_to_a_legal_segmentation_and_synthesizes_words() {
+fn composition_falls_back_to_first_character_without_synthesizing_words() {
     let options = MatchOptions::default();
     let m = Matcher::new(vec![
         entry("wo", "我", "我", 10),
@@ -296,10 +296,10 @@ fn composition_falls_back_to_a_legal_segmentation_and_synthesizes_words() {
     ]);
     let result = m.composition_matches_for_script("woaizhongguo", &options, 2, true, |_| 0);
     assert_eq!(result.preferred_ends, [2, 4, 9, 12]);
-    assert_eq!(result.matches[0].entry.text(true), "我愛中國");
-    assert_eq!(result.matches[0].consumed, 12);
-    assert_eq!(result.matches[1].entry.text(true), "我");
-    assert_eq!(result.matches[1].syllable_ends, result.preferred_ends);
+    assert_eq!(result.matches.len(), 1);
+    assert_eq!(result.matches[0].consumed, 2);
+    assert_eq!(result.matches[0].entry.text(true), "我");
+    assert_eq!(result.matches[0].syllable_ends, result.preferred_ends);
 
     let result = m.composition_matches_for_script("wo'guo", &options, 3, false, |_| 0);
     assert_eq!(result.preferred_ends, [3, 6]);

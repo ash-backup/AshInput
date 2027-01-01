@@ -25,6 +25,7 @@ fn large_google_import_and_configuration_round_trip() {
         .map(|index| {
             let text = format!("词{index}");
             UserWord {
+                manual_weight: false,
                 word: Word::new(&text, &text, "ci").unwrap(),
                 weight: 17,
             }
@@ -141,6 +142,7 @@ fn reviewed_append_keeps_temporary_and_learning_limits() {
                 let text = format!("词{index}");
                 let temporary = format!("临{index}");
                 data.user_words.push(UserWord {
+                    manual_weight: false,
                     word: Word::new(&text, &text, "ci")?,
                     weight: 1,
                 });
@@ -158,6 +160,7 @@ fn reviewed_append_keeps_temporary_and_learning_limits() {
     let profile = before.account(id).unwrap();
     let word = Word::new("新词", "新词", "xin ci").unwrap();
     let addition = UserWord {
+        manual_weight: false,
         word: word.clone(),
         weight: 2,
     };

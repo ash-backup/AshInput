@@ -63,6 +63,7 @@ impl WordInput {
         let traditional = self.traditional.as_deref().unwrap_or(&self.simplified);
         let word = Word::new(&self.simplified, traditional, &self.pinyin).map_err(store_error)?;
         Ok(UserWord {
+            manual_weight: false,
             word,
             weight: self.weight as u8,
         })

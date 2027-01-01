@@ -50,8 +50,9 @@ pub struct CompositionMatch {
     pub entry: Entry,
     /// Whether the full input matches without abbreviations, fuzzy syllables or edits.
     pub exact: bool,
-    /// Dictionary weight with the caller's bonus. Composed phrases use the mean
-    /// score of their parts when compared with an exact match from another lexicon.
+    /// Whole entry with both complete and abbreviated syllables, without fuzzy or edited input.
+    pub mixed: bool,
+    /// Dictionary weight with the caller's bonus.
     pub frequency_score: i64,
     /// Whether matching the consumed spelling used correction.
     pub corrected: bool,
@@ -269,41 +270,21 @@ impl Matcher {
                 compare_whole(a, b)
             }
         };
-        let preferred_path = hits
+        // Only indexed entries may cover the full input. Unknown words
+        // start with a selectable first syllable, even when paginating.
+        let preferred_ends = hits
             .iter()
             .min_by(|a, b| compare(a, b))
             .map(|hit| hit.path)
-            .or(suffixes[0]);
-
+            .or(suffixes[0])
+            .map_or_else(Vec::new, |path| path.raw_ends(&input.raw_ends));
         if limit == 0 {
             return CompositionSearch {
                 matches: Vec::new(),
                 exact_spelling,
-                preferred_ends: preferred_path
-                    .map_or_else(Vec::new, |path| path.raw_ends(&input.raw_ends)),
+                preferred_ends,
             };
         }
-        if hits.is_empty() {
-            hits = self.compose(steps, &first, traditional, &bonus);
-        } else if exact_spelling && !hits.iter().any(|hit| hit.path.cost.exact()) {
-            // A whole-entry abbreviation or correction can otherwise hide an
-            // exact phrase composed from multiple entries.
-            hits.extend(
-                self.compose(steps, &first, traditional, &bonus)
-                    .into_iter()
-                    .filter(|hit| hit.path.cost.exact()),
-            );
-        }
-        let preferred_ends = preferred_path
-            .filter(|path| path.cost.exact())
-            .or_else(|| {
-                hits.iter()
-                    .filter(|hit| hit.path.cost.exact())
-                    .min_by(|a, b| compare(a, b))
-                    .map(|hit| hit.path)
-            })
-            .or(preferred_path)
-            .map_or_else(Vec::new, |path| path.raw_ends(&input.raw_ends));
         // Exact input only exposes boundaries also present in an exact split.
         let exact_prefix_ends = steps[0]
             .iter()
@@ -334,6 +315,7 @@ impl Matcher {
                 let tail = suffixes[stop].expect("candidate has a viable suffix");
                 CompositionMatch {
                     exact: stop == end && hit.path.cost.exact(),
+                    mixed: stop == end && hit.path.cost.mixed(hit.path.ends.count_ones()),
                     frequency_score: hit.frequency_score(),
                     entry: hit.entry.into_owned(),
                     corrected: hit.path.cost.corrected(),

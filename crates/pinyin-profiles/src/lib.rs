@@ -372,6 +372,10 @@ fn deserialize_pinyin<'de, D: serde::Deserializer<'de>>(decoder: D) -> std::resu
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct UserWord {
+    /// Legacy snapshots have no provenance. Only explicit character edits
+    /// bypass the built-in frequency prior.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub manual_weight: bool,
     pub word: Word,
     pub weight: u8,
 }
@@ -1168,7 +1172,7 @@ mod tests {
             data.appearance.theme = if weight == 80 { Theme::Dark } else { Theme::System };
             data.shortcuts.symbols = Some(format!("Ctrl + {}", weight / 10));
             data.frequencies.insert(word.simplified.clone(), -i32::from(weight));
-            data.user_words.push(UserWord { word, weight });
+            data.user_words.push(UserWord { manual_weight: false, word, weight });
             data.temporary_words.push(TemporaryWord {
                 word: Word::new("天气", "天氣", "tian qi")?,
                 observations: weight.into(),

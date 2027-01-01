@@ -324,7 +324,7 @@ fn parse_line(
     let weight = source_frequency.unwrap_or(1).clamp(1, 100) as u8;
     Ok(GooglePinyinEntry {
         line,
-        user_word: UserWord { word, weight },
+        user_word: UserWord { manual_weight: false, word, weight },
         source_frequency,
         already_exists: false,
     })

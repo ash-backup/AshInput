@@ -1,10 +1,10 @@
 a	吖	吖	26
 a	呵	呵	20
-a	啊	啊	43
+a	啊	啊	44
 a	嗄	嗄	19
 a	腌	腌	23
 a	锕	錒	12
-a	阿	阿	32
+a	阿	阿	33
 a a	啊啊	啊啊	24
 a a a	啊啊啊	啊啊啊	22
 a a a a	啊啊啊啊	啊啊啊啊	22
@@ -411,7 +411,7 @@ ai	唉	唉	29
 ai	啀	嘊	10
 ai	嗌	嗌	10
 ai	嗳	噯	19
-ai	埃	埃	25
+ai	埃	埃	26
 ai	壒	壒	10
 ai	娭	娭	10
 ai	嫒	嬡	13
@@ -431,7 +431,7 @@ ai	砹	砹	13
 ai	硙	磑	10
 ai	碍	礙	25
 ai	艾	艾	29
-ai	蔼	藹	12
+ai	蔼	藹	13
 ai	薆	薆	12
 ai	銰	銰	10
 ai	鑀	鑀	10
@@ -896,9 +896,9 @@ an	啽	啽	10
 an	垵	垵	10
 an	埯	埯	10
 an	媕	媕	10
-an	安	安	31
-an	岸	㟁	16
-an	岸	岸	24
+an	安	安	32
+an	岸	㟁	17
+an	岸	岸	25
 an	庵	庵	14
 an	庵	菴	6
 an	按	按	33
@@ -1460,7 +1460,7 @@ ang	昂	昂	25
 ang	昻	昻	10
 ang	枊	枊	10
 ang	盎	盎	19
-ang	肮	骯	14
+ang	肮	骯	16
 ang ang	昂昂	昂昂	10
 ang ang xi	昂昂溪	昂昂溪	10
 ang ang xi qu	昂昂溪区	昂昂溪區	10
@@ -1493,7 +1493,7 @@ ang yang	昂扬	昂揚	14
 ang yu xiang ji	盎盂相击	盎盂相擊	10
 ang yu xiang qiao	盎盂相敲	盎盂相敲	10
 ang zang	肮脏	骯髒	28
-ao	傲	傲	24
+ao	傲	傲	25
 ao	凹	凹	23
 ao	嗷	嗷	26
 ao	圫	圫	10
@@ -1761,12 +1761,12 @@ ao zu wei	奥组委	奧組委	18
 ba	㞎	㞎	10
 ba	丷	丷	10
 ba	仈	仈	12
-ba	伯	伯	16
+ba	伯	伯	17
 ba	八	八	32
 ba	叭	叭	21
 ba	吧	吧	44
-ba	坝	垻	17
-ba	坝	壩	17
+ba	坝	垻	18
+ba	坝	壩	18
 ba	妭	妭	10
 ba	岜	岜	12
 ba	峇	峇	10
@@ -1786,7 +1786,7 @@ ba	猈	猈	10
 ba	疤	疤	26
 ba	笆	笆	14
 ba	粑	粑	14
-ba	罢	罷	23
+ba	罢	罷	24
 ba	耙	耙	15
 ba	芭	芭	24
 ba	茇	茇	12
@@ -1796,8 +1796,8 @@ ba	豝	豝	10
 ba	跋	跋	16
 ba	軷	軷	10
 ba	钯	鈀	15
-ba	霸	覇	15
-ba	霸	霸	23
+ba	霸	覇	16
+ba	霸	霸	24
 ba	靶	靶	22
 ba	魃	魃	12
 ba	鲃	䰾	10
@@ -2386,12 +2386,12 @@ bai	摆	擺	31
 bai	摆	襬	31
 bai	柏	柏	24
 bai	柏	栢	16
-bai	白	白	32
-bai	百	百	29
+bai	白	白	33
+bai	百	百	30
 bai	稗	稗	14
 bai	稗	粺	14
 bai	竡	竡	10
-bai	败	敗	26
+bai	败	敗	27
 bai	韛	韛	10
 bai ai xing	白矮星	白矮星	15
 bai an ju	百安居	百安居	19
@@ -3210,7 +3210,7 @@ ban	秚	秚	10
 ban	粄	粄	10
 ban	绊	絆	23
 ban	舨	舨	10
-ban	般	般	30
+ban	般	般	31
 ban	钣	鈑	12
 ban	阪	阪	20
 ban	颁	頒	22
@@ -3741,20 +3741,20 @@ bang	搒	搒	10
 bang	旁	旁	12
 bang	梆	梆	21
 bang	棒	棒	38
-bang	榜	榜	22
-bang	榜	牓	14
+bang	榜	榜	23
+bang	榜	牓	15
 bang	浜	浜	16
 bang	玤	玤	10
 bang	磅	磅	30
 bang	绑	綁	30
-bang	膀	膀	16
-bang	膀	髈	8
+bang	膀	膀	18
+bang	膀	髈	10
 bang	艕	艕	10
 bang	蒡	蒡	10
 bang	蚌	蚌	18
 bang	蜯	蜯	10
-bang	谤	謗	12
-bang	邦	邦	24
+bang	谤	謗	13
+bang	邦	邦	25
 bang	镑	鎊	26
 bang	𠳐	𠳐	10
 bang ban	帮办	幫辦	13
@@ -3884,12 +3884,12 @@ bao	报	報	31
 bao	抱	抱	32
 bao	暴	暴	27
 bao	曓	曓	10
-bao	曝	曝	17
+bao	曝	曝	18
 bao	瀑	瀑	10
 bao	炮	炮	10
 bao	煲	煲	20
 bao	爆	爆	30
-bao	胞	胞	18
+bao	胞	胞	20
 bao	苞	苞	18
 bao	菢	菢	13
 bao	葆	葆	15
@@ -4687,15 +4687,15 @@ bao zuo	宝座	寶座	21
 bei	倍	倍	30
 bei	偝	偝	10
 bei	僃	僃	10
-bei	北	北	29
+bei	北	北	30
 bei	卑	卑	22
 bei	呗	唄	26
-bei	备	俻	18
-bei	备	備	26
+bei	备	俻	20
+bei	备	備	28
 bei	孛	孛	20
 bei	悖	悖	18
 bei	悖	誖	10
-bei	悲	悲	22
+bei	悲	悲	23
 bei	惫	憊	17
 bei	杯	杯	35
 bei	杯	桮	27
@@ -4707,13 +4707,13 @@ bei	琲	琲	10
 bei	碑	碑	19
 bei	碚	碚	12
 bei	糒	糒	10
-bei	背	揹	23
-bei	背	背	31
+bei	背	揹	24
+bei	背	背	32
 bei	臂	臂	14
 bei	蓓	蓓	15
 bei	被	被	42
 bei	褙	褙	10
-bei	贝	貝	28
+bei	贝	貝	29
 bei	辈	輩	23
 bei	邶	邶	10
 bei	鉳	鉳	10
@@ -5711,12 +5711,12 @@ bi	婢	婢	12
 bi	嬖	嬖	12
 bi	屄	屄	20
 bi	币	幣	24
-bi	庇	庇	21
+bi	庇	庇	22
 bi	庳	庳	10
 bi	弊	弊	20
 bi	弼	弼	13
-bi	彼	彼	23
-bi	必	必	28
+bi	彼	彼	24
+bi	必	必	29
 bi	怭	怭	10
 bi	愊	愊	10
 bi	愎	愎	10
@@ -5726,7 +5726,7 @@ bi	柲	柲	10
 bi	梐	梐	10
 bi	楅	楅	12
 bi	比	比	38
-bi	毕	畢	25
+bi	毕	畢	26
 bi	毖	毖	15
 bi	毙	斃	27
 bi	毙	獘	27
@@ -5744,7 +5744,7 @@ bi	璧	璧	17
 bi	畀	畀	18
 bi	畁	畁	10
 bi	疕	疕	10
-bi	痹	痺	13
+bi	痹	痺	14
 bi	皀	皀	10
 bi	皕	皕	10
 bi	碧	碧	25
@@ -5779,7 +5779,7 @@ bi	逼	偪	24
 bi	逼	逼	32
 bi	避	避	26
 bi	邲	邲	10
-bi	鄙	鄙	17
+bi	鄙	鄙	18
 bi	鎞	鎞	10
 bi	铋	鉍	14
 bi	閇	閇	10
@@ -6415,7 +6415,7 @@ bian	艑	艑	10
 bian	苄	苄	14
 bian	萹	萹	10
 bian	藊	藊	10
-bian	蝙	蝙	13
+bian	蝙	蝙	15
 bian	褊	褊	12
 bian	贬	貶	19
 bian	辨	辨	23
@@ -6882,12 +6882,12 @@ biang	𰻝	𰻞	10
 biang biang mian	𰻝𰻝面	𰻞𰻞麵	10
 biao	俵	俵	12
 biao	儦	儦	10
-biao	婊	婊	18
+biao	婊	婊	20
 biao	嫑	嫑	10
 biao	彪	彪	21
 biao	摽	摽	10
 biao	杓	杓	12
-biao	标	標	26
+biao	标	標	27
 biao	滮	滮	10
 biao	瀌	瀌	10
 biao	熛	熛	10
@@ -6899,8 +6899,8 @@ biao	膔	膔	10
 biao	膘	膘	18
 biao	膘	臕	10
 biao	藨	藨	10
-biao	表	表	30
-biao	表	錶	30
+biao	表	表	31
+biao	表	錶	31
 biao	裱	裱	20
 biao	褾	褾	10
 biao	镖	鏢	24
@@ -7117,7 +7117,7 @@ bie	别	彆	42
 bie	憋	憋	26
 bie	瘪	㿜	14
 bie	瘪	癟	22
-bie	蹩	蹩	13
+bie	蹩	蹩	14
 bie	鳖	鱉	17
 bie	鳖	鼈	9
 bie bian	鳖边	鱉邊	10
@@ -7189,14 +7189,14 @@ bie zi	别子	別子	10
 bie zi	别字	別字	13
 bie zui	别嘴	彆嘴	10
 bin	傧	儐	13
-bin	宾	賓	26
+bin	宾	賓	27
 bin	彬	彬	20
 bin	摈	擯	15
 bin	斌	斌	24
-bin	槟	檳	13
-bin	殡	殯	12
+bin	槟	檳	16
+bin	殡	殯	13
 bin	滨	濱	19
-bin	濒	瀕	12
+bin	濒	瀕	13
 bin	玢	玢	12
 bin	璸	璸	10
 bin	缤	繽	13
@@ -7312,8 +7312,8 @@ bing	昺	昺	10
 bing	柄	柄	24
 bing	栟	栟	10
 bing	梹	梹	10
-bing	槟	檳	12
-bing	炳	炳	13
+bing	槟	檳	14
+bing	炳	炳	14
 bing	病	病	33
 bing	禀	稟	20
 bing	秉	秉	17
@@ -7749,11 +7749,11 @@ bo	砵	砵	10
 bo	礴	礡	12
 bo	箔	箔	17
 bo	簸	簸	14
-bo	脖	脖	18
-bo	膊	膊	16
+bo	脖	脖	20
+bo	膊	膊	18
 bo	般	般	20
 bo	舶	舶	12
-bo	菠	菠	12
+bo	菠	菠	14
 bo	葧	葧	10
 bo	蕃	蕃	10
 bo	薄	薄	25
@@ -8300,7 +8300,7 @@ bo zu	跛足	跛足	10
 bo zui	驳嘴	駁嘴	10
 bu	㘵	㘵	10
 bu	不	不	48
-bu	卜	卜	22
+bu	卜	卜	23
 bu	卟	卟	17
 bu	吥	吥	17
 bu	哺	哺	13
@@ -8311,9 +8311,9 @@ bu	埠	埠	13
 bu	堡	堡	14
 bu	布	佈	23
 bu	布	布	31
-bu	怖	怖	18
+bu	怖	怖	21
 bu	悑	悑	10
-bu	捕	捕	25
+bu	捕	捕	26
 bu	捗	捗	10
 bu	晡	晡	13
 bu	步	步	34
@@ -8323,7 +8323,7 @@ bu	瓿	瓿	10
 bu	篰	篰	10
 bu	簿	簿	24
 bu	蔀	蔀	10
-bu	补	補	27
+bu	补	補	28
 bu	逋	逋	13
 bu	部	部	34
 bu	醭	醭	10
@@ -9923,14 +9923,14 @@ cai	寀	寀	10
 cai	彩	彩	27
 cai	才	才	40
 cai	才	纔	40
-cai	材	材	22
+cai	材	材	23
 cai	猜	猜	35
 cai	睬	倸	12
 cai	睬	睬	20
 cai	縩	縩	10
 cai	菜	菜	31
 cai	蔡	蔡	20
-cai	裁	裁	23
+cai	裁	裁	24
 cai	财	財	24
 cai	踩	跴	22
 cai	踩	踩	30
@@ -10269,20 +10269,20 @@ cai zi	才子	才子	17
 cai zi	菜籽	菜籽	10
 cai zi jia ren	才子佳人	才子佳人	10
 cai zi you	菜籽油	菜籽油	12
-can	参	㕘	16
-can	参	參	24
-can	参	叅	16
+can	参	㕘	18
+can	参	參	26
+can	参	叅	18
 can	喰	喰	10
 can	孱	孱	12
 can	惨	慘	30
-can	惭	慙	10
-can	惭	慚	18
+can	惭	慙	11
+can	惭	慚	19
 can	憯	憯	10
 can	朁	朁	10
 can	歺	歺	10
 can	残	殘	26
 can	湌	湌	10
-can	灿	燦	17
+can	灿	燦	18
 can	璨	璨	12
 can	粲	粲	15
 can	蚕	蠶	18
@@ -10514,8 +10514,8 @@ cang	伧	傖	10
 cang	凔	凔	10
 cang	沧	滄	14
 cang	舱	艙	27
-cang	苍	蒼	21
-cang	藏	藏	32
+cang	苍	蒼	22
+cang	藏	藏	33
 cang	鑶	鑶	10
 cang	鸧	鶬	10
 cang bai	苍白	蒼白	25
@@ -10638,8 +10638,8 @@ cao	糙	糙	19
 cao	肏	肏	16
 cao	艚	艚	10
 cao	艹	艹	18
-cao	草	艸	20
-cao	草	草	28
+cao	草	艸	21
+cao	草	草	29
 cao	蓸	蓸	10
 cao	螬	螬	10
 cao	鄵	鄵	10
@@ -10825,14 +10825,14 @@ cao zuo zhe	操作者	操作者	17
 ce	䇲	䇲	10
 ce	侧	側	28
 ce	册	冊	23
-ce	厕	厠	14
-ce	厕	廁	22
+ce	厕	厠	15
+ce	厕	廁	23
 ce	恻	惻	14
 ce	测	測	28
 ce	畟	畟	10
-ce	策	策	22
-ce	策	筞	14
-ce	策	筴	14
+ce	策	策	23
+ce	策	筞	15
+ce	策	筴	15
 ce	茦	茦	10
 ce	荝	萴	10
 ce bao	测报	測報	10
@@ -10939,7 +10939,7 @@ ce zhong dian	侧重点	側重點	13
 ce zi	册子	冊子	19
 ce zu	厕足	廁足	10
 cen	㟥	嵾	10
-cen	参	參	12
+cen	参	參	14
 cen	岑	岑	15
 cen	涔	涔	13
 cen ci	参差	參差	15
@@ -10953,7 +10953,7 @@ cen xi shi	岑溪市	岑溪市	10
 ceng	噌	噌	17
 ceng	层	層	31
 ceng	嶒	嶒	10
-ceng	曾	曾	32
+ceng	曾	曾	33
 ceng	蹭	蹭	24
 ceng bao	层报	層報	12
 ceng bei	曾被	曾被	21
@@ -11016,8 +11016,8 @@ cha	喳	喳	10
 cha	嚓	嚓	16
 cha	垞	垞	10
 cha	姹	奼	14
-cha	察	察	23
-cha	察	詧	15
+cha	察	察	26
+cha	察	詧	18
 cha	岔	岔	20
 cha	嵖	嵖	10
 cha	差	差	32
@@ -11389,8 +11389,8 @@ chai zhang	拆账	拆賬	10
 chai zhuang	拆装	拆裝	18
 chai zi	拆字	拆字	10
 chan	丳	丳	10
-chan	产	產	27
-chan	产	産	19
+chan	产	產	28
+chan	产	産	20
 chan	僝	僝	10
 chan	儃	儃	12
 chan	儳	儳	12
@@ -11633,22 +11633,22 @@ chang	䠀	䠀	10
 chang	伥	倀	12
 chang	倘	倘	10
 chang	倡	倡	16
-chang	偿	償	23
+chang	偿	償	24
 chang	厂	廠	28
 chang	厰	厰	10
 chang	唱	唱	35
 chang	场	場	36
 chang	场	塲	28
-chang	娼	娼	16
+chang	娼	娼	17
 chang	嫦	嫦	14
-chang	尝	嘗	28
-chang	尝	嚐	28
-chang	尝	甞	20
-chang	常	常	31
+chang	尝	嘗	29
+chang	尝	嚐	29
+chang	尝	甞	21
+chang	常	常	32
 chang	徜	徜	12
 chang	怅	悵	15
 chang	惝	惝	10
-chang	敞	敞	21
+chang	敞	敞	22
 chang	昌	昌	22
 chang	昶	昶	16
 chang	氅	氅	12
@@ -12222,7 +12222,7 @@ chang zuo ren	唱作人	唱作人	10
 chao	剿	剿	10
 chao	剿	勦	2
 chao	吵	吵	32
-chao	嘲	嘲	19
+chao	嘲	嘲	20
 chao	巢	巢	24
 chao	弨	弨	10
 chao	怊	怊	10
@@ -12232,7 +12232,7 @@ chao	朝	朝	31
 chao	潮	潮	24
 chao	炒	炒	30
 chao	焯	焯	15
-chao	绰	綽	15
+chao	绰	綽	16
 chao	耖	耖	10
 chao	訬	訬	10
 chao	超	超	33
@@ -12732,11 +12732,11 @@ chen	尘	塵	25
 chen	忱	忱	15
 chen	抻	抻	17
 chen	搷	搷	10
-chen	晨	晨	22
+chen	晨	晨	23
 chen	梣	梣	10
 chen	榇	櫬	10
-chen	沉	沈	19
-chen	沉	沉	27
+chen	沉	沈	20
+chen	沉	沉	28
 chen	煁	煁	10
 chen	爯	爯	10
 chen	琛	琛	12
@@ -12744,7 +12744,7 @@ chen	疢	疢	10
 chen	瞋	瞋	13
 chen	碜	磣	12
 chen	称	稱	20
-chen	臣	臣	21
+chen	臣	臣	22
 chen	茞	茞	10
 chen	蔯	蔯	10
 chen	衬	襯	23
@@ -12753,7 +12753,7 @@ chen	谶	讖	12
 chen	賝	賝	10
 chen	趁	趁	28
 chen	趁	趂	20
-chen	辰	辰	18
+chen	辰	辰	19
 chen	郴	郴	16
 chen	陈	陳	28
 chen	龀	齔	10
@@ -13035,7 +13035,7 @@ cheng	庱	庱	10
 cheng	悜	悜	13
 cheng	惩	懲	20
 cheng	成	成	37
-cheng	承	承	21
+cheng	承	承	24
 cheng	撑	撐	29
 cheng	晟	晟	10
 cheng	晿	晿	10
@@ -13044,8 +13044,8 @@ cheng	柽	檉	10
 cheng	樘	樘	10
 cheng	橕	橕	10
 cheng	橙	橙	23
-cheng	澄	澂	7
-cheng	澄	澄	15
+cheng	澄	澂	8
+cheng	澄	澄	16
 cheng	爯	爯	10
 cheng	牚	牚	10
 cheng	珵	珵	10
@@ -13055,11 +13055,11 @@ cheng	盛	盛	15
 cheng	瞠	瞠	12
 cheng	秤	秤	20
 cheng	称	稱	30
-cheng	程	程	26
+cheng	程	程	27
 cheng	罉	罉	10
 cheng	蛏	蟶	12
 cheng	裎	裎	12
-cheng	诚	誠	22
+cheng	诚	誠	23
 cheng	赪	赬	10
 cheng	逞	逞	22
 cheng	郕	郕	10
@@ -13598,9 +13598,9 @@ cheng zuo	乘坐	乘坐	26
 cheng zuo	承做	承做	10
 cheng zuo	称作	稱作	26
 cheng zuo	称做	稱做	16
-chi	侈	侈	12
+chi	侈	侈	13
 chi	傺	傺	10
-chi	匙	匙	19
+chi	匙	匙	20
 chi	叱	叱	17
 chi	吃	吃	39
 chi	吃	喫	31
@@ -13619,24 +13619,24 @@ chi	彳	彳	16
 chi	彽	彽	12
 chi	扡	扡	12
 chi	抶	抶	10
-chi	持	持	26
+chi	持	持	27
 chi	摛	摛	10
 chi	敇	敇	10
 chi	敕	勅	6
 chi	敕	勑	6
 chi	敕	敕	14
-chi	斥	斥	16
+chi	斥	斥	17
 chi	樆	樆	10
 chi	欼	欼	10
-chi	池	池	25
+chi	池	池	26
 chi	炽	熾	17
 chi	瓻	瓻	10
 chi	痓	痓	10
-chi	痴	痴	24
-chi	痴	癡	16
+chi	痴	痴	25
+chi	痴	癡	17
 chi	瘛	瘛	10
 chi	眵	眵	10
-chi	离	离	24
+chi	离	离	25
 chi	竾	竾	10
 chi	笞	笞	13
 chi	箎	箎	10
@@ -14103,11 +14103,11 @@ chi zu	赤足	赤足	15
 chi zui	痴醉	痴醉	10
 chi zui qian ya	赤嘴潜鸭	赤嘴潛鴨	10
 chong	㳘	㳘	10
-chong	充	充	24
+chong	充	充	25
 chong	冲	沖	33
 chong	冲	衝	33
-chong	宠	寵	23
-chong	崇	崇	19
+chong	宠	寵	24
+chong	崇	崇	20
 chong	忡	忡	13
 chong	憃	憃	10
 chong	憧	憧	12
@@ -14684,7 +14684,7 @@ chu	䝙	貙	10
 chu	䢺	䢺	10
 chu	亍	亍	16
 chu	俶	俶	12
-chu	储	儲	25
+chu	储	儲	26
 chu	儊	儊	10
 chu	処	処	16
 chu	出	出	40
@@ -14700,7 +14700,7 @@ chu	怵	怵	15
 chu	憷	憷	10
 chu	搐	搐	15
 chu	杵	杵	20
-chu	楚	楚	25
+chu	楚	楚	26
 chu	楮	楮	13
 chu	樗	樗	13
 chu	橱	櫥	20
@@ -14709,7 +14709,7 @@ chu	滁	滁	14
 chu	濋	濋	12
 chu	畜	畜	24
 chu	矗	矗	15
-chu	础	礎	13
+chu	础	礎	16
 chu	篨	篨	10
 chu	绌	絀	12
 chu	耡	耡	10
@@ -14726,7 +14726,7 @@ chu	鉏	鉏	10
 chu	锄	鋤	16
 chu	閦	閦	10
 chu	除	除	28
-chu	雏	雛	19
+chu	雏	雛	20
 chu	黜	黜	13
 chu	𬸅	鶵	10
 chu ai ji ji	出埃及记	出埃及記	10
@@ -15703,9 +15703,9 @@ chuan zi	川资	川資	10
 chuan zi	椽子	椽子	14
 chuan zi wen	川字纹	川字紋	10
 chuan zong jie dai	传宗接代	傳宗接代	17
-chuang	创	剏	18
-chuang	创	剙	18
-chuang	创	創	26
+chuang	创	剏	19
+chuang	创	剙	19
+chuang	创	創	27
 chuang	刱	刱	10
 chuang	噇	噇	10
 chuang	囱	囪	13
@@ -15999,8 +15999,8 @@ chun	㵮	㵮	10
 chun	䲠	鰆	10
 chun	唇	唇	27
 chun	唇	脣	19
-chun	春	旾	17
-chun	春	春	25
+chun	春	旾	18
+chun	春	春	26
 chun	杶	杶	10
 chun	椿	椿	13
 chun	淳	淳	21
@@ -16227,7 +16227,7 @@ chuo	擉	擉	10
 chuo	歠	歠	10
 chuo	畷	畷	10
 chuo	磭	磭	10
-chuo	绰	綽	15
+chuo	绰	綽	16
 chuo	缀	綴	10
 chuo	踔	踔	10
 chuo	辍	輟	16
@@ -16280,14 +16280,14 @@ ci	刺	刺	30
 ci	刾	刾	10
 ci	呲	呲	10
 ci	差	差	16
-ci	慈	慈	19
+ci	慈	慈	21
 ci	朿	朿	10
 ci	次	次	40
 ci	此	此	35
 ci	泚	泚	12
 ci	玼	玼	10
-ci	瓷	瓷	19
-ci	疵	疵	12
+ci	瓷	瓷	20
+ci	疵	疵	13
 ci	磁	磁	24
 ci	祠	祠	15
 ci	糍	糍	12
@@ -16301,8 +16301,8 @@ ci	词	䛐	25
 ci	词	詞	33
 ci	赐	賜	27
 ci	跐	跐	15
-ci	辞	辤	17
-ci	辞	辭	25
+ci	辞	辤	18
+ci	辞	辭	26
 ci	雌	雌	22
 ci	骴	骴	10
 ci	鹚	鶿	12
@@ -16655,9 +16655,9 @@ ci zu	词组	詞組	17
 cong	丛	叢	20
 cong	从	从	32
 cong	从	從	40
-cong	匆	匆	14
-cong	匆	怱	6
-cong	匆	悤	6
+cong	匆	匆	16
+cong	匆	怱	8
+cong	匆	悤	8
 cong	囱	囪	13
 cong	従	従	12
 cong	悰	悰	10
@@ -16670,7 +16670,7 @@ cong	琮	琮	15
 cong	璁	璁	14
 cong	聡	聡	10
 cong	聦	聦	10
-cong	聪	聰	23
+cong	聪	聰	24
 cong	苁	蓯	12
 cong	葱	蔥	22
 cong	賨	賨	10
@@ -16828,7 +16828,7 @@ cou shou	凑手	湊手	10
 cou shu	凑数	湊數	15
 cou zu	凑足	湊足	14
 cu	䠞	䠞	10
-cu	促	促	19
+cu	促	促	20
 cu	卒	卒	10
 cu	徂	徂	13
 cu	殂	殂	12
@@ -17003,7 +17003,7 @@ cui	璀	璀	12
 cui	瘁	瘁	14
 cui	磪	磪	10
 cui	竁	竁	10
-cui	粹	粹	15
+cui	粹	粹	17
 cui	綷	綷	10
 cui	缞	縗	10
 cui	翠	翠	23
@@ -17096,7 +17096,7 @@ cui zheng	催证	催證	10
 cun	刌	刌	10
 cun	吋	吋	19
 cun	壿	壿	10
-cun	存	存	29
+cun	存	存	30
 cun	寸	寸	27
 cun	忖	忖	12
 cun	村	村	28
@@ -17205,7 +17205,7 @@ cuo	剒	剒	10
 cuo	厝	厝	15
 cuo	嵯	嵯	10
 cuo	挫	挫	22
-cuo	措	措	18
+cuo	措	措	19
 cuo	搓	搓	22
 cuo	撮	撮	19
 cuo	棤	棤	10
@@ -17303,7 +17303,7 @@ cuo zong	错综	錯綜	10
 cuo zong fu za	错综复杂	錯綜複雜	19
 da	剳	剳	10
 da	咑	咑	10
-da	哒	噠	23
+da	哒	噠	24
 da	嗒	嗒	25
 da	垯	墶	10
 da	大	大	40
@@ -17317,7 +17317,7 @@ da	炟	炟	10
 da	疸	疸	10
 da	瘩	瘩	16
 da	笪	笪	12
-da	答	答	28
+da	答	答	29
 da	繨	繨	10
 da	羍	羍	10
 da	耷	耷	12
@@ -19023,11 +19023,11 @@ dai	埭	埭	14
 dai	大	大	22
 dai	岱	岱	16
 dai	带	帶	39
-dai	待	待	34
+dai	待	待	35
 dai	怠	怠	16
 dai	戴	戴	33
 dai	槑	槑	10
-dai	歹	歹	15
+dai	歹	歹	16
 dai	歺	歺	10
 dai	殆	殆	15
 dai	玳	玳	14
@@ -19355,10 +19355,10 @@ dan	弹	彈	27
 dan	惮	憚	14
 dan	憺	憺	10
 dan	抌	抌	10
-dan	担	擔	24
+dan	担	擔	26
 dan	掸	撣	16
 dan	撢	撢	10
-dan	旦	旦	20
+dan	旦	旦	22
 dan	柦	柦	10
 dan	殚	殫	14
 dan	氮	氮	22
@@ -19383,7 +19383,7 @@ dan	萏	萏	10
 dan	蛋	蛋	32
 dan	蜑	蜑	10
 dan	襌	襌	10
-dan	诞	誕	20
+dan	诞	誕	22
 dan	赕	賧	12
 dan	郸	鄲	10
 dan	酖	酖	10
@@ -19897,8 +19897,8 @@ dang	珰	璫	10
 dang	砀	碭	13
 dang	筜	簹	10
 dang	簜	簜	10
-dang	荡	盪	15
-dang	荡	蕩	23
+dang	荡	盪	16
+dang	荡	蕩	24
 dang	菪	菪	10
 dang	蟷	蟷	10
 dang	裆	襠	18
@@ -20105,27 +20105,27 @@ dang zu shu ji	党组书记	黨組書記	19
 dang zu zhi	党组织	黨組織	23
 dang zuo	当作	當作	30
 dang zuo	当做	當做	24
-dao	倒	倒	34
+dao	倒	倒	35
 dao	刀	刀	32
 dao	刂	刂	16
 dao	到	到	44
 dao	叨	叨	23
 dao	壔	壔	10
-dao	导	導	25
+dao	导	導	26
 dao	岛	㠀	24
 dao	岛	島	32
 dao	嶋	嶋	15
 dao	嶌	嶌	10
 dao	帱	幬	10
 dao	忉	忉	13
-dao	悼	悼	17
+dao	悼	悼	18
 dao	捣	搗	23
 dao	捯	捯	12
 dao	擣	擣	10
 dao	氘	氘	13
 dao	焘	燾	10
 dao	盗	盜	26
-dao	祷	禱	19
+dao	祷	禱	21
 dao	禂	禂	10
 dao	稲	稲	12
 dao	稻	稻	16
@@ -20133,8 +20133,8 @@ dao	纛	纛	13
 dao	翿	翿	10
 dao	舠	舠	10
 dao	衟	衟	10
-dao	蹈	蹈	20
-dao	道	道	33
+dao	蹈	蹈	22
+dao	道	道	34
 dao	鱽	魛	10
 dao an	到案	到案	10
 dao an jia	到岸价	到岸價	10
@@ -20821,7 +20821,7 @@ de zhu	得住	得住	20
 de zou	地走	地走	20
 de zui	得罪	得罪	24
 de zuo	地做	地做	18
-dei	得	得	37
+dei	得	得	38
 dei duo	得多	得多	19
 dei hao	得好	得好	18
 dei kan	得看	得看	10
@@ -20833,8 +20833,8 @@ dei you	得有	得有	17
 den	㩐	㩐	10
 den	扽	扽	13
 deng	僜	僜	10
-deng	凳	凳	21
-deng	凳	櫈	13
+deng	凳	凳	22
+deng	凳	櫈	14
 deng	噔	噔	15
 deng	嶝	嶝	10
 deng	戥	戥	10
@@ -20847,7 +20847,7 @@ deng	等	等	40
 deng	簦	簦	10
 deng	豋	豋	10
 deng	蹬	蹬	22
-deng	邓	鄧	22
+deng	邓	鄧	23
 deng	镫	鐙	15
 deng an	登岸	登岸	14
 deng bao	登报	登報	18
@@ -21061,7 +21061,7 @@ di	俤	俤	10
 di	呧	呧	10
 di	哋	哋	10
 di	啲	啲	10
-di	嘀	嘀	20
+di	嘀	嘀	21
 di	地	地	37
 di	坻	坻	10
 di	堤	堤	23
@@ -21069,10 +21069,10 @@ di	堤	隄	15
 di	墬	墬	10
 di	娣	娣	13
 di	嫡	嫡	13
-di	帝	帝	25
+di	帝	帝	27
 di	底	底	33
 di	廸	廸	10
-di	弟	弟	25
+di	弟	弟	26
 di	弤	弤	10
 di	抵	抵	24
 di	提	提	13
@@ -21086,7 +21086,7 @@ di	涤	滌	13
 di	渧	渧	10
 di	滴	滴	29
 di	牴	牴	10
-di	狄	狄	25
+di	狄	狄	26
 di	玓	玓	10
 di	珶	珶	10
 di	甋	甋	10
@@ -21119,7 +21119,7 @@ di	蹢	蹢	10
 di	迪	迪	30
 di	递	遞	25
 di	遰	遰	10
-di	邸	邸	13
+di	邸	邸	14
 di	釱	釱	10
 di	鍉	鍉	10
 di	镝	鏑	13
@@ -22032,7 +22032,7 @@ dian	奠	奠	13
 dian	巅	巔	20
 dian	巓	巓	10
 dian	店	店	34
-dian	惦	惦	15
+dian	惦	惦	16
 dian	扂	扂	10
 dian	掂	掂	22
 dian	攧	攧	10
@@ -22042,9 +22042,9 @@ dian	淀	淀	13
 dian	淀	澱	13
 dian	滇	滇	19
 dian	点	點	42
-dian	玷	玷	12
+dian	玷	玷	13
 dian	琠	琠	10
-dian	电	電	31
+dian	电	電	32
 dian	甸	甸	17
 dian	痁	痁	10
 dian	瘨	瘨	10
@@ -22694,11 +22694,11 @@ diao	貂	貂	22
 diao	钓	釣	27
 diao	铞	銱	10
 diao	铫	銚	10
-diao	雕	彫	14
-diao	雕	雕	22
-diao	雕	鵰	22
+diao	雕	彫	15
+diao	雕	雕	23
+diao	雕	鵰	23
 diao	鲷	鯛	16
-diao	鸟	鳥	13
+diao	鸟	鳥	14
 diao ban	雕版	雕版	14
 diao bang zi	吊膀子	吊膀子	10
 diao bao	屌爆	屌爆	10
@@ -22934,8 +22934,8 @@ die	叠	曡	16
 die	叠	疉	16
 die	叠	疊	24
 die	咥	咥	10
-die	喋	啑	9
-die	喋	喋	17
+die	喋	啑	10
+die	喋	喋	18
 die	垤	垤	10
 die	堞	堞	12
 die	昳	昳	10
@@ -22952,7 +22952,7 @@ die	耊	耊	10
 die	耋	耋	12
 die	蝶	蜨	12
 die	蝶	蝶	20
-die	谍	諜	19
+die	谍	諜	20
 die	跌	跌	25
 die	跕	跕	10
 die	蹀	蹀	10
@@ -23440,7 +23440,7 @@ ding zuo	定作	定作	10
 ding zuo	定做	定做	22
 ding zuo	订做	訂做	18
 ding zuo lv	定座率	定座率	10
-diu	丢	丟	33
+diu	丢	丟	34
 diu	铥	銩	12
 diu bao	丢包	丟包	17
 diu chou	丢丑	丟丑	15
@@ -23471,7 +23471,7 @@ diu shi	丢失	丟失	26
 diu shou	丢手	丟手	15
 diu wu sha mao	丢乌纱帽	丟烏紗帽	10
 diu xia	丢下	丟下	20
-dong	东	東	30
+dong	东	東	31
 dong	丼	丼	10
 dong	侗	侗	14
 dong	冬	冬	24
@@ -24273,9 +24273,9 @@ du	厾	厾	10
 du	喥	喥	10
 du	嘟	嘟	23
 du	堵	堵	27
-du	妒	妒	19
-du	妒	妬	11
-du	度	度	31
+du	妒	妒	20
+du	妒	妬	12
+du	度	度	32
 du	杜	杜	28
 du	椟	櫝	12
 du	毒	毒	30
@@ -24767,7 +24767,7 @@ duan	簖	籪	10
 duan	缎	緞	18
 duan	腶	腶	10
 duan	鍴	鍴	10
-duan	锻	鍛	17
+duan	锻	鍛	18
 duan an	断案	斷案	13
 duan ban	短板	短板	10
 duan bei	断背	斷背	10
@@ -25009,7 +25009,7 @@ dui	塠	塠	10
 dui	对	對	44
 dui	怼	懟	12
 dui	憝	憝	10
-dui	敦	敦	13
+dui	敦	敦	14
 dui	碓	碓	14
 dui	譈	譈	10
 dui	追	追	22
@@ -25275,8 +25275,8 @@ dun	墩	墪	12
 dun	墫	墫	10
 dun	庉	庉	10
 dun	惇	惇	12
-dun	敦	㪟	14
-dun	敦	敦	22
+dun	敦	㪟	15
+dun	敦	敦	23
 dun	沌	沌	14
 dun	炖	燉	25
 dun	盹	盹	22
@@ -25815,7 +25815,7 @@ e	呝	呝	10
 e	咢	咢	10
 e	咹	咹	12
 e	哦	哦	38
-e	噩	噩	15
+e	噩	噩	17
 e	囮	囮	10
 e	垩	堊	12
 e	堨	堨	10
@@ -25862,15 +25862,15 @@ e	阨	阨	10
 e	阿	阿	14
 e	頞	頞	10
 e	颚	顎	18
-e	额	頟	18
-e	额	額	26
+e	额	頟	19
+e	额	額	27
 e	餩	餩	10
 e	饿	餓	32
-e	鳄	鰐	14
-e	鳄	鱷	22
-e	鹅	䳘	17
-e	鹅	鵝	25
-e	鹅	鵞	17
+e	鳄	鰐	15
+e	鳄	鱷	23
+e	鹅	䳘	18
+e	鹅	鵝	26
+e	鹅	鵞	18
 e	鹗	鶚	12
 e	𫫇	噁	10
 e ba	恶霸	惡霸	20
@@ -26671,8 +26671,8 @@ er zi	饵子	餌子	10
 er zuo	而作	而作	17
 er zuo	而坐	而坐	17
 fa	䂲	䂲	10
-fa	乏	乏	18
-fa	伐	伐	18
+fa	乏	乏	19
+fa	伐	伐	19
 fa	佱	佱	10
 fa	发	發	35
 fa	发	髮	35
@@ -27164,8 +27164,8 @@ fa zi lu la	法兹鲁拉	法茲魯拉	10
 fa zu	发足	發足	10
 fa zuo	发作	發作	28
 fa zuo xing shi shui bing	发作性嗜睡病	發作性嗜睡病	10
-fan	凡	凡	24
-fan	凡	凢	16
+fan	凡	凡	25
+fan	凡	凢	17
 fan	反	反	31
 fan	墦	墦	10
 fan	嬎	嬎	10
@@ -27193,14 +27193,14 @@ fan	笲	笲	10
 fan	笵	笵	10
 fan	籓	籓	10
 fan	籵	籵	10
-fan	繁	緐	9
-fan	繁	繁	17
+fan	繁	緐	10
+fan	繁	繁	18
 fan	繙	繙	10
 fan	翻	翻	31
 fan	翻	飜	23
 fan	膰	膰	10
-fan	范	範	25
-fan	范	范	25
+fan	范	範	26
+fan	范	范	26
 fan	蕃	蕃	15
 fan	薠	薠	10
 fan	藩	藩	21
@@ -27208,7 +27208,7 @@ fan	蘩	蘩	12
 fan	蠜	蠜	10
 fan	贩	販	22
 fan	蹯	蹯	10
-fan	返	返	22
+fan	返	返	23
 fan	钒	釩	12
 fan	飰	飰	10
 fan	饭	飯	31
@@ -27882,15 +27882,15 @@ fan zuo	反坐	反坐	10
 fan zuo	翻作	翻作	10
 fan zuo yong	反作用	反作用	18
 fan zuo yong li	反作用力	反作用力	15
-fang	仿	仿	22
-fang	仿	倣	14
+fang	仿	仿	23
+fang	仿	倣	15
 fang	匚	匚	10
 fang	坊	坊	22
-fang	妨	妨	16
+fang	妨	妨	17
 fang	彷	彷	14
 fang	房	房	32
 fang	放	放	38
-fang	方	方	31
+fang	方	方	32
 fang	旊	旊	10
 fang	昉	昉	13
 fang	枋	枋	14
@@ -28442,20 +28442,20 @@ fei	废	廢	26
 fei	废	癈	18
 fei	怫	怫	10
 fei	悱	悱	14
-fei	扉	扉	14
+fei	扉	扉	15
 fei	斐	斐	22
 fei	朏	朏	10
 fei	棐	棐	10
 fei	榧	榧	12
 fei	櫠	櫠	10
-fei	沸	沸	15
+fei	沸	沸	16
 fei	淝	淝	13
-fei	狒	狒	12
+fei	狒	狒	13
 fei	痱	疿	4
 fei	痱	痱	12
 fei	砩	砩	10
 fei	篚	篚	12
-fei	绯	緋	12
+fei	绯	緋	13
 fei	翡	翡	15
 fei	肥	肥	29
 fei	肺	肺	28
@@ -28464,11 +28464,11 @@ fei	腓	腓	23
 fei	芾	芾	12
 fei	菲	菲	28
 fei	蜚	蜚	14
-fei	诽	誹	14
+fei	诽	誹	15
 fei	费	費	30
 fei	镄	鐨	12
 fei	霏	霏	17
-fei	非	非	31
+fei	非	非	32
 fei	飞	飛	33
 fei	馡	馡	10
 fei	騑	騑	10
@@ -28986,18 +28986,18 @@ fei zou	飞走	飛走	18
 fen	份	份	36
 fen	偾	僨	10
 fen	分	分	34
-fen	吩	吩	12
+fen	吩	吩	14
 fen	坆	坆	10
 fen	坟	墳	24
-fen	奋	奮	20
+fen	奋	奮	22
 fen	幩	幩	10
 fen	忿	忿	14
-fen	愤	憤	21
+fen	愤	憤	22
 fen	朆	朆	10
 fen	枌	枌	10
 fen	棻	棻	10
 fen	棼	棼	10
-fen	氛	氛	15
+fen	氛	氛	17
 fen	汾	汾	16
 fen	瀵	瀵	13
 fen	焚	焚	22
@@ -29471,7 +29471,7 @@ feng	凮	凮	10
 feng	唪	唪	10
 feng	埄	埄	10
 feng	夆	夆	10
-feng	奉	奉	25
+feng	奉	奉	26
 feng	封	封	32
 feng	峰	峯	15
 feng	峰	峰	23
@@ -29494,7 +29494,7 @@ feng	蜂	䗬	17
 feng	蜂	蜂	25
 feng	蜂	蠭	17
 feng	覂	覂	10
-feng	讽	諷	18
+feng	讽	諷	19
 feng	豊	豊	10
 feng	赗	賵	10
 feng	逢	逢	22
@@ -30127,7 +30127,7 @@ fo yuan	佛媛	佛媛	10
 fo zhou	佛州	佛州	14
 fo zhu	佛珠	佛珠	10
 fo zu	佛祖	佛祖	22
-fou	否	否	24
+fou	否	否	26
 fou	紑	紑	12
 fou	缶	缶	12
 fou ding	否定	否定	25
@@ -30146,7 +30146,7 @@ fu	伕	伕	15
 fu	佛	佛	16
 fu	佛	彿	16
 fu	佛	髴	16
-fu	俘	俘	15
+fu	俘	俘	16
 fu	俯	俛	11
 fu	俯	俯	19
 fu	偩	偩	10
@@ -30160,12 +30160,12 @@ fu	呋	呋	14
 fu	呒	嘸	10
 fu	咈	咈	10
 fu	咐	咐	18
-fu	复	復	25
-fu	复	複	25
-fu	复	覆	17
+fu	复	復	26
+fu	复	複	26
+fu	复	覆	18
 fu	夫	夫	30
-fu	妇	婦	25
-fu	妇	媍	17
+fu	妇	婦	26
+fu	妇	媍	18
 fu	嬔	嬔	10
 fu	孚	孚	16
 fu	孵	孵	20
@@ -30176,8 +30176,8 @@ fu	巿	巿	10
 fu	帗	帗	10
 fu	幅	幅	30
 fu	幞	幞	12
-fu	府	府	23
-fu	弗	弗	27
+fu	府	府	24
+fu	弗	弗	28
 fu	弣	弣	10
 fu	怫	怫	10
 fu	扶	扶	28
@@ -30186,7 +30186,7 @@ fu	拂	拂	21
 fu	拊	拊	13
 fu	敷	敷	24
 fu	斧	斧	22
-fu	服	服	29
+fu	服	服	30
 fu	枹	枹	10
 fu	柎	柎	10
 fu	桴	桴	12
@@ -30199,14 +30199,14 @@ fu	滏	滏	13
 fu	父	父	29
 fu	玞	玞	10
 fu	琈	琈	10
-fu	甫	甫	18
+fu	甫	甫	19
 fu	砆	砆	10
 fu	砩	砩	10
 fu	祓	祓	14
 fu	祔	祔	10
 fu	福	福	28
 fu	稃	稃	10
-fu	符	符	21
+fu	符	符	22
 fu	笰	笰	10
 fu	箙	箙	10
 fu	簠	簠	10
@@ -30217,9 +30217,9 @@ fu	绋	紼	12
 fu	缚	縛	20
 fu	罘	罘	13
 fu	罦	罦	10
-fu	肤	膚	22
+fu	肤	膚	23
 fu	脯	脯	15
-fu	腐	腐	20
+fu	腐	腐	21
 fu	腑	腑	13
 fu	腹	腹	24
 fu	艴	艴	10
@@ -30248,14 +30248,14 @@ fu	襥	襥	10
 fu	覆	覆	24
 fu	讣	訃	15
 fu	负	負	29
-fu	赋	賦	19
+fu	赋	賦	20
 fu	赙	賻	13
 fu	赴	赴	23
 fu	趺	趺	12
 fu	跗	跗	13
 fu	輹	輹	10
-fu	辅	輔	22
-fu	辐	輻	14
+fu	辅	輔	23
+fu	辐	輻	16
 fu	郙	郙	10
 fu	郛	郛	10
 fu	鄜	鄜	10
@@ -31419,11 +31419,11 @@ fu zuo yi	傅作义	傅作義	10
 fu zuo yong	副作用	副作用	26
 ga	伽	伽	25
 ga	呷	呷	10
-ga	咖	咖	21
+ga	咖	咖	23
 ga	嘎	嘎	24
 ga	嘎	嘠	16
 ga	噶	噶	28
-ga	夹	夾	12
+ga	夹	夾	13
 ga	尕	尕	16
 ga	尜	尜	10
 ga	尬	尬	21
@@ -31486,9 +31486,9 @@ gai	乢	乢	17
 gai	侅	侅	10
 gai	垓	垓	12
 gai	戤	戤	10
-gai	改	改	31
-gai	概	概	17
-gai	概	槩	9
+gai	改	改	32
+gai	概	概	22
+gai	概	槩	14
 gai	槪	槪	10
 gai	溉	溉	12
 gai	盖	蓋	30
@@ -31726,7 +31726,7 @@ gan	倝	倝	10
 gan	咁	咁	16
 gan	坩	坩	12
 gan	尲	尲	10
-gan	尴	尷	12
+gan	尴	尷	17
 gan	尶	尶	10
 gan	干	乹	32
 gan	干	乾	40
@@ -31737,11 +31737,11 @@ gan	感	感	33
 gan	擀	擀	15
 gan	敢	敢	36
 gan	旰	旰	10
-gan	杆	杆	28
-gan	杆	桿	28
+gan	杆	杆	29
+gan	杆	桿	29
 gan	柑	柑	15
 gan	榦	榦	10
-gan	橄	橄	12
+gan	橄	橄	17
 gan	檊	檊	10
 gan	泔	泔	12
 gan	淦	淦	16
@@ -32358,7 +32358,7 @@ gang zi	岗子	崗子	10
 gang zi	杠子	槓子	16
 gang zou	刚走	剛走	18
 gao	吿	吿	10
-gao	告	告	29
+gao	告	告	31
 gao	搞	搞	38
 gao	暠	暠	10
 gao	杲	杲	13
@@ -32373,13 +32373,13 @@ gao	皋	臯	4
 gao	睪	睪	17
 gao	睾	睪	17
 gao	睾	睾	9
-gao	稿	稾	16
-gao	稿	稿	24
+gao	稿	稾	17
+gao	稿	稿	25
 gao	篙	篙	12
-gao	糕	糕	24
-gao	糕	餻	16
+gao	糕	糕	25
+gao	糕	餻	17
 gao	缟	縞	12
-gao	羔	羔	14
+gao	羔	羔	15
 gao	膏	膏	24
 gao	藁	藁	14
 gao	藳	藳	10
@@ -32981,8 +32981,8 @@ ge	疙	疙	16
 ge	盖	蓋	12
 ge	硌	硌	16
 ge	纥	紇	10
-ge	胳	肐	6
-ge	胳	胳	14
+ge	胳	肐	9
+ge	胳	胳	17
 ge	膈	膈	16
 ge	舸	舸	16
 ge	茖	茖	13
@@ -32996,7 +32996,7 @@ ge	铬	鉻	19
 ge	镉	鎘	16
 ge	阁	閣	22
 ge	隔	隔	28
-ge	革	革	21
+ge	革	革	22
 ge	饹	餎	10
 ge	骼	骼	15
 ge	鬲	鬲	12
@@ -33610,7 +33610,7 @@ geng	羮	羮	10
 geng	羹	羹	21
 geng	耕	畊	12
 geng	耕	耕	20
-geng	耿	耿	14
+geng	耿	耿	15
 geng	赓	賡	12
 geng	郠	郠	10
 geng	颈	頸	17
@@ -33768,19 +33768,19 @@ geng zu	更卒	更卒	10
 geng zu	梗阻	梗阻	16
 geng zuo	耕作	耕作	17
 gong	供	供	29
-gong	公	公	27
-gong	共	共	30
-gong	功	功	25
+gong	公	公	29
+gong	共	共	31
+gong	功	功	26
 gong	匑	匑	10
 gong	匔	匔	10
 gong	厷	厷	10
 gong	唝	嗊	10
 gong	宫	宮	28
-gong	工	工	30
+gong	工	工	31
 gong	巩	鞏	14
 gong	廾	廾	12
-gong	弓	弓	23
-gong	恭	恭	20
+gong	弓	弓	24
+gong	恭	恭	22
 gong	拱	拱	21
 gong	攻	攻	26
 gong	栱	栱	10
@@ -34728,8 +34728,8 @@ gou	姤	姤	10
 gou	媾	媾	13
 gou	岣	岣	12
 gou	彀	彀	12
-gou	构	搆	12
-gou	构	構	20
+gou	构	搆	13
+gou	构	構	21
 gou	枸	枸	16
 gou	沟	溝	25
 gou	狗	狗	36
@@ -34742,7 +34742,7 @@ gou	耉	耉	10
 gou	苟	苟	21
 gou	觏	覯	12
 gou	诟	詬	12
-gou	购	購	24
+gou	购	購	25
 gou	遘	遘	12
 gou	钩	鈎	18
 gou	钩	鉤	26
@@ -34960,22 +34960,22 @@ gou zou	勾走	勾走	10
 gou zui li tu bu chu xiang ya	狗嘴里吐不出象牙	狗嘴裏吐不出象牙	10
 gou zui lin ju	钩嘴林鵙	鉤嘴林鵙	10
 gou zui yuan wei hu	钩嘴圆尾鹱	鉤嘴圓尾鸌	10
-gu	估	估	21
+gu	估	估	22
 gu	凅	凅	10
-gu	古	古	28
+gu	古	古	29
 gu	呱	呱	17
 gu	咕	咕	24
 gu	唂	唂	10
 gu	唃	唃	10
 gu	嘏	嘏	10
-gu	固	固	20
+gu	固	固	21
 gu	堌	堌	10
-gu	姑	姑	21
-gu	孤	孤	24
+gu	姑	姑	23
+gu	孤	孤	25
 gu	崓	崓	10
 gu	崮	崮	13
 gu	扢	扢	10
-gu	故	故	24
+gu	故	故	25
 gu	梏	梏	10
 gu	榖	榖	14
 gu	榾	榾	10
@@ -35647,7 +35647,7 @@ gua	刮	刮	28
 gua	刮	颳	28
 gua	剐	剮	18
 gua	劀	劀	10
-gua	卦	卦	17
+gua	卦	卦	18
 gua	呱	呱	17
 gua	寡	寡	21
 gua	挂	掛	33
@@ -35794,13 +35794,13 @@ gua zhui he	挂坠盒	掛墜盒	10
 gua zi	瓜子	瓜子	18
 gua zi	褂子	褂子	12
 gua zi lian	瓜子脸	瓜子臉	10
-guai	乖	乖	29
+guai	乖	乖	30
 guai	夬	夬	16
 guai	怪	怪	34
 guai	怪	恠	26
-guai	拐	拐	25
-guai	拐	枴	25
-guai	拐	柺	17
+guai	拐	拐	26
+guai	拐	枴	26
+guai	拐	柺	18
 guai	掴	摑	10
 guai	𤶊	癐	10
 guai bu de	怪不得	怪不得	26
@@ -35867,8 +35867,8 @@ guai zi	拐子	拐子	15
 guai zui	怪罪	怪罪	24
 guan	丱	丱	10
 guan	倌	倌	12
-guan	关	關	34
-guan	冠	冠	24
+guan	关	關	35
+guan	冠	冠	25
 guan	卝	卝	10
 guan	官	官	31
 guan	惯	慣	24
@@ -35894,8 +35894,8 @@ guan	罐	鑵	20
 guan	莞	莞	10
 guan	蒄	蒄	10
 guan	覌	覌	10
-guan	观	觀	24
-guan	贯	貫	18
+guan	观	觀	26
+guan	贯	貫	19
 guan	関	関	13
 guan	闗	闗	10
 guan	雚	雚	10
@@ -36382,7 +36382,7 @@ guan zuo	管座	管座	10
 guang	光	光	33
 guang	咣	咣	15
 guang	垙	垙	10
-guang	广	廣	25
+guang	广	廣	26
 guang	桄	桄	13
 guang	洸	洸	12
 guang	灮	灮	10
@@ -36742,8 +36742,8 @@ gui	溎	溎	10
 gui	炅	炅	12
 gui	炔	炔	10
 gui	珪	珪	14
-gui	瑰	瑰	14
-gui	瑰	瓌	6
+gui	瑰	瑰	16
+gui	瑰	瓌	8
 gui	璝	璝	10
 gui	癸	癸	12
 gui	皈	皈	12
@@ -36751,12 +36751,12 @@ gui	硅	硅	20
 gui	筀	筀	10
 gui	簋	簋	13
 gui	茥	茥	10
-gui	规	槼	15
-gui	规	規	23
-gui	诡	詭	16
+gui	规	槼	16
+gui	规	規	24
+gui	诡	詭	18
 gui	贵	貴	29
 gui	跪	跪	26
-gui	轨	軌	22
+gui	轨	軌	23
 gui	邽	邽	10
 gui	闺	閨	21
 gui	鬼	鬼	34
@@ -37134,7 +37134,7 @@ gui zu she hui	贵族社会	貴族社會	10
 gui zui	归罪	歸罪	22
 gui zuo	跪坐	跪坐	12
 gun	丨	丨	13
-gun	棍	棍	25
+gun	棍	棍	26
 gun	滚	滾	33
 gun	磙	磙	10
 gun	绲	緄	10
@@ -37189,7 +37189,7 @@ guo	啯	嘓	10
 guo	囯	囯	10
 guo	囶	囶	10
 guo	囻	囻	10
-guo	国	國	29
+guo	国	國	30
 guo	圀	圀	10
 guo	埚	堝	10
 guo	崞	崞	10
@@ -37197,7 +37197,7 @@ guo	帼	幗	12
 guo	彉	彉	10
 guo	惈	惈	10
 guo	掴	摑	20
-guo	果	果	27
+guo	果	果	30
 guo	椁	槨	12
 guo	涡	渦	10
 guo	猓	猓	10
@@ -37209,7 +37209,7 @@ guo	菓	菓	10
 guo	虢	虢	14
 guo	蜾	蜾	10
 guo	蝈	蟈	13
-guo	裹	裹	25
+guo	裹	裹	26
 guo	輠	輠	10
 guo	过	過	43
 guo	郭	郭	20
@@ -37892,7 +37892,7 @@ guo zu bu qian	裹足不前	裹足不前	17
 guo zuo	国祚	國祚	10
 ha	哈	哈	34
 ha	虾	蝦	17
-ha	蛤	蛤	21
+ha	蛤	蛤	22
 ha	铪	鉿	17
 ha ba gou	哈巴狗	哈巴狗	17
 ha ba gu shu	哈巴谷书	哈巴谷書	10
@@ -38021,9 +38021,9 @@ hai	咍	咍	12
 hai	咳	咳	24
 hai	嗐	嗐	12
 hai	嗨	嗨	38
-hai	嘿	嘿	30
-hai	孩	孩	25
-hai	害	害	31
+hai	嘿	嘿	31
+hai	孩	孩	29
+hai	害	害	32
 hai	氦	氦	20
 hai	海	海	31
 hai	胲	胲	10
@@ -38494,20 +38494,20 @@ han	唅	唅	10
 han	喊	喊	30
 han	垾	垾	10
 han	寒	寒	22
-han	悍	悍	24
-han	悍	猂	16
+han	悍	悍	25
+han	悍	猂	17
 han	憨	憨	16
-han	憾	憾	20
+han	憾	憾	21
 han	捍	扞	6
 han	捍	捍	14
 han	撖	撖	10
-han	撼	撼	14
+han	撼	撼	16
 han	攼	攼	10
 han	旱	旱	16
 han	晗	晗	17
 han	暵	暵	10
 han	歛	歛	10
-han	汉	漢	27
+han	汉	漢	28
 han	汗	汗	28
 han	涵	涵	15
 han	瀚	瀚	18
@@ -38520,7 +38520,7 @@ han	琀	琀	15
 han	甝	甝	10
 han	睅	睅	10
 han	罕	罕	22
-han	翰	翰	22
+han	翰	翰	23
 han	菡	菡	16
 han	蔊	蔊	10
 han	蚶	蚶	14
@@ -39031,7 +39031,7 @@ hao	好	好	46
 hao	恏	恏	10
 hao	昊	昊	16
 hao	昦	昦	10
-hao	毫	毫	21
+hao	毫	毫	23
 hao	浩	浩	22
 hao	淏	淏	10
 hao	澔	澔	10
@@ -39042,7 +39042,7 @@ hao	皓	皓	16
 hao	皓	皜	8
 hao	皞	皞	10
 hao	秏	秏	10
-hao	耗	耗	24
+hao	耗	耗	25
 hao	蒿	蒿	17
 hao	薃	薃	10
 hao	薅	薅	13
@@ -39444,8 +39444,8 @@ he	㪃	㪃	10
 he	何	何	31
 he	佫	佫	10
 he	劾	劾	13
-he	合	合	30
-he	合	閤	22
+he	合	合	31
+he	合	閤	23
 he	吓	嚇	16
 he	呵	呵	27
 he	和	咊	36
@@ -39469,7 +39469,7 @@ he	猲	猲	10
 he	盉	盉	10
 he	盍	盇	4
 he	盍	盍	12
-he	盒	盒	29
+he	盒	盒	30
 he	禾	禾	15
 he	纥	紇	10
 he	翮	翮	13
@@ -39477,10 +39477,10 @@ he	翯	翯	10
 he	荷	荷	25
 he	菏	菏	16
 he	蠚	蠚	10
-he	褐	褐	20
+he	褐	褐	21
 he	诃	訶	12
 he	貉	貉	15
-he	贺	賀	23
+he	贺	賀	24
 he	赫	赫	25
 he	郃	郃	12
 he	鉌	鉌	10
@@ -40722,12 +40722,12 @@ hen zhong	很重	很重	22
 hen zhong yao	很重要	很重要	26
 hen zhua	狠抓	狠抓	20
 hen zi ran	很自然	很自然	21
-heng	亨	亨	21
+heng	亨	亨	22
 heng	哼	哼	30
 heng	堼	堼	10
 heng	姮	姮	12
-heng	恒	恆	16
-heng	恒	恒	8
+heng	恒	恆	18
+heng	恒	恒	10
 heng	揘	揘	10
 heng	桁	桁	16
 heng	横	橫	26
@@ -40736,7 +40736,7 @@ heng	胻	胻	10
 heng	脝	脝	10
 heng	蘅	蘅	15
 heng	行	行	28
-heng	衡	衡	15
+heng	衡	衡	17
 heng	鑅	鑅	10
 heng	鸻	鴴	13
 heng	𨱑	鐄	10
@@ -40944,13 +40944,13 @@ hong	嚝	嚝	10
 hong	妅	妅	10
 hong	娂	娂	10
 hong	宏	宏	22
-hong	弘	弘	25
+hong	弘	弘	26
 hong	泓	泓	13
-hong	洪	洪	22
+hong	洪	洪	23
 hong	浤	浤	10
 hong	澒	澒	10
 hong	灴	灴	10
-hong	烘	烘	22
+hong	烘	烘	23
 hong	焢	焢	10
 hong	玒	玒	10
 hong	竑	竑	12
@@ -41408,7 +41408,7 @@ hong zui xiang si niao	红嘴相思鸟	紅嘴相思鳥	10
 hong zui ya que	红嘴鸦雀	紅嘴鴉雀	10
 hong zun	虹鳟	虹鱒	10
 hou	侯	侯	24
-hou	候	候	24
+hou	候	候	28
 hou	厚	厚	27
 hou	后	后	38
 hou	后	後	38
@@ -41716,14 +41716,14 @@ hou zuo	后坐	後坐	17
 hou zuo	后座	后座	25
 hou zuo	后座	後座	25
 hou zuo li	后坐力	後坐力	17
-hu	乎	乎	24
+hu	乎	乎	26
 hu	乕	乕	10
-hu	互	互	24
+hu	互	互	25
 hu	冱	冱	10
 hu	呼	呼	29
 hu	呼	嘑	21
 hu	和	和	14
-hu	唬	唬	22
+hu	唬	唬	23
 hu	唿	唿	10
 hu	囫	囫	12
 hu	壶	壺	25
@@ -41733,7 +41733,7 @@ hu	嫮	嫮	10
 hu	岵	岵	10
 hu	幠	幠	10
 hu	弧	弧	19
-hu	忽	忽	21
+hu	忽	忽	22
 hu	怙	怙	13
 hu	惚	惚	14
 hu	戏	戲	17
@@ -41741,7 +41741,7 @@ hu	户	戶	28
 hu	戸	戸	18
 hu	戽	戽	12
 hu	扈	扈	14
-hu	护	護	28
+hu	护	護	29
 hu	搰	搰	10
 hu	斛	斛	15
 hu	昒	昒	10
@@ -42306,7 +42306,7 @@ hua	搳	搳	10
 hua	摦	摦	10
 hua	桦	樺	13
 hua	滑	滑	30
-hua	猾	猾	15
+hua	猾	猾	16
 hua	画	畫	33
 hua	畵	畵	10
 hua	砉	砉	10
@@ -43003,7 +43003,7 @@ hua zuo	画作	畫作	21
 huai	佪	佪	12
 huai	坏	壞	35
 huai	徊	徊	16
-huai	怀	懷	28
+huai	怀	懷	29
 huai	槐	槐	16
 huai	淮	淮	12
 huai	耲	耲	10
@@ -43126,10 +43126,10 @@ huan	换	換	35
 huan	擐	擐	12
 huan	桓	桓	20
 huan	槵	槵	10
-huan	欢	懽	18
-huan	欢	歡	26
-huan	欢	讙	26
-huan	欢	驩	26
+huan	欢	懽	21
+huan	欢	歡	29
+huan	欢	讙	29
+huan	欢	驩	29
 huan	歓	歓	10
 huan	洹	洹	14
 huan	浣	浣	15
@@ -43497,7 +43497,7 @@ huan zuo	唤作	喚作	10
 huan zuo	唤做	喚做	10
 huang	㿠	㿠	10
 huang	偟	偟	10
-huang	凰	凰	14
+huang	凰	凰	16
 huang	喤	喤	10
 huang	堭	堭	10
 huang	塃	塃	10
@@ -43517,7 +43517,7 @@ huang	湟	湟	13
 huang	滉	滉	10
 huang	潢	潢	12
 huang	炾	炾	10
-huang	煌	煌	13
+huang	煌	煌	14
 huang	熀	熀	10
 huang	熿	熿	10
 huang	爌	爌	10
@@ -43531,7 +43531,7 @@ huang	篁	篁	15
 huang	簧	簧	16
 huang	肓	肓	13
 huang	艎	艎	10
-huang	荒	荒	19
+huang	荒	荒	21
 huang	蝗	蝗	13
 huang	蟥	蟥	10
 huang	衁	衁	10
@@ -44007,16 +44007,16 @@ hui	回	迴	39
 hui	回	逥	31
 hui	囬	囬	10
 hui	廻	廻	10
-hui	彗	彗	12
-hui	徽	幑	10
-hui	徽	徽	18
+hui	彗	彗	13
+hui	徽	幑	11
+hui	徽	徽	19
 hui	恚	恚	13
 hui	恛	恛	10
-hui	恢	恢	13
-hui	悔	悔	21
-hui	惠	惠	23
+hui	恢	恢	19
+hui	悔	悔	22
+hui	惠	惠	24
 hui	慧	慧	20
-hui	挥	揮	27
+hui	挥	揮	28
 hui	晖	暉	15
 hui	晦	晦	13
 hui	桧	檜	10
@@ -44028,14 +44028,14 @@ hui	汇	匯	24
 hui	汇	彙	24
 hui	汇	滙	16
 hui	洄	洄	13
-hui	溃	潰	12
+hui	溃	潰	13
 hui	濊	濊	10
 hui	灰	灰	28
 hui	烩	燴	19
 hui	煇	煇	10
 hui	秽	穢	20
 hui	篲	篲	10
-hui	绘	繪	23
+hui	绘	繪	24
 hui	缋	繢	10
 hui	翙	翽	10
 hui	翚	翬	10
@@ -44055,7 +44055,7 @@ hui	讳	諱	14
 hui	诙	詼	12
 hui	诲	誨	12
 hui	豗	豗	10
-hui	贿	賄	17
+hui	贿	賄	18
 hui	辉	輝	18
 hui	鏸	鏸	10
 hui	阓	闠	10
@@ -44926,8 +44926,8 @@ hun zi	混子	混子	10
 hun zuo	混作	混作	10
 huo	㸌	㸌	10
 huo	㺢	㺢	10
-huo	伙	伙	29
-huo	伙	夥	29
+huo	伙	伙	30
+huo	伙	夥	30
 huo	佸	佸	14
 huo	劐	劐	10
 huo	和	和	20
@@ -44936,7 +44936,7 @@ huo	嚄	嚄	12
 huo	嚯	嚯	22
 huo	夥	夥	24
 huo	彟	彠	10
-huo	惑	惑	21
+huo	惑	惑	22
 huo	或	或	35
 huo	擭	擭	12
 huo	攉	攉	10
@@ -44946,8 +44946,8 @@ huo	湱	湱	10
 huo	濩	濩	10
 huo	火	火	33
 huo	灬	灬	17
-huo	祸	旤	17
-huo	祸	禍	25
+huo	祸	旤	18
+huo	祸	禍	26
 huo	耠	耠	10
 huo	臛	臛	10
 huo	获	獲	28
@@ -44956,8 +44956,8 @@ huo	蒦	蒦	10
 huo	藿	藿	12
 huo	蠖	蠖	10
 huo	謋	謋	10
-huo	豁	豁	16
-huo	货	貨	30
+huo	豁	豁	19
+huo	货	貨	31
 huo	钬	鈥	12
 huo	锪	鍃	10
 huo	镬	鑊	14
@@ -45464,26 +45464,26 @@ ji	奇	奇	17
 ji	妓	妓	25
 ji	姞	姞	10
 ji	姬	姬	24
-ji	嫉	嫉	15
+ji	嫉	嫉	18
 ji	季	季	34
 ji	寂	寂	20
 ji	寄	寄	31
-ji	居	居	15
+ji	居	居	16
 ji	屐	屐	12
-ji	岌	岌	13
+ji	岌	岌	14
 ji	嵇	嵇	14
 ji	嵴	嵴	15
-ji	己	己	26
+ji	己	己	29
 ji	庴	庴	10
 ji	彐	彐	10
 ji	彑	彑	17
-ji	忌	忌	19
+ji	忌	忌	20
 ji	急	急	31
 ji	悸	悸	14
 ji	惎	惎	10
 ji	戟	戟	19
 ji	戢	戢	13
-ji	技	技	24
+ji	技	技	25
 ji	挤	擠	29
 ji	掎	掎	12
 ji	旡	旡	17
@@ -45493,7 +45493,7 @@ ji	暨	暨	17
 ji	期	期	14
 ji	机	機	32
 ji	极	極	30
-ji	棘	棘	17
+ji	棘	棘	18
 ji	楫	楫	13
 ji	楫	檝	5
 ji	檵	檵	10
@@ -45501,7 +45501,7 @@ ji	殛	殛	13
 ji	汲	汲	18
 ji	泲	泲	10
 ji	洎	洎	12
-ji	济	濟	23
+ji	济	濟	24
 ji	漈	漈	12
 ji	潗	潗	10
 ji	激	激	26
@@ -45509,9 +45509,9 @@ ji	濈	濈	10
 ji	瀱	瀱	10
 ji	犄	犄	10
 ji	玑	璣	22
-ji	畸	畸	18
+ji	畸	畸	19
 ji	畿	畿	18
-ji	疾	疾	21
+ji	疾	疾	22
 ji	痵	痵	10
 ji	瘈	瘈	12
 ji	瘠	瘠	12
@@ -45532,15 +45532,15 @@ ji	笈	笈	17
 ji	箕	箕	15
 ji	籍	籍	22
 ji	系	繫	14
-ji	级	級	29
+ji	级	級	30
 ji	纪	紀	26
 ji	给	給	17
-ji	继	繼	24
-ji	绩	績	18
+ji	继	繼	26
+ji	绩	績	19
 ji	缉	緝	22
 ji	罽	罽	10
-ji	羁	羈	19
-ji	羁	覊	11
+ji	羁	羈	20
+ji	羁	覊	12
 ji	羇	羇	10
 ji	耤	耤	10
 ji	肌	肌	25
@@ -45567,7 +45567,7 @@ ji	覉	覉	10
 ji	觊	覬	12
 ji	觭	觭	10
 ji	誋	誋	10
-ji	计	計	28
+ji	计	計	29
 ji	讥	譏	15
 ji	记	記	34
 ji	赍	賫	6
@@ -45579,17 +45579,17 @@ ji	跽	跽	10
 ji	踖	踖	10
 ji	踦	踦	10
 ji	蹐	蹐	10
-ji	辑	輯	20
-ji	迹	跡	24
-ji	迹	蹟	24
-ji	迹	迹	16
+ji	辑	輯	21
+ji	迹	跡	25
+ji	迹	蹟	25
+ji	迹	迹	17
 ji	钑	鈒	10
-ji	际	際	24
+ji	际	際	25
 ji	集	集	34
 ji	霁	霽	18
 ji	革	革	10
-ji	饥	飢	20
-ji	饥	饑	12
+ji	饥	飢	21
+ji	饥	饑	13
 ji	骑	騎	17
 ji	骥	驥	14
 ji	髻	髻	14
@@ -47270,7 +47270,7 @@ jia	假	假	33
 jia	假	叚	33
 jia	加	加	34
 jia	唊	唊	10
-jia	嘉	嘉	22
+jia	嘉	嘉	23
 jia	嘏	嘏	10
 jia	夹	夾	28
 jia	夹	裌	20
@@ -48143,16 +48143,16 @@ jia zuo	假座	假座	10
 jian	件	件	38
 jian	俭	儉	14
 jian	俴	俴	10
-jian	健	健	26
+jian	健	健	27
 jian	僣	僣	10
 jian	僭	僭	15
 jian	兼	兼	26
-jian	减	減	26
+jian	减	減	27
 jian	剑	劍	30
 jian	剑	劒	22
 jian	剪	剪	30
 jian	囝	囝	12
-jian	坚	堅	24
+jian	坚	堅	25
 jian	堿	堿	10
 jian	奸	奸	23
 jian	奸	姦	23
@@ -48167,7 +48167,7 @@ jian	揃	揃	10
 jian	搛	搛	12
 jian	暕	暕	10
 jian	枧	梘	12
-jian	柬	柬	12
+jian	柬	柬	13
 jian	栫	栫	10
 jian	检	檢	29
 jian	楗	楗	10
@@ -48178,7 +48178,7 @@ jian	洊	洊	10
 jian	浅	淺	10
 jian	涧	㵎	11
 jian	涧	澗	19
-jian	渐	漸	23
+jian	渐	漸	24
 jian	湔	湔	12
 jian	溅	濺	25
 jian	瀳	瀳	10
@@ -48187,7 +48187,7 @@ jian	熸	熸	14
 jian	牮	牮	10
 jian	犍	犍	12
 jian	珔	珔	10
-jian	监	監	23
+jian	监	監	25
 jian	睑	瞼	12
 jian	瞷	瞷	10
 jian	硷	礆	19
@@ -48199,7 +48199,7 @@ jian	笕	筧	10
 jian	笺	椾	9
 jian	笺	牋	9
 jian	笺	箋	17
-jian	简	簡	27
+jian	简	簡	28
 jian	箭	箭	27
 jian	篯	籛	10
 jian	缄	椷	18
@@ -48209,10 +48209,10 @@ jian	翦	翦	16
 jian	肩	肩	26
 jian	腱	腱	17
 jian	舰	艦	27
-jian	艰	艱	16
+jian	艰	艱	19
 jian	茧	繭	22
 jian	茧	蠒	14
-jian	荐	薦	14
+jian	荐	薦	17
 jian	菅	菅	12
 jian	菺	菺	10
 jian	蒹	蒹	12
@@ -48244,7 +48244,7 @@ jian	鑳	鑳	12
 jian	锏	鐧	13
 jian	键	鍵	26
 jian	閒	閒	12
-jian	间	間	34
+jian	间	間	35
 jian	靬	靬	10
 jian	鞬	鞬	10
 jian	鞯	韉	12
@@ -49617,8 +49617,8 @@ jiao	敿	敿	10
 jiao	斠	斠	10
 jiao	暞	暞	10
 jiao	曒	曒	10
-jiao	校	校	17
-jiao	椒	椒	18
+jiao	校	校	18
+jiao	椒	椒	19
 jiao	浇	澆	25
 jiao	湫	湫	12
 jiao	滘	滘	14
@@ -49626,7 +49626,7 @@ jiao	漖	漖	10
 jiao	焦	焦	26
 jiao	煍	煍	10
 jiao	燋	燋	10
-jiao	狡	狡	12
+jiao	狡	狡	15
 jiao	珓	珓	10
 jiao	璬	璬	10
 jiao	皎	皎	15
@@ -49635,7 +49635,7 @@ jiao	皭	皭	10
 jiao	矫	矯	20
 jiao	礁	礁	20
 jiao	窌	窌	10
-jiao	窖	窖	17
+jiao	窖	窖	18
 jiao	筊	筊	10
 jiao	簥	簥	10
 jiao	绞	絞	22
@@ -49645,26 +49645,26 @@ jiao	脚	腳	33
 jiao	膲	膲	10
 jiao	艽	艽	10
 jiao	茭	茭	12
-jiao	蕉	蕉	16
+jiao	蕉	蕉	17
 jiao	藠	藠	10
 jiao	蛟	蛟	12
 jiao	蟜	蟜	10
 jiao	蟭	蟭	10
 jiao	覐	覐	10
-jiao	觉	覺	25
+jiao	觉	覺	27
 jiao	角	角	30
 jiao	詨	詨	10
 jiao	跤	跤	22
 jiao	踋	踋	10
-jiao	轿	轎	15
-jiao	较	較	26
-jiao	郊	郊	18
+jiao	轿	轎	16
+jiao	较	較	27
+jiao	郊	郊	19
 jiao	酵	酵	12
 jiao	醮	醮	12
 jiao	釂	釂	10
 jiao	铰	鉸	14
 jiao	饺	餃	18
-jiao	骄	驕	17
+jiao	骄	驕	20
 jiao	鲛	鮫	15
 jiao	鹪	鷦	12
 jiao	𫐖	轇	10
@@ -50483,7 +50483,7 @@ jie	唶	唶	12
 jie	喈	喈	16
 jie	喼	喼	10
 jie	嗟	嗟	12
-jie	姐	姐	26
+jie	姐	姐	27
 jie	婕	婕	20
 jie	孑	孑	17
 jie	尐	尐	17
@@ -50506,11 +50506,11 @@ jie	楬	楬	10
 jie	楷	楷	10
 jie	榤	榤	10
 jie	毑	毑	10
-jie	洁	潔	24
+jie	洁	潔	25
 jie	湝	湝	18
 jie	犗	犗	10
 jie	玠	玠	13
-jie	界	界	28
+jie	界	界	29
 jie	疖	癤	13
 jie	疥	疥	12
 jie	痎	痎	10
@@ -50519,12 +50519,12 @@ jie	睫	睫	16
 jie	碣	碣	12
 jie	秸	秸	12
 jie	秸	稭	4
-jie	竭	竭	19
+jie	竭	竭	20
 jie	絜	絜	10
 jie	緁	緁	10
 jie	结	結	31
 jie	羯	羯	21
-jie	节	節	31
+jie	节	節	32
 jie	芥	芥	20
 jie	莭	莭	10
 jie	藉	藉	22
@@ -50535,13 +50535,13 @@ jie	蠽	蠽	10
 jie	街	街	33
 jie	袺	袺	10
 jie	褯	褯	10
-jie	解	解	30
+jie	解	解	31
 jie	觧	觧	10
 jie	讦	訐	12
 jie	诘	詰	14
 jie	诫	誡	22
-jie	阶	堦	12
-jie	阶	階	20
+jie	阶	堦	13
+jie	阶	階	21
 jie	颉	頡	10
 jie	鲒	鮚	10
 jie ai	节哀	節哀	24
@@ -51345,7 +51345,7 @@ jie zu dong wu	节足动物	節足動物	10
 jie zu xian deng	捷足先登	捷足先登	19
 jie zuo	杰作	傑作	26
 jin	仅	僅	31
-jin	今	今	30
+jin	今	今	31
 jin	劲	勁	28
 jin	卺	巹	10
 jin	厪	厪	10
@@ -51355,20 +51355,20 @@ jin	堇	堇	12
 jin	墐	墐	10
 jin	妗	妗	12
 jin	寖	寖	10
-jin	尽	儘	32
-jin	尽	盡	32
+jin	尽	儘	33
+jin	尽	盡	33
 jin	巾	巾	22
 jin	廑	廑	10
 jin	搢	搢	10
 jin	斤	斤	22
-jin	晋	晉	19
+jin	晋	晉	20
 jin	槿	槿	15
 jin	殣	殣	12
 jin	津	津	23
 jin	浕	濜	10
 jin	浸	浸	24
 jin	溍	溍	10
-jin	烬	燼	13
+jin	烬	燼	14
 jin	珒	珒	10
 jin	琎	璡	10
 jin	瑨	瑨	13
@@ -51376,7 +51376,7 @@ jin	瑾	瑾	19
 jin	矜	矜	13
 jin	祲	祲	10
 jin	禁	禁	27
-jin	筋	筋	23
+jin	筋	筋	24
 jin	紟	紟	10
 jin	紧	緊	32
 jin	缙	縉	15
@@ -52301,19 +52301,19 @@ jing	京	京	26
 jing	倞	倞	10
 jing	儆	儆	18
 jing	兢	兢	14
-jing	净	凈	16
-jing	净	淨	24
+jing	净	凈	17
+jing	净	淨	25
 jing	刭	剄	12
 jing	劲	勁	24
 jing	坓	坓	10
 jing	坕	坕	10
-jing	境	境	21
+jing	境	境	23
 jing	婙	婙	10
 jing	婧	婧	19
 jing	巠	巠	10
 jing	弪	弳	12
-jing	径	徑	19
-jing	径	逕	19
+jing	径	徑	20
+jing	径	逕	20
 jing	惊	驚	28
 jing	憬	憬	13
 jing	敬	敬	29
@@ -52327,15 +52327,15 @@ jing	瀞	瀞	10
 jing	獍	獍	10
 jing	璟	璟	16
 jing	璥	璥	10
-jing	痉	痙	14
-jing	睛	睛	17
-jing	竞	競	23
+jing	痉	痙	15
+jing	睛	睛	22
+jing	竞	競	24
 jing	竟	竟	27
 jing	粳	秔	6
 jing	粳	稉	6
 jing	粳	粳	14
 jing	精	精	28
-jing	经	經	30
+jing	经	經	31
 jing	肼	肼	17
 jing	胫	脛	16
 jing	胫	踁	8
@@ -52346,8 +52346,8 @@ jing	菁	菁	14
 jing	警	警	34
 jing	迳	逕	14
 jing	镜	鏡	29
-jing	阱	穽	4
-jing	阱	阱	12
+jing	阱	穽	8
+jing	阱	阱	16
 jing	靓	靚	13
 jing	靖	靖	15
 jing	静	靜	28
@@ -53287,8 +53287,8 @@ jiu	乣	乣	10
 jiu	倃	倃	10
 jiu	僦	僦	14
 jiu	匶	匶	10
-jiu	厩	廄	16
-jiu	厩	廐	8
+jiu	厩	廄	17
+jiu	厩	廐	9
 jiu	咎	咎	18
 jiu	啾	啾	14
 jiu	就	就	46
@@ -53296,19 +53296,19 @@ jiu	廏	廏	10
 jiu	揪	揪	24
 jiu	揫	揫	10
 jiu	摎	摎	10
-jiu	救	捄	27
-jiu	救	救	35
-jiu	旧	舊	30
+jiu	救	捄	28
+jiu	救	救	36
+jiu	旧	舊	31
 jiu	柩	柩	13
 jiu	桕	桕	12
 jiu	樛	樛	10
 jiu	灸	灸	13
 jiu	玖	玖	15
-jiu	疚	疚	12
-jiu	究	究	21
+jiu	疚	疚	16
+jiu	究	究	23
 jiu	糺	糺	10
-jiu	纠	糺	10
-jiu	纠	糾	18
+jiu	纠	糺	11
+jiu	纠	糾	19
 jiu	臼	臼	15
 jiu	舅	舅	19
 jiu	赳	赳	13
@@ -53883,7 +53883,7 @@ ju	倶	倶	12
 ju	具	具	31
 ju	冣	冣	10
 ju	凥	凥	10
-ju	剧	劇	29
+ju	剧	劇	30
 ju	匊	匊	10
 ju	句	句	34
 ju	咀	咀	13
@@ -53893,7 +53893,7 @@ ju	婮	婮	10
 ju	局	侷	33
 ju	局	局	33
 ju	局	跼	33
-ju	居	居	25
+ju	居	居	26
 ju	屦	屨	12
 ju	崌	崌	10
 ju	巨	巨	26
@@ -53902,11 +53902,11 @@ ju	弆	弆	10
 ju	怚	怚	10
 ju	惧	懼	22
 ju	拒	拒	25
-ju	拘	拘	16
+ju	拘	拘	18
 ju	挶	挶	10
-ju	据	㨿	22
-ju	据	据	30
-ju	据	據	30
+ju	据	㨿	23
+ju	据	据	31
+ju	据	據	31
 ju	掬	掬	12
 ju	枸	枸	14
 ju	柜	柜	14
@@ -53914,20 +53914,20 @@ ju	桔	桔	20
 ju	椈	椈	10
 ju	椐	椐	12
 ju	榉	櫸	10
-ju	橘	橘	23
+ju	橘	橘	24
 ju	歫	歫	10
-ju	沮	沮	12
+ju	沮	沮	16
 ju	泃	泃	10
 ju	渠	渠	10
 ju	澽	澽	10
-ju	炬	炬	17
+ju	炬	炬	18
 ju	焗	焗	18
 ju	犋	犋	10
-ju	狙	狙	18
+ju	狙	狙	19
 ju	琚	琚	13
 ju	疽	疽	19
-ju	矩	榘	13
-ju	矩	矩	21
+ju	矩	榘	14
+ju	矩	矩	22
 ju	秬	秬	10
 ju	窭	窶	10
 ju	筥	筥	10
@@ -53945,7 +53945,7 @@ ju	蜛	蜛	10
 ju	裾	裾	14
 ju	讵	詎	15
 ju	趄	趄	10
-ju	足	足	18
+ju	足	足	19
 ju	跙	跙	10
 ju	距	距	25
 ju	踘	踘	10
@@ -53964,7 +53964,7 @@ ju	锯	鋸	26
 ju	雎	雎	13
 ju	鞠	鞠	20
 ju	鞫	鞫	10
-ju	飓	颶	12
+ju	飓	颶	14
 ju	驹	駒	17
 ju	鵙	鵙	10
 ju	龃	齟	10
@@ -54463,12 +54463,12 @@ ju zui liu ying	巨嘴柳莺	巨嘴柳鶯	10
 ju zui niao	巨嘴鸟	巨嘴鳥	10
 ju zui sha que	巨嘴沙雀	巨嘴沙雀	10
 ju zuo jia	剧作家	劇作家	22
-juan	倦	倦	18
-juan	倦	勌	10
+juan	倦	倦	19
+juan	倦	勌	11
 juan	劵	劵	15
 juan	卷	卷	30
 juan	卷	捲	30
-juan	圈	圈	20
+juan	圈	圈	21
 juan	娟	娟	21
 juan	帣	帣	10
 juan	弮	弮	10
@@ -54656,7 +54656,7 @@ jue	蕝	蕝	10
 jue	蕨	蕨	16
 jue	蟨	蟨	10
 jue	覐	覐	10
-jue	觉	覺	29
+jue	觉	覺	30
 jue	角	角	26
 jue	觖	觖	10
 jue	觼	觼	10
@@ -54846,10 +54846,10 @@ jun	俊	㑺	14
 jun	俊	俊	22
 jun	俊	儁	14
 jun	军	軍	29
-jun	君	君	27
+jun	君	君	28
 jun	均	均	26
 jun	埈	埈	10
-jun	峻	峻	13
+jun	峻	峻	14
 jun	捃	捃	12
 jun	攈	攈	10
 jun	攟	攟	10
@@ -55102,7 +55102,7 @@ jun zi zhi jiao dan ru shui	君子之交淡如水	君子之交淡如水	10
 ka	佧	佧	10
 ka	卡	卡	33
 ka	咔	咔	22
-ka	咖	咖	16
+ka	咖	咖	18
 ka	咯	咯	10
 ka	喀	喀	22
 ka	胩	胩	10
@@ -55308,10 +55308,10 @@ kai	垲	塏	10
 kai	岂	豈	14
 kai	开	開	39
 kai	忾	愾	15
-kai	恺	愷	15
+kai	恺	愷	16
 kai	愒	愒	10
-kai	慨	嘅	14
-kai	慨	慨	14
+kai	慨	嘅	16
+kai	慨	慨	16
 kai	揩	揩	18
 kai	楷	楷	10
 kai	欬	欬	10
@@ -55737,8 +55737,8 @@ kai zui	开罪	開罪	10
 kan	侃	侃	20
 kan	侃	偘	12
 kan	凵	凵	10
-kan	刊	刊	20
-kan	刊	栞	12
+kan	刊	刊	21
+kan	刊	栞	13
 kan	勘	勘	20
 kan	坎	坎	24
 kan	坎	埳	16
@@ -56010,9 +56010,9 @@ kang	亢	亢	17
 kang	伉	伉	12
 kang	囥	囥	10
 kang	康	康	27
-kang	慷	慷	12
+kang	慷	慷	15
 kang	扛	扛	24
-kang	抗	抗	27
+kang	抗	抗	28
 kang	槺	槺	10
 kang	炕	匟	6
 kang	炕	炕	14
@@ -56297,8 +56297,8 @@ ke	可	可	40
 ke	咳	咳	21
 ke	嗑	嗑	27
 ke	坷	坷	12
-ke	壳	殼	24
-ke	客	客	29
+ke	壳	殼	25
+ke	客	客	30
 ke	岢	岢	12
 ke	峇	峇	12
 ke	嵙	嵙	10
@@ -56315,7 +56315,7 @@ ke	炣	炣	10
 ke	牁	牁	10
 ke	珂	珂	19
 ke	疴	痾	10
-ke	瞌	瞌	12
+ke	瞌	瞌	13
 ke	砢	砢	10
 ke	磕	磕	26
 ke	礚	礚	10
@@ -57081,7 +57081,7 @@ kei	剋	剋	15
 kei jia	剋架	剋架	10
 ken	啃	啃	24
 ken	垦	墾	15
-ken	恳	懇	14
+ken	恳	懇	16
 ken	掯	掯	10
 ken	硍	硍	10
 ken	肯	肎	24
@@ -57150,9 +57150,9 @@ keng wa	坑洼	坑窪	14
 kong	倥	倥	12
 kong	孔	孔	25
 kong	崆	崆	12
-kong	恐	恐	26
+kong	恐	恐	27
 kong	悾	悾	10
-kong	控	控	30
+kong	控	控	31
 kong	焢	焢	10
 kong	爌	爌	10
 kong	空	空	32
@@ -57662,12 +57662,12 @@ ku	楛	楛	10
 ku	矻	矻	10
 ku	窟	窟	21
 ku	绔	絝	12
-ku	苦	苦	28
+ku	苦	苦	29
 ku	裤	袴	20
 ku	裤	褲	28
 ku	跍	跍	10
 ku	酷	酷	34
-ku	骷	骷	12
+ku	骷	骷	13
 ku ai	苦艾	苦艾	10
 ku ai	酷爱	酷愛	19
 ku ai jiu	苦艾酒	苦艾酒	10
@@ -57887,8 +57887,8 @@ ku zi	裤子	褲子	31
 kua	㐄	㐄	10
 kua	侉	侉	10
 kua	垮	垮	27
-kua	夸	夸	25
-kua	夸	誇	25
+kua	夸	夸	26
+kua	夸	誇	26
 kua	姱	姱	10
 kua	挎	挎	18
 kua	絓	絓	10
@@ -58194,7 +58194,7 @@ kuan zhan	宽展	寬展	10
 kuan zi	款子	款子	13
 kuan zui weng ying	宽嘴鹟莺	寬嘴鶲鶯	10
 kuang	丱	丱	10
-kuang	况	況	20
+kuang	况	況	24
 kuang	劻	劻	10
 kuang	匡	匡	21
 kuang	卝	卝	10
@@ -58347,16 +58347,16 @@ kui	奎	奎	24
 kui	岿	巋	13
 kui	悝	悝	10
 kui	愦	憒	12
-kui	愧	媿	7
-kui	愧	愧	15
+kui	愧	媿	9
+kui	愧	愧	17
 kui	戣	戣	12
 kui	揆	揆	12
 kui	暌	暌	10
 kui	櫆	櫆	10
-kui	溃	潰	19
+kui	溃	潰	20
 kui	煃	煃	10
 kui	犪	犪	10
-kui	盔	盔	19
+kui	盔	盔	20
 kui	睽	睽	13
 kui	窥	窺	20
 kui	窥	闚	12
@@ -58466,18 +58466,18 @@ kui zhe	亏折	虧折	10
 kui zhi	窥知	窺知	10
 kui zhou	夔州	夔州	10
 kui zuo	愧怍	愧怍	10
-kun	困	困	30
-kun	困	睏	30
-kun	坤	坤	14
-kun	坤	堃	6
+kun	困	困	31
+kun	困	睏	31
+kun	坤	坤	15
+kun	坤	堃	7
 kun	堃	堃	10
 kun	壸	壼	10
 kun	悃	悃	12
 kun	捆	捆	26
 kun	捆	綑	18
-kun	昆	崐	14
-kun	昆	崑	22
-kun	昆	昆	22
+kun	昆	崐	15
+kun	昆	崑	23
+kun	昆	昆	23
 kun	晜	晜	10
 kun	梱	梱	12
 kun	焜	焜	13
@@ -58551,8 +58551,8 @@ kun yu	昆玉	昆玉	10
 kun za	捆扎	捆紮	14
 kun zhong	昆仲	昆仲	12
 kuo	廓	廓	17
-kuo	扩	擴	19
-kuo	括	括	15
+kuo	扩	擴	20
+kuo	括	括	20
 kuo	漷	漷	10
 kuo	蛞	蛞	10
 kuo	适	适	10
@@ -58616,8 +58616,8 @@ kuo zui yu	阔嘴鹬	闊嘴鷸	10
 la	䗶	䗶	10
 la	剌	剌	21
 la	啦	啦	37
-la	喇	喇	16
-la	垃	垃	16
+la	喇	喇	17
+la	垃	垃	20
 la	拉	拉	36
 la	揦	揦	10
 la	攋	攋	10
@@ -58626,8 +58626,8 @@ la	楋	楋	10
 la	瘌	瘌	12
 la	砬	砬	14
 la	磖	磖	10
-la	腊	臈	9
-la	腊	臘	17
+la	腊	臈	10
+la	腊	臘	18
 la	落	落	18
 la	蜡	蠟	24
 la	蝲	蝲	10
@@ -59150,7 +59150,7 @@ lan	揽	攬	22
 lan	擥	擥	10
 lan	斓	斕	13
 lan	栏	欄	24
-lan	榄	欖	16
+lan	榄	欖	18
 lan	滥	濫	24
 lan	漤	漤	10
 lan	澜	瀾	20
@@ -59475,11 +59475,11 @@ lang	埌	埌	12
 lang	塱	塱	10
 lang	嫏	嫏	10
 lang	崀	崀	10
-lang	廊	廊	21
-lang	朗	朗	27
+lang	廊	廊	22
+lang	朗	朗	28
 lang	桹	桹	10
 lang	榔	榔	12
-lang	浪	浪	27
+lang	浪	浪	28
 lang	烺	烺	10
 lang	狼	狼	30
 lang	琅	琅	17
@@ -59605,7 +59605,7 @@ lao	劳	勞	26
 lao	咾	咾	12
 lao	哰	哰	10
 lao	唠	嘮	21
-lao	姥	姥	14
+lao	姥	姥	15
 lao	嫪	嫪	13
 lao	崂	嶗	12
 lao	捞	撈	26
@@ -59623,7 +59623,7 @@ lao	老	老	38
 lao	耢	耮	10
 lao	落	落	16
 lao	轑	轑	10
-lao	酪	酪	22
+lao	酪	酪	23
 lao	醪	醪	13
 lao	铑	銠	13
 lao	铹	鐒	10
@@ -60223,7 +60223,7 @@ le zi	乐子	樂子	18
 le zi zi	乐滋滋	樂滋滋	10
 lei	儡	儡	15
 lei	儽	儽	10
-lei	勒	勒	20
+lei	勒	勒	21
 lei	嘞	嘞	21
 lei	垒	壘	29
 lei	嫘	嫘	10
@@ -60568,7 +60568,7 @@ leng zhui	棱锥	稜錐	10
 leng zi	冷字	冷字	10
 leng zi yan	楞子眼	楞子眼	10
 li	㮚	㮚	10
-li	丽	麗	29
+li	丽	麗	30
 li	例	例	25
 li	俐	俐	18
 li	俚	俚	15
@@ -60579,12 +60579,12 @@ li	利	利	32
 li	剺	剺	10
 li	劙	劙	10
 li	力	力	32
-li	励	勵	18
-li	历	厤	14
-li	历	曆	22
-li	历	歴	14
-li	历	歷	22
-li	厉	厲	15
+li	励	勵	20
+li	历	厤	16
+li	历	曆	24
+li	历	歴	16
+li	历	歷	24
+li	厉	厲	20
 li	厘	厘	12
 li	厘	釐	20
 li	吏	吏	18
@@ -60629,10 +60629,10 @@ li	濿	濿	10
 li	犁	犁	19
 li	犂	犂	10
 li	犛	犛	10
-li	狸	狸	15
-li	狸	貍	7
+li	狸	狸	16
+li	狸	貍	8
 li	猁	猁	10
-li	理	理	31
+li	理	理	32
 li	璃	琍	22
 li	璃	璃	22
 li	璃	瓈	14
@@ -60645,7 +60645,7 @@ li	砅	砅	10
 li	砺	礪	15
 li	砾	礫	12
 li	礼	禮	29
-li	离	離	34
+li	离	離	35
 li	立	立	28
 li	笠	笠	22
 li	篥	篥	10
@@ -60682,8 +60682,8 @@ li	里	裏	33
 li	里	裡	41
 li	里	里	41
 li	锂	鋰	19
-li	隶	隷	4
-li	隶	隸	12
+li	隶	隷	8
+li	隶	隸	16
 li	雳	靂	16
 li	骊	驪	12
 li	鬁	鬁	10
@@ -60693,7 +60693,7 @@ li	鲤	鯉	18
 li	鳢	鱧	10
 li	鴗	鴗	10
 li	鹂	鸝	13
-li	黎	黎	21
+li	黎	黎	22
 li	黧	黧	12
 li	𫟷	鉝	10
 li	𬍛	瓅	10
@@ -61682,7 +61682,7 @@ li zu	立足	立足	20
 li zu	黎族	黎族	10
 li zu dian	立足点	立足點	18
 li zuo	力作	力作	15
-lia	俩	倆	35
+lia	俩	倆	36
 lia qian	俩钱	倆錢	10
 lia qian r	俩钱儿	倆錢兒	10
 lia ren	俩人	倆人	21
@@ -61693,10 +61693,10 @@ lian	奁	奩	12
 lian	奁	籢	4
 lian	帘	帘	21
 lian	帘	簾	21
-lian	廉	㢘	10
-lian	廉	亷	10
-lian	廉	廉	18
-lian	怜	憐	21
+lian	廉	㢘	12
+lian	廉	亷	12
+lian	廉	廉	20
+lian	怜	憐	23
 lian	恋	戀	30
 lian	摙	摙	10
 lian	敛	斂	17
@@ -61713,12 +61713,12 @@ lian	炼	煉	22
 lian	炼	鍊	22
 lian	琏	璉	15
 lian	练	練	30
-lian	联	聯	25
+lian	联	聯	26
 lian	聨	聨	10
 lian	聮	聮	10
 lian	脸	臉	34
 lian	臁	臁	10
-lian	莲	蓮	24
+lian	莲	蓮	25
 lian	莶	薟	10
 lian	萰	萰	10
 lian	蔹	蘞	10
@@ -62235,16 +62235,16 @@ liang	晾	晾	22
 liang	梁	梁	22
 liang	梁	樑	14
 liang	椋	椋	14
-liang	粮	糧	22
+liang	粮	糧	23
 liang	粱	粱	16
-liang	良	良	22
+liang	良	良	23
 liang	蜽	蜽	10
 liang	裲	裲	10
-liang	谅	諒	18
+liang	谅	諒	21
 liang	踉	踉	10
 liang	辆	輛	35
 liang	辌	輬	10
-liang	量	量	28
+liang	量	量	29
 liang	靓	靚	26
 liang	魉	魎	12
 liang an	两岸	兩岸	15
@@ -62720,12 +62720,12 @@ liao	憭	憭	13
 liao	撂	撂	22
 liao	撩	撩	20
 liao	敹	敹	10
-liao	料	料	28
+liao	料	料	29
 liao	暸	暸	15
 liao	潦	潦	10
 liao	燎	燎	14
 liao	獠	獠	13
-liao	疗	療	23
+liao	疗	療	24
 liao	瞭	瞭	21
 liao	簝	簝	10
 liao	缭	繚	14
@@ -62906,7 +62906,7 @@ lie	䝓	䝓	10
 lie	䴕	鴷	10
 lie	冽	冽	13
 lie	列	列	29
-lie	劣	劣	19
+lie	劣	劣	20
 lie	劦	劦	10
 lie	咧	咧	24
 lie	埒	埒	12
@@ -62914,7 +62914,7 @@ lie	巤	巤	10
 lie	捩	捩	12
 lie	擸	擸	10
 lie	洌	洌	13
-lie	烈	烈	23
+lie	烈	烈	24
 lie	猎	獵	26
 lie	睙	睙	10
 lie	茢	茢	10
@@ -63047,13 +63047,13 @@ lie zhuang	列装	列裝	10
 lie zi	列子	列子	10
 lie zu lie zong	列祖列宗	列祖列宗	10
 lie zui	咧嘴	咧嘴	17
-lin	临	臨	24
+lin	临	臨	25
 lin	亃	亃	10
 lin	僯	僯	10
 lin	冧	冧	12
 lin	凛	凜	12
-lin	吝	吝	12
-lin	吝	恡	4
+lin	吝	吝	13
+lin	吝	恡	5
 lin	啉	啉	15
 lin	嶙	嶙	12
 lin	廪	廩	13
@@ -63065,7 +63065,7 @@ lin	檩	檁	12
 lin	淋	淋	25
 lin	潾	潾	10
 lin	澟	澟	10
-lin	琳	琳	25
+lin	琳	琳	26
 lin	璘	璘	14
 lin	痳	痳	10
 lin	瞵	瞵	10
@@ -63081,8 +63081,8 @@ lin	躏	躪	14
 lin	躙	躙	10
 lin	辚	轔	12
 lin	遴	遴	12
-lin	邻	鄰	20
-lin	邻	隣	12
+lin	邻	鄰	22
+lin	邻	隣	14
 lin	醂	醂	10
 lin	霖	霖	22
 lin	鳞	鱗	18
@@ -63426,7 +63426,7 @@ ling	棂	欞	4
 ling	棱	稜	12
 ling	泠	泠	14
 ling	淩	淩	10
-ling	灵	靈	30
+ling	灵	靈	31
 ling	玲	玲	22
 ling	瓴	瓴	12
 ling	笭	笭	10
@@ -63452,7 +63452,7 @@ ling	霝	霝	10
 ling	领	領	29
 ling	鲮	鯪	10
 ling	鸰	鴒	10
-ling	龄	齡	22
+ling	龄	齡	23
 ling	龗	龗	10
 ling ai	令嫒	令嬡	10
 ling ai	令爱	令愛	15
@@ -63849,10 +63849,10 @@ liu	旒	旒	12
 liu	柳	柳	24
 liu	柳	栁	16
 liu	柳	桺	16
-liu	榴	榴	15
+liu	榴	榴	16
 liu	橊	橊	10
 liu	流	流	31
-liu	浏	瀏	12
+liu	浏	瀏	13
 liu	溜	溜	29
 liu	熘	熘	13
 liu	珋	珋	10
@@ -63866,8 +63866,8 @@ liu	留	畱	28
 liu	瘤	瘤	25
 liu	瘤	癅	17
 liu	硫	硫	21
-liu	碌	碌	14
-liu	碌	磟	6
+liu	碌	碌	15
+liu	碌	磟	7
 liu	绺	綹	16
 liu	罶	罶	10
 liu	羀	羀	10
@@ -63877,7 +63877,7 @@ liu	遛	遛	24
 liu	鎏	鎏	13
 liu	镏	鎦	10
 liu	镠	鏐	10
-liu	陆	陸	14
+liu	陆	陸	15
 liu	霤	霤	10
 liu	飗	飀	10
 liu	馏	餾	14
@@ -64454,7 +64454,7 @@ long	砻	礱	12
 long	窿	窿	15
 long	笼	籠	23
 long	篭	篭	10
-long	聋	聾	25
+long	聋	聾	26
 long	胧	朧	15
 long	茏	蘢	12
 long	豅	豅	10
@@ -64706,7 +64706,7 @@ long zui	笼嘴	籠嘴	10
 lou	䁖	瞜	10
 lou	偻	僂	10
 lou	剅	剅	10
-lou	喽	嘍	28
+lou	喽	嘍	29
 lou	娄	婁	18
 lou	嵝	嶁	10
 lou	搂	摟	24
@@ -64720,7 +64720,7 @@ lou	耧	耬	12
 lou	蒌	蔞	13
 lou	蝼	螻	12
 lou	镂	鏤	15
-lou	陋	陋	12
+lou	陋	陋	15
 lou	露	露	27
 lou	髅	髏	16
 lou	𪣻	塿	10
@@ -64827,7 +64827,7 @@ lou zuo	楼座	樓座	10
 lu	僇	僇	10
 lu	六	六	14
 lu	勠	勠	10
-lu	卢	盧	26
+lu	卢	盧	27
 lu	卤	滷	17
 lu	卤	鹵	17
 lu	噜	嚕	17
@@ -64860,7 +64860,7 @@ lu	璐	璐	16
 lu	甪	甪	12
 lu	盝	盝	10
 lu	硵	磠	10
-lu	碌	碌	14
+lu	碌	碌	15
 lu	禄	祿	17
 lu	稑	稑	10
 lu	穋	穋	10
@@ -64879,7 +64879,7 @@ lu	菉	菉	10
 lu	蓼	蓼	10
 lu	蕗	蕗	12
 lu	虏	虜	17
-lu	赂	賂	13
+lu	赂	賂	15
 lu	路	路	35
 lu	轳	轤	10
 lu	辂	輅	12
@@ -65310,7 +65310,7 @@ luan	卵	卵	24
 luan	娈	孌	17
 luan	孪	孿	12
 luan	峦	巒	12
-luan	挛	攣	14
+luan	挛	攣	15
 luan	栾	欒	18
 luan	滦	灤	14
 luan	脔	臠	10
@@ -65425,14 +65425,14 @@ lue you	略有	略有	22
 lun	仑	侖	18
 lun	仑	崘	10
 lun	仑	崙	18
-lun	伦	倫	27
+lun	伦	倫	28
 lun	囵	圇	12
 lun	婨	婨	10
 lun	抡	掄	20
 lun	沦	淪	19
 lun	纶	綸	18
 lun	菕	菕	10
-lun	论	論	26
+lun	论	論	28
 lun	轮	輪	32
 lun	𬬭	錀	10
 lun ba	伦巴	倫巴	23
@@ -65544,7 +65544,7 @@ luo	捋	捋	10
 luo	摞	摞	20
 luo	椤	欏	14
 luo	泺	濼	12
-luo	洛	洛	30
+luo	洛	洛	31
 luo	漯	漯	10
 luo	烙	烙	13
 luo	猡	玀	12
@@ -65553,7 +65553,7 @@ luo	瘰	瘰	12
 luo	砢	砢	10
 luo	箩	籮	18
 luo	纙	纙	10
-luo	络	絡	23
+luo	络	絡	24
 luo	罗	羅	31
 luo	脶	腡	10
 luo	荦	犖	12
@@ -65565,7 +65565,7 @@ luo	蠃	蠃	12
 luo	裸	臝	20
 luo	裸	裸	28
 luo	裸	躶	20
-luo	逻	邏	15
+luo	逻	邏	18
 luo	锣	鑼	21
 luo	雒	雒	14
 luo	骆	駱	17
@@ -66015,9 +66015,9 @@ lv	卛	卛	10
 lv	吕	呂	18
 lv	垏	垏	12
 lv	屡	屢	19
-lv	履	履	17
+lv	履	履	18
 lv	嵂	嵂	10
-lv	律	律	26
+lv	律	律	27
 lv	捋	捋	17
 lv	旅	旅	28
 lv	梠	梠	10
@@ -66034,7 +66034,7 @@ lv	膂	膂	10
 lv	膟	膟	10
 lv	葎	葎	10
 lv	藘	藘	10
-lv	虑	慮	20
+lv	虑	慮	23
 lv	褛	褸	12
 lv	鑢	鑢	10
 lv	铝	鋁	22
@@ -66345,7 +66345,7 @@ m ma	姆妈	姆媽	10
 m mei	呒没	嘸沒	10
 m sha	呒啥	嘸啥	10
 ma	㐷	傌	10
-ma	么	麼	17
+ma	么	麼	18
 ma	吗	嗎	45
 ma	嘛	嘛	38
 ma	妈	媽	38
@@ -66358,14 +66358,14 @@ ma	玛	瑪	27
 ma	痲	痲	10
 ma	码	碼	30
 ma	祃	禡	10
-ma	蚂	螞	12
+ma	蚂	螞	14
 ma	蟆	蟆	14
 ma	蟆	蟇	6
 ma	马	馬	35
 ma	骂	罵	28
 ma	骂	駡	20
-ma	麻	蔴	26
-ma	麻	麻	26
+ma	麻	蔴	27
+ma	麻	麻	27
 ma an	马鞍	馬鞍	21
 ma an shan	马鞍山	馬鞍山	19
 ma an shan shi	马鞍山市	馬鞍山市	10
@@ -66887,12 +66887,12 @@ mai	劢	勱	16
 mai	卖	賣	35
 mai	唛	嘜	12
 mai	埋	埋	30
-mai	脉	䘑	15
-mai	脉	脈	23
-mai	脉	衇	15
+mai	脉	䘑	16
+mai	脉	脈	24
+mai	脉	衇	16
 mai	荬	蕒	10
 mai	薶	薶	10
-mai	迈	邁	25
+mai	迈	邁	26
 mai	霡	霡	10
 mai	霢	霢	10
 mai	霾	霾	12
@@ -67157,11 +67157,11 @@ man	慢	慢	32
 man	曼	曼	28
 man	槾	槾	10
 man	满	滿	33
-man	漫	漫	23
+man	漫	漫	24
 man	熳	熳	17
 man	瞒	瞞	28
 man	缦	縵	13
-man	蔓	蔓	19
+man	蔓	蔓	20
 man	蛮	蠻	28
 man	螨	蟎	18
 man	谩	謾	12
@@ -67444,9 +67444,9 @@ mang	盲	盲	24
 mang	硭	硭	10
 mang	笀	笀	10
 mang	芒	芒	21
-mang	茫	茫	17
+mang	茫	茫	18
 mang	茻	茻	10
-mang	莽	莽	17
+mang	莽	莽	18
 mang	蟒	蟒	16
 mang	蠎	蠎	10
 mang	邙	邙	10
@@ -67559,7 +67559,7 @@ mao	蝥	蝥	10
 mao	蟊	蟊	14
 mao	袤	袤	10
 mao	貌	貌	24
-mao	贸	貿	15
+mao	贸	貿	16
 mao	鄮	鄮	10
 mao	酕	酕	10
 mao	铆	鉚	12
@@ -67867,13 +67867,13 @@ mei	妹	妹	28
 mei	娒	娒	10
 mei	媄	媄	10
 mei	媒	媒	26
-mei	媚	媚	21
+mei	媚	媚	22
 mei	媺	媺	12
-mei	寐	寐	13
+mei	寐	寐	14
 mei	嵄	嵄	10
 mei	嵋	嵋	12
 mei	昧	昧	17
-mei	枚	枚	28
+mei	枚	枚	29
 mei	梅	梅	26
 mei	梅	楳	18
 mei	梅	槑	18
@@ -67887,7 +67887,7 @@ mei	湄	湄	13
 mei	煝	煝	10
 mei	煤	煤	22
 mei	猸	猸	10
-mei	玫	玫	18
+mei	玫	玫	19
 mei	珻	珻	10
 mei	瑂	瑂	10
 mei	痗	痗	10
@@ -67901,7 +67901,7 @@ mei	美	美	35
 mei	脢	脢	12
 mei	腜	腜	10
 mei	苺	苺	12
-mei	莓	莓	25
+mei	莓	莓	26
 mei	袂	袂	16
 mei	谜	謎	17
 mei	郿	郿	10
@@ -67909,8 +67909,8 @@ mei	酶	酶	23
 mei	鋂	鋂	10
 mei	镁	鎂	20
 mei	镅	鎇	13
-mei	霉	霉	24
-mei	霉	黴	16
+mei	霉	霉	25
+mei	霉	黴	17
 mei	韎	韎	10
 mei	魅	魅	24
 mei	鹛	鶥	10
@@ -68718,14 +68718,14 @@ meng	幪	幪	10
 meng	懵	懵	18
 meng	曚	曚	10
 meng	朦	朦	14
-meng	梦	夢	33
+meng	梦	夢	34
 meng	檬	檬	19
 meng	氓	氓	18
 meng	猛	猛	28
 meng	獴	獴	13
 meng	甍	甍	12
 meng	甿	甿	10
-meng	盟	盟	20
+meng	盟	盟	21
 meng	瞢	瞢	10
 meng	礞	礞	10
 meng	艋	艋	10
@@ -68989,9 +68989,9 @@ mi	猕	獼	12
 mi	眯	眯	20
 mi	眯	瞇	20
 mi	祢	禰	13
-mi	秘	祕	17
-mi	秘	秘	25
-mi	米	米	32
+mi	秘	祕	18
+mi	秘	秘	26
+mi	米	米	33
 mi	糜	糜	18
 mi	糸	糸	12
 mi	縻	縻	10
@@ -69360,8 +69360,8 @@ mian	丏	丏	10
 mian	俛	俛	10
 mian	偭	偭	10
 mian	免	免	28
-mian	冕	冕	14
-mian	勉	勉	14
+mian	冕	冕	15
+mian	勉	勉	16
 mian	勔	勔	10
 mian	娩	娩	14
 mian	宀	宀	10
@@ -69375,14 +69375,14 @@ mian	眄	眄	13
 mian	眠	眠	24
 mian	糆	糆	10
 mian	絻	絻	10
-mian	绵	綿	17
-mian	绵	緜	9
-mian	缅	緬	16
+mian	绵	綿	18
+mian	绵	緜	10
+mian	缅	緬	17
 mian	腼	靦	12
 mian	蝒	蝒	10
-mian	面	面	33
-mian	面	麪	25
-mian	面	麵	33
+mian	面	面	34
+mian	面	麪	26
+mian	面	麵	34
 mian	靣	靣	10
 mian	麫	麫	10
 mian	麺	麺	12
@@ -69656,21 +69656,21 @@ mian zi	绵子	綿子	10
 mian zi	面子	面子	26
 mian zi	面子	麵子	26
 miao	喵	喵	24
-miao	妙	妙	28
-miao	妙	玅	20
+miao	妙	妙	29
+miao	妙	玅	21
 miao	庙	廟	23
 miao	庿	庿	10
-miao	描	描	19
+miao	描	描	21
 miao	杪	杪	18
 miao	淼	淼	18
 miao	渺	渺	18
 miao	眇	眇	13
-miao	瞄	瞄	24
+miao	瞄	瞄	25
 miao	秒	秒	33
 miao	缈	緲	14
 miao	缪	繆	18
 miao	苗	苗	21
-miao	藐	藐	12
+miao	藐	藐	13
 miao	邈	邈	15
 miao	鹋	鶓	13
 miao bi	妙笔	妙筆	10
@@ -69776,8 +69776,8 @@ mie	搣	搣	10
 mie	灭	滅	28
 mie	烕	烕	10
 mie	篾	篾	20
-mie	蔑	蔑	17
-mie	蔑	衊	17
+mie	蔑	蔑	18
+mie	蔑	衊	18
 mie	蠛	蠛	10
 mie cha	灭茬	滅茬	10
 mie cheng	蔑称	蔑稱	10
@@ -69829,7 +69829,7 @@ min	愍	愍	13
 min	慜	慜	10
 min	抿	抿	17
 min	敃	敃	13
-min	敏	敏	24
+min	敏	敏	25
 min	旻	旻	16
 min	旼	旼	10
 min	暋	暋	10
@@ -70021,8 +70021,8 @@ min zu zi jue	民族自决	民族自決	10
 ming	冥	㝠	17
 ming	冥	冥	25
 ming	名	名	36
-ming	命	命	33
-ming	明	明	30
+ming	命	命	34
+ming	明	明	31
 ming	暝	暝	13
 ming	朙	朙	10
 ming	榠	榠	10
@@ -70035,7 +70035,7 @@ ming	蓂	蓂	10
 ming	螟	螟	15
 ming	鄍	鄍	10
 ming	酩	酩	21
-ming	铭	銘	16
+ming	铭	銘	17
 ming	鸣	鳴	23
 ming an	命案	命案	24
 ming bai	明白	明白	39
@@ -70432,18 +70432,18 @@ miu zhong	谬种	謬種	10
 miu zhong liu chuan	谬种流传	謬種流傳	10
 miu zi	缪子	繆子	10
 mo	万	万	10
-mo	么	麼	16
+mo	么	麼	17
 mo	冒	冒	14
 mo	劘	劘	10
 mo	嘿	嘿	29
-mo	墨	墨	24
+mo	墨	墨	25
 mo	妺	妺	12
 mo	嫫	嫫	13
 mo	嬷	嬤	13
-mo	寞	寞	12
+mo	寞	寞	15
 mo	庅	庅	10
 mo	抹	抹	27
-mo	摩	摩	27
+mo	摩	摩	28
 mo	摸	摸	30
 mo	摹	摹	14
 mo	无	無	25
@@ -70452,23 +70452,23 @@ mo	模	模	30
 mo	歾	歾	10
 mo	殁	歿	12
 mo	没	沒	24
-mo	沫	沫	18
-mo	漠	漠	17
+mo	沫	沫	19
+mo	漠	漠	18
 mo	獏	獏	10
 mo	瘼	瘼	10
 mo	皌	皌	10
 mo	眽	眽	10
-mo	磨	磨	26
+mo	磨	磨	27
 mo	秣	秣	12
 mo	糢	糢	10
 mo	耱	耱	13
-mo	脉	脈	15
-mo	膜	膜	25
+mo	脉	脈	16
+mo	膜	膜	26
 mo	茉	茉	22
 mo	莫	莫	29
 mo	蓦	驀	14
 mo	藦	藦	10
-mo	蘑	蘑	12
+mo	蘑	蘑	14
 mo	谟	謨	15
 mo	谟	謩	7
 mo	貉	貉	10
@@ -70476,14 +70476,14 @@ mo	貊	貊	12
 mo	貘	貘	14
 mo	鄚	鄚	10
 mo	镆	鏌	10
-mo	陌	陌	19
+mo	陌	陌	20
 mo	靺	靺	10
 mo	馍	饃	18
 mo	馍	饝	10
 mo	髍	髍	10
 mo	魔	魔	30
 mo	麽	麼	16
-mo	默	默	25
+mo	默	默	26
 mo	𬙊	纆	10
 mo ai	默哀	默哀	20
 mo ba	摸吧	摸吧	10
@@ -70984,7 +70984,7 @@ mou	牟	牟	13
 mou	眸	眸	18
 mou	缪	繆	10
 mou	蛑	蛑	10
-mou	谋	謀	25
+mou	谋	謀	26
 mou	鍪	鍪	10
 mou	麰	麰	10
 mou	𫓴	鉾	10
@@ -71070,11 +71070,11 @@ mu	毪	毪	10
 mu	沐	沐	17
 mu	牟	牟	12
 mu	牡	牡	18
-mu	牧	牧	21
+mu	牧	牧	22
 mu	牳	牳	10
 mu	畒	畒	10
-mu	目	目	25
-mu	睦	睦	16
+mu	目	目	27
+mu	睦	睦	17
 mu	穆	穆	22
 mu	缪	繆	12
 mu	苜	苜	12
@@ -72429,7 +72429,7 @@ nao	夒	夒	10
 nao	嫐	嫐	10
 nao	孬	孬	16
 nao	峱	峱	10
-nao	恼	惱	19
+nao	恼	惱	20
 nao	挠	撓	24
 nao	桡	橈	10
 nao	淖	淖	13
@@ -73212,7 +73212,7 @@ nian	辇	輦	12
 nian	辗	輾	17
 nian	鲇	鮎	12
 nian	鲶	鯰	12
-nian	黏	黏	22
+nian	黏	黏	23
 nian	齞	齞	10
 nian ba chan	廿八躔	廿八躔	10
 nian bao	年报	年報	16
@@ -73674,7 +73674,7 @@ ning	宁	寧	24
 ning	宁	甯	16
 ning	寗	寗	10
 ning	拧	擰	25
-ning	柠	檸	18
+ning	柠	檸	19
 ning	泞	濘	12
 ning	狞	獰	12
 ning	聍	聹	10
@@ -73796,9 +73796,9 @@ niu	忸	忸	12
 niu	扭	扭	28
 niu	拗	拗	15
 niu	杻	杻	10
-niu	牛	牛	31
+niu	牛	牛	32
 niu	狃	狃	10
-niu	纽	紐	24
+niu	纽	紐	25
 niu	钮	鈕	22
 niu ai	纽埃	紐埃	12
 niu ao liang	纽奥良	紐奧良	17
@@ -73971,8 +73971,8 @@ niu zi	牛子	牛子	10
 niu zi	纽子	紐子	10
 nong	㶶	燶	10
 nong	侬	儂	24
-nong	农	農	22
-nong	农	辳	14
+nong	农	農	23
+nong	农	辳	15
 nong	哝	噥	13
 nong	弄	弄	37
 nong	弄	挵	29
@@ -74174,9 +74174,9 @@ nong zuo wu	农作物	農作物	20
 nou	獳	獳	10
 nou	耨	耨	12
 nou	鎒	鎒	10
-nu	努	努	23
+nu	努	努	24
 nu	呶	呶	10
-nu	奴	奴	25
+nu	奴	奴	26
 nu	孥	孥	10
 nu	弩	弩	19
 nu	怒	怒	26
@@ -74299,7 +74299,7 @@ nuo	㛂	㛂	10
 nuo	傩	儺	14
 nuo	喏	喏	18
 nuo	娜	娜	24
-nuo	懦	懦	13
+nuo	懦	懦	16
 nuo	挪	挪	26
 nuo	搦	搦	10
 nuo	糯	稬	6
@@ -74521,7 +74521,7 @@ o o	哦哦	哦哦	23
 o o	噢噢	噢噢	22
 o o o	哦哦哦	哦哦哦	19
 o yo	哦哟	哦喲	20
-ou	偶	偶	27
+ou	偶	偶	28
 ou	区	區	14
 ou	吽	吽	10
 ou	呕	嘔	23
@@ -74693,7 +74693,7 @@ pa	怕	怕	34
 pa	扒	扒	21
 pa	掱	掱	12
 pa	杷	杷	12
-pa	派	派	24
+pa	派	派	25
 pa	爬	爬	31
 pa	琶	琶	14
 pa	筢	筢	10
@@ -74817,7 +74817,7 @@ pai	俳	俳	20
 pai	哌	哌	18
 pai	徘	徘	16
 pai	拍	拍	35
-pai	排	排	31
+pai	排	排	32
 pai	棑	棑	10
 pai	派	派	34
 pai	湃	湃	13
@@ -75050,7 +75050,7 @@ pai zi	牌子	牌子	27
 pai zou	排走	排走	10
 pai zu	牌组	牌組	10
 pan	判	判	30
-pan	叛	叛	21
+pan	叛	叛	22
 pan	媻	媻	12
 pan	幋	幋	10
 pan	扳	扳	13
@@ -75287,7 +75287,7 @@ pang	滂	滂	14
 pang	磅	磅	19
 pang	耪	耪	10
 pang	胖	胖	30
-pang	膀	膀	12
+pang	膀	膀	14
 pang	螃	螃	16
 pang	逄	逄	13
 pang	雱	雱	10
@@ -75354,7 +75354,7 @@ pang zi	胖子	胖子	28
 pang zou	胖揍	胖揍	10
 pao	刨	刨	20
 pao	匏	匏	12
-pao	咆	咆	13
+pao	咆	咆	14
 pao	庖	庖	13
 pao	抛	拋	29
 pao	泡	泡	30
@@ -75567,10 +75567,10 @@ pao zi	泡子	泡子	10
 pao zi	狍子	狍子	10
 pao zi	袍子	袍子	22
 pao zou	跑走	跑走	10
-pei	佩	佩	24
-pei	佩	珮	24
+pei	佩	佩	25
+pei	佩	珮	25
 pei	呸	呸	23
-pei	培	培	22
+pei	培	培	23
 pei	妚	妚	10
 pei	姵	姵	10
 pei	帔	帔	10
@@ -75587,7 +75587,7 @@ pei	辔	轡	14
 pei	配	配	31
 pei	醅	醅	12
 pei	锫	錇	12
-pei	陪	陪	32
+pei	陪	陪	33
 pei	霈	霈	14
 pei ban	陪伴	陪伴	26
 pei bei	配备	配備	22
@@ -75834,27 +75834,27 @@ peng	匉	匉	10
 peng	嘭	嘭	21
 peng	堋	堋	12
 peng	弸	弸	10
-peng	彭	彭	23
+peng	彭	彭	24
 peng	怦	怦	16
 peng	抨	抨	12
 peng	捧	捧	24
 peng	掤	掤	10
 peng	搒	搒	10
-peng	朋	朋	24
+peng	朋	朋	27
 peng	棚	棚	24
 peng	椪	椪	13
-peng	榜	榜	13
+peng	榜	榜	14
 peng	淜	淜	10
 peng	漰	漰	10
 peng	澎	澎	14
-peng	烹	烹	16
+peng	烹	烹	17
 peng	痭	痭	10
 peng	砰	砰	26
 peng	硑	硑	10
 peng	硼	硼	14
-peng	碰	掽	25
-peng	碰	碰	33
-peng	碰	踫	25
+peng	碰	掽	26
+peng	碰	碰	34
+peng	碰	踫	26
 peng	篷	篷	22
 peng	膨	膨	18
 peng	芃	芃	14
@@ -76029,8 +76029,8 @@ pi	僻	僻	16
 pi	劈	劈	24
 pi	匹	匹	30
 pi	匹	疋	22
-pi	否	否	15
-pi	啤	啤	22
+pi	否	否	16
+pi	啤	啤	23
 pi	噼	噼	18
 pi	嚭	嚭	12
 pi	圮	圮	14
@@ -76398,7 +76398,7 @@ pian	片	片	34
 pian	犏	犏	10
 pian	猵	猵	10
 pian	篇	篇	30
-pian	翩	翩	13
+pian	翩	翩	14
 pian	胼	胼	10
 pian	谝	諞	14
 pian	蹁	蹁	10
@@ -76576,7 +76576,7 @@ piao	嘌	嘌	15
 piao	嫖	嫖	20
 piao	朴	朴	24
 piao	殍	殍	12
-piao	漂	漂	24
+piao	漂	漂	26
 piao	瓢	瓢	17
 piao	皫	皫	10
 piao	瞟	瞟	19
@@ -76721,7 +76721,7 @@ pie qu	撇去	撇去	10
 pie tiao	撇条	撇條	10
 pie xia	撇下	撇下	22
 pie zui	撇嘴	撇嘴	10
-pin	品	品	27
+pin	品	品	28
 pin	嚬	嚬	10
 pin	姘	姘	15
 pin	嫔	嬪	17
@@ -76734,7 +76734,7 @@ pin	矉	矉	10
 pin	礗	礗	10
 pin	聘	聘	22
 pin	贫	貧	21
-pin	频	頻	22
+pin	频	頻	23
 pin	颦	顰	13
 pin	𬞟	蘋	10
 pin ban	拼板	拼板	10
@@ -76930,9 +76930,9 @@ ping	冯	馮	12
 ping	凭	凴	22
 ping	凭	憑	30
 ping	呯	呯	21
-ping	坪	坪	18
+ping	坪	坪	19
 ping	娉	娉	15
-ping	屏	屏	21
+ping	屏	屏	22
 ping	屛	屛	10
 ping	帡	帡	10
 ping	帲	帲	10
@@ -76954,7 +76954,7 @@ ping	苹	蘋	20
 ping	萍	萍	13
 ping	蓱	蓱	10
 ping	蚲	蚲	10
-ping	评	評	23
+ping	评	評	24
 ping	軿	軿	10
 ping	鲆	鮃	12
 ping an	平安	平安	28
@@ -77368,7 +77368,7 @@ po	坡	坡	24
 po	婆	婆	27
 po	巿	巿	18
 po	攴	攴	17
-po	朴	朴	12
+po	朴	朴	13
 po	桲	桲	13
 po	泊	泊	21
 po	泼	潑	25
@@ -77379,8 +77379,8 @@ po	笸	笸	10
 po	粕	粕	16
 po	繁	繁	10
 po	蒪	蒪	10
-po	迫	廹	13
-po	迫	迫	21
+po	迫	廹	14
+po	迫	迫	22
 po	鄱	鄱	13
 po	酦	醱	10
 po	钋	釙	15
@@ -77567,7 +77567,7 @@ po zhu jian ling	破竹建瓴	破竹建瓴	10
 po zhu zhi shi	破竹之势	破竹之勢	10
 po zi	婆子	婆子	10
 pou	㕻	㕻	10
-pou	剖	剖	19
+pou	剖	剖	20
 pou	咅	咅	10
 pou	垺	垺	10
 pou	抔	抔	12
@@ -77591,12 +77591,12 @@ pou mian	剖面	剖面	13
 pou shi	剖视	剖視	10
 pou shi tu	剖视图	剖視圖	10
 pou xi	剖析	剖析	20
-pu	仆	仆	18
-pu	仆	僕	18
+pu	仆	仆	19
+pu	仆	僕	19
 pu	匍	匍	13
 pu	噗	噗	23
 pu	圃	圃	12
-pu	埔	埔	14
+pu	埔	埔	15
 pu	堡	堡	16
 pu	扑	撲	26
 pu	攴	攴	10
@@ -77611,7 +77611,7 @@ pu	浦	浦	23
 pu	溥	溥	16
 pu	潽	潽	10
 pu	濮	濮	17
-pu	瀑	瀑	16
+pu	瀑	瀑	17
 pu	烳	烳	10
 pu	璞	璞	13
 pu	痡	痡	10
@@ -77619,7 +77619,7 @@ pu	脯	脯	15
 pu	莆	莆	15
 pu	菐	菐	10
 pu	菩	菩	22
-pu	葡	葡	15
+pu	葡	葡	18
 pu	蒱	蒱	10
 pu	蒲	蒲	18
 pu	誧	誧	10
@@ -77967,11 +77967,11 @@ qi	䒗	䒗	10
 qi	䫏	䫏	10
 qi	七	七	31
 qi	丌	丌	10
-qi	乞	乞	20
+qi	乞	乞	21
 qi	亓	亓	16
 qi	亝	亝	10
 qi	亟	亟	10
-qi	企	企	20
+qi	企	企	21
 qi	俟	俟	10
 qi	其	其	33
 qi	凄	凄	18
@@ -77983,10 +77983,10 @@ qi	启	啟	24
 qi	呇	呇	10
 qi	咠	咠	10
 qi	嘁	嘁	15
-qi	器	器	31
+qi	器	器	32
 qi	圻	圻	14
 qi	埼	埼	15
-qi	奇	奇	30
+qi	奇	奇	31
 qi	契	契	23
 qi	妻	妻	28
 qi	娸	娸	10
@@ -78000,9 +78000,9 @@ qi	愭	愭	10
 qi	憩	憇	7
 qi	憩	憩	15
 qi	懠	懠	10
-qi	戚	慼	8
-qi	戚	慽	8
-qi	戚	戚	16
+qi	戚	慼	10
+qi	戚	慽	10
+qi	戚	戚	18
 qi	攲	攲	10
 qi	敧	敧	10
 qi	斉	斉	10
@@ -78021,14 +78021,14 @@ qi	棋	碁	16
 qi	棨	棨	10
 qi	槭	槭	14
 qi	檵	檵	10
-qi	欺	欺	21
-qi	歧	歧	16
-qi	气	氣	33
+qi	欺	欺	22
+qi	歧	歧	17
+qi	气	氣	34
 qi	汔	汔	13
-qi	汽	汽	20
+qi	汽	汽	22
 qi	沏	沏	16
 qi	泣	泣	20
-qi	淇	淇	14
+qi	淇	淇	16
 qi	漆	漆	26
 qi	炁	炁	10
 qi	犵	犵	10
@@ -78044,7 +78044,7 @@ qi	碛	磧	13
 qi	磜	磜	10
 qi	祁	祁	20
 qi	祇	祇	14
-qi	祈	祈	20
+qi	祈	祈	21
 qi	祺	祺	15
 qi	禥	禥	10
 qi	稽	稽	12
@@ -78054,7 +78054,7 @@ qi	綮	綮	10
 qi	绮	綺	16
 qi	缉	緝	12
 qi	耆	耆	15
-qi	脐	臍	19
+qi	脐	臍	20
 qi	艩	艩	10
 qi	芑	芑	10
 qi	芞	芞	10
@@ -78077,7 +78077,7 @@ qi	讫	訖	12
 qi	起	起	38
 qi	跂	跂	10
 qi	蹊	蹊	14
-qi	迄	迄	12
+qi	迄	迄	13
 qi	郪	郪	10
 qi	鄿	鄿	10
 qi	鏚	鏚	10
@@ -79149,7 +79149,7 @@ qi zuo yong	起作用	起作用	10
 qia	卡	卡	16
 qia	恰	恰	23
 qia	拤	拤	10
-qia	掐	掐	26
+qia	掐	掐	27
 qia	洽	洽	18
 qia	葜	葜	10
 qia	袷	袷	10
@@ -79224,12 +79224,12 @@ qian	攐	攐	10
 qian	攓	攓	10
 qian	椠	槧	10
 qian	欠	欠	32
-qian	歉	歉	24
+qian	歉	歉	27
 qian	汧	汧	10
 qian	浅	淺	26
 qian	潜	潛	25
 qian	燂	燂	10
-qian	牵	牽	27
+qian	牵	牽	28
 qian	犍	犍	10
 qian	皘	皘	10
 qian	签	簽	32
@@ -79247,7 +79247,7 @@ qian	荨	蕁	16
 qian	葥	葥	10
 qian	蒨	蒨	10
 qian	蔳	蔳	10
-qian	虔	虔	13
+qian	虔	虔	14
 qian	蚈	蚈	10
 qian	褰	褰	14
 qian	谦	謙	21
@@ -79255,11 +79255,11 @@ qian	谴	譴	20
 qian	軡	軡	10
 qian	輤	輤	10
 qian	迁	遷	21
-qian	遣	遣	20
+qian	遣	遣	21
 qian	钎	釺	12
 qian	钤	鈐	13
 qian	钱	錢	39
-qian	钳	鉗	23
+qian	钳	鉗	24
 qian	铅	鈆	16
 qian	铅	鉛	24
 qian	阡	阡	16
@@ -80164,7 +80164,7 @@ qiang zou	抢走	搶走	28
 qiang zu	羌族	羌族	10
 qiang zuo yong	强作用	強作用	10
 qiang zuo yong li	强作用力	強作用力	10
-qiao	乔	喬	30
+qiao	乔	喬	31
 qiao	侨	僑	14
 qiao	俏	俏	23
 qiao	劁	劁	10
@@ -80174,7 +80174,7 @@ qiao	壳	殼	14
 qiao	峭	峭	13
 qiao	峭	陗	5
 qiao	巧	巧	28
-qiao	悄	悄	17
+qiao	悄	悄	18
 qiao	愀	愀	15
 qiao	憔	憔	13
 qiao	憔	癄	5
@@ -80184,7 +80184,7 @@ qiao	撽	撽	10
 qiao	敲	敲	29
 qiao	桥	橋	30
 qiao	樵	樵	18
-qiao	橇	橇	19
+qiao	橇	橇	20
 qiao	橾	橾	10
 qiao	睄	睄	10
 qiao	瞧	瞧	34
@@ -80395,7 +80395,7 @@ qiao zu	翘足	翹足	10
 qiao zu er dai	翘足而待	翹足而待	10
 qiao zu yin ling	翘足引领	翹足引領	10
 qiao zui yu	翘嘴鹬	翹嘴鷸	10
-qie	且	且	28
+qie	且	且	29
 qie	伽	伽	15
 qie	切	切	31
 qie	匧	匧	10
@@ -80409,9 +80409,9 @@ qie	挈	挈	12
 qie	朅	朅	10
 qie	癿	癿	10
 qie	砌	砌	12
-qie	窃	竊	25
+qie	窃	竊	26
 qie	箧	篋	13
-qie	茄	茄	19
+qie	茄	茄	20
 qie	藒	藒	10
 qie	趄	趄	10
 qie	踥	踥	10
@@ -80553,7 +80553,7 @@ qie zi	茄子	茄子	24
 qie zi he	茄子河	茄子河	10
 qie zi he qu	茄子河区	茄子河區	10
 qin	亲	親	32
-qin	侵	侵	20
+qin	侵	侵	21
 qin	勤	勤	26
 qin	勤	懃	26
 qin	厪	厪	10
@@ -80575,7 +80575,7 @@ qin	沁	沁	14
 qin	珡	珡	10
 qin	琴	琴	26
 qin	琴	琹	18
-qin	禽	禽	16
+qin	禽	禽	17
 qin	秦	秦	19
 qin	笉	笉	13
 qin	綅	綅	10
@@ -80848,10 +80848,10 @@ qing	凊	凊	10
 qing	勍	勍	10
 qing	卿	卿	17
 qing	圊	圊	10
-qing	庆	慶	23
+qing	庆	慶	24
 qing	庼	廎	10
-qing	情	情	33
-qing	擎	擎	17
+qing	情	情	34
+qing	擎	擎	18
 qing	晴	晴	22
 qing	暒	暒	10
 qing	檠	檠	10
@@ -81650,7 +81650,7 @@ qing zuo	请坐	請坐	10
 qiong	䓖	藭	10
 qiong	嬛	嬛	10
 qiong	惸	惸	10
-qiong	琼	瓊	24
+qiong	琼	瓊	25
 qiong	璚	璚	10
 qiong	睘	睘	10
 qiong	瞏	瞏	10
@@ -81740,10 +81740,10 @@ qiong zhui	穷追	窮追	15
 qiong zhui bu she	穷追不舍	窮追不捨	20
 qiu	㐤	㐤	10
 qiu	㞗	㞗	10
-qiu	丘	丘	23
-qiu	丘	坵	23
+qiu	丘	丘	24
+qiu	丘	坵	24
 qiu	丠	丠	10
-qiu	仇	仇	19
+qiu	仇	仇	20
 qiu	俅	俅	12
 qiu	厹	厹	10
 qiu	囚	囚	22
@@ -82474,13 +82474,13 @@ quan	犭	犭	14
 quan	瑔	瑔	10
 quan	甽	甽	10
 quan	畎	畎	10
-quan	痊	痊	14
+quan	痊	痊	15
 quan	筌	筌	13
 quan	绻	綣	14
 quan	荃	荃	18
 quan	蜷	蜷	19
 quan	蠸	蠸	10
-quan	诠	詮	16
+quan	诠	詮	17
 quan	跧	跧	10
 quan	踡	踡	10
 quan	辁	輇	10
@@ -82899,15 +82899,15 @@ que	搉	搉	10
 que	榷	榷	12
 que	炔	炔	12
 que	瘸	瘸	23
-que	确	确	19
-que	确	確	27
+que	确	确	20
+que	确	確	28
 que	碏	碏	10
 que	碻	碻	10
-que	缺	缺	28
+que	缺	缺	29
 que	芍	芍	10
 que	阕	闋	15
 que	阙	闕	15
-que	雀	雀	21
+que	雀	雀	22
 que	鹊	鵲	16
 que	𬒈	礐	10
 que ba	却把	卻把	19
@@ -83109,7 +83109,7 @@ ran	冉	冄	5
 ran	冉	冉	13
 ran	嘫	嘫	10
 ran	染	染	28
-ran	然	然	28
+ran	然	然	30
 ran	燃	燃	24
 ran	珃	珃	10
 ran	肰	肰	10
@@ -83243,7 +83243,7 @@ rang zhe	让这	讓這	17
 rang zuo	让坐	讓坐	10
 rang zuo	让座	讓座	16
 rao	娆	嬈	14
-rao	扰	擾	22
+rao	扰	擾	23
 rao	桡	橈	13
 rao	绕	繞	29
 rao	绕	遶	21
@@ -83303,7 +83303,7 @@ rao zu	绕组	繞組	16
 rao zui	绕嘴	繞嘴	12
 re	喏	喏	10
 re	惹	惹	32
-re	热	熱	32
+re	热	熱	33
 re	爇	爇	10
 re	若	若	21
 re ai	热爱	熱愛	28
@@ -83495,11 +83495,11 @@ re zhi	热值	熱值	10
 re zhong	热中	熱中	13
 re zhong	热衷	熱衷	24
 re zhong zi	热中子	熱中子	10
-ren	人	人	44
+ren	人	人	45
 ren	亻	亻	12
 ren	仁	仁	23
 ren	仞	仞	13
-ren	任	任	29
+ren	任	任	30
 ren	刃	刃	23
 ren	壬	壬	17
 ren	妊	妊	13
@@ -83518,12 +83518,12 @@ ren	荏	荏	13
 ren	荵	荵	10
 ren	衽	衽	12
 ren	衽	袵	4
-ren	认	認	30
+ren	认	認	31
 ren	讱	訒	10
 ren	轫	軔	12
-ren	韧	靭	8
-ren	韧	靱	8
-ren	韧	韌	16
+ren	韧	靭	9
+ren	韧	靱	9
+ren	韧	韌	17
 ren	饪	飪	17
 ren	饪	餁	9
 ren	鵀	鵀	10
@@ -84401,12 +84401,12 @@ rong	瑢	瑢	14
 rong	绒	絨	23
 rong	羢	羢	10
 rong	肜	肜	10
-rong	茸	茸	14
+rong	茸	茸	15
 rong	荣	榮	27
 rong	蓉	蓉	16
 rong	蝾	蠑	12
-rong	融	融	22
-rong	融	螎	14
+rong	融	融	23
+rong	融	螎	15
 rong	镕	鎔	14
 rong an	融安	融安	10
 rong an xian	融安县	融安縣	10
@@ -84738,12 +84738,12 @@ rou zhong ci	肉中刺	肉中刺	18
 rou zi jie	肉孜节	肉孜節	10
 rou zu hu	肉足鹱	肉足鸌	10
 ru	乳	乳	26
-ru	儒	儒	17
+ru	儒	儒	18
 ru	入	入	32
 ru	嗕	嗕	10
 ru	嚅	嚅	13
 ru	女	女	26
-ru	如	如	34
+ru	如	如	35
 ru	孺	孺	12
 ru	擩	擩	10
 ru	曘	曘	10
@@ -84762,7 +84762,7 @@ ru	蠕	蠕	12
 ru	袽	袽	10
 ru	褥	褥	16
 ru	襦	襦	13
-ru	辱	辱	21
+ru	辱	辱	22
 ru	鄏	鄏	10
 ru	醹	醹	10
 ru	铷	銣	12
@@ -85303,7 +85303,7 @@ rui yin	瑞银	瑞銀	18
 rui zao	枘凿	枘鑿	10
 rui zhi	睿智	睿智	22
 rui zhi	锐志	銳志	18
-run	润	潤	23
+run	润	潤	24
 run	犉	犉	10
 run	闰	閏	13
 run	𥆧	瞤	10
@@ -85339,7 +85339,7 @@ run zhou qu	润州区	潤州區	10
 run zi	润资	潤資	10
 ruo	偌	偌	22
 ruo	叒	叒	10
-ruo	弱	弱	27
+ruo	弱	弱	28
 ruo	挼	挼	10
 ruo	捼	捼	10
 ruo	爇	爇	10
@@ -85413,7 +85413,7 @@ sa	卅	卅	16
 sa	挲	挲	10
 sa	撒	撒	30
 sa	攃	攃	10
-sa	洒	灑	26
+sa	洒	灑	27
 sa	潵	潵	14
 sa	萨	薩	30
 sa	钑	鈒	10
@@ -85577,7 +85577,7 @@ sa zhong	撒种	撒種	13
 sai	僿	僿	10
 sai	嘥	嘥	10
 sai	噻	噻	21
-sai	塞	塞	30
+sai	塞	塞	31
 sai	揌	揌	10
 sai	腮	腮	20
 sai	腮	顋	12
@@ -86267,8 +86267,8 @@ san zu wu	三足乌	三足烏	10
 san zuo	三座	三座	17
 san zuo	散座	散座	10
 san zuo r	散座儿	散座兒	10
-sang	丧	喪	23
-sang	嗓	嗓	16
+sang	丧	喪	24
+sang	嗓	嗓	17
 sang	搡	搡	19
 sang	桑	桑	26
 sang	桑	桒	18
@@ -86357,7 +86357,7 @@ sang zi yan	嗓子眼	嗓子眼	17
 sang zi yan r	嗓子眼儿	嗓子眼兒	10
 sao	喿	喿	10
 sao	埽	埽	10
-sao	嫂	嫂	12
+sao	嫂	嫂	13
 sao	慅	慅	10
 sao	扫	掃	27
 sao	搔	搔	20
@@ -86448,7 +86448,7 @@ se	瑟	瑟	26
 se	璱	璱	10
 se	穑	穡	12
 se	穯	穯	10
-se	色	色	29
+se	色	色	30
 se	譅	譅	10
 se	轖	轖	10
 se	铯	銫	12
@@ -86564,7 +86564,7 @@ sha	倽	倽	10
 sha	傻	傻	34
 sha	儍	儍	10
 sha	刹	剎	21
-sha	厦	廈	12
+sha	厦	廈	13
 sha	唼	唼	10
 sha	啥	啥	34
 sha	嗄	嗄	10
@@ -86573,7 +86573,7 @@ sha	杀	殺	38
 sha	杉	杉	12
 sha	樧	樧	10
 sha	歃	歃	10
-sha	沙	沙	28
+sha	沙	沙	29
 sha	煞	煞	23
 sha	痧	痧	12
 sha	砂	砂	21
@@ -86980,7 +86980,7 @@ shan	汕	汕	13
 shan	潸	潸	14
 shan	煽	煽	22
 shan	狦	狦	10
-shan	珊	珊	23
+shan	珊	珊	24
 shan	疝	疝	18
 shan	睒	睒	12
 shan	禅	禪	10
@@ -87403,7 +87403,7 @@ shan zui	山嘴	山嘴	10
 shang	丄	丄	12
 shang	上	上	43
 shang	伤	傷	34
-shang	商	商	28
+shang	商	商	29
 shang	垧	垧	10
 shang	埫	埫	10
 shang	墒	墒	15
@@ -88032,7 +88032,7 @@ shang zuo bu	上座部	上座部	10
 shang zuo lv	上座率	上座率	17
 shao	㲈	㲈	10
 shao	劭	劭	14
-shao	勺	勺	22
+shao	勺	勺	23
 shao	卲	卲	10
 shao	召	召	15
 shao	哨	哨	22
@@ -88049,7 +88049,7 @@ shao	睄	睄	10
 shao	稍	稍	31
 shao	筲	䈰	12
 shao	筲	筲	12
-shao	绍	紹	16
+shao	绍	紹	20
 shao	艄	艄	12
 shao	芍	芍	15
 shao	苕	苕	14
@@ -88266,21 +88266,21 @@ she	慑	懾	18
 she	折	折	14
 she	拾	拾	15
 she	揲	揲	10
-she	摄	攝	23
+she	摄	攝	24
 she	檨	檨	10
 she	歙	歙	12
-she	涉	涉	21
+she	涉	涉	22
 she	滠	灄	10
 she	猞	猞	10
 she	畬	畬	10
 she	畲	畲	14
-she	社	社	26
-she	舌	舌	27
+she	社	社	27
+she	舌	舌	28
 she	舍	捨	25
 she	舍	舍	25
 she	蔎	蔎	10
-she	蛇	虵	21
-she	蛇	蛇	29
+she	蛇	虵	22
+she	蛇	蛇	30
 she	蠂	蠂	10
 she	设	設	28
 she	赊	賒	17
@@ -88663,23 +88663,23 @@ shei you	谁有	誰有	19
 shei zhi	谁知	誰知	20
 shei zhi dao	谁知道	誰知道	21
 shen	㕥	㕥	10
-shen	什	什	30
+shen	什	什	33
 shen	伸	伸	29
 shen	侁	侁	12
 shen	兟	兟	12
-shen	参	參	18
-shen	参	葠	10
-shen	参	蓡	10
-shen	呻	呻	13
+shen	参	參	19
+shen	参	葠	11
+shen	参	蓡	11
+shen	呻	呻	14
 shen	哂	哂	14
 shen	妽	妽	10
 shen	娠	娠	14
-shen	婶	嬸	17
+shen	婶	嬸	18
 shen	审	審	26
 shen	屾	屾	14
 shen	愼	愼	10
-shen	慎	慎	20
-shen	慎	昚	12
+shen	慎	慎	21
+shen	慎	昚	13
 shen	曑	曑	10
 shen	椹	椹	10
 shen	氠	氠	10
@@ -88693,14 +88693,14 @@ shen	燊	燊	14
 shen	珅	珅	16
 shen	甚	甚	26
 shen	甡	甡	10
-shen	申	申	21
+shen	申	申	22
 shen	瘆	瘮	15
 shen	瞫	瞫	10
 shen	矧	矧	12
 shen	砷	砷	20
 shen	神	神	33
 shen	籸	籸	10
-shen	绅	紳	19
+shen	绅	紳	20
 shen	肾	腎	26
 shen	胂	胂	10
 shen	脤	脤	12
@@ -89406,8 +89406,8 @@ sheng	晟	晟	16
 sheng	曻	曻	10
 sheng	泩	泩	10
 sheng	渑	澠	10
-sheng	牲	牲	24
-sheng	生	生	34
+sheng	牲	牲	25
+sheng	生	生	35
 sheng	甥	甥	16
 sheng	盛	盛	23
 sheng	省	省	30
@@ -90184,36 +90184,36 @@ sheng zu nian	生卒年	生卒年	10
 sheng zu nian yue	生卒年月	生卒年月	10
 shi	䂖	䂖	10
 shi	䴓	鳾	10
-shi	世	世	28
+shi	世	世	29
 shi	丗	丗	16
 shi	乨	乨	10
 shi	亊	亊	10
-shi	事	事	42
-shi	什	什	25
+shi	事	事	43
+shi	什	什	28
 shi	仕	仕	19
 shi	似	似	20
 shi	使	使	34
-shi	侍	侍	20
+shi	侍	侍	21
 shi	兘	兘	10
-shi	势	勢	25
-shi	匙	匙	23
+shi	势	勢	26
+shi	匙	匙	24
 shi	十	十	33
 shi	卋	卋	10
 shi	史	史	30
 shi	嗜	嗜	24
 shi	嘘	噓	22
-shi	噬	噬	19
+shi	噬	噬	20
 shi	埘	塒	12
-shi	士	士	29
-shi	失	失	28
+shi	士	士	30
+shi	失	失	30
 shi	奭	奭	12
-shi	始	始	23
-shi	实	實	26
+shi	始	始	27
+shi	实	實	29
 shi	室	室	32
 shi	宩	宩	10
 shi	寔	寔	12
-shi	尸	尸	30
-shi	尸	屍	30
+shi	尸	尸	31
+shi	尸	屍	31
 shi	屎	屎	31
 shi	峙	峙	10
 shi	市	市	30
@@ -90224,11 +90224,11 @@ shi	忕	忕	12
 shi	恃	恃	17
 shi	戺	戺	10
 shi	拭	拭	19
-shi	拾	拾	24
+shi	拾	拾	25
 shi	揓	揓	10
-shi	施	施	27
-shi	时	旹	30
-shi	时	時	38
+shi	施	施	28
+shi	时	旹	31
+shi	时	時	39
 shi	是	是	49
 shi	是	昰	41
 shi	柿	柹	9
@@ -90244,8 +90244,8 @@ shi	炻	炻	10
 shi	狮	獅	24
 shi	眂	眂	10
 shi	矢	矢	20
-shi	石	石	28
-shi	示	示	24
+shi	石	石	29
+shi	示	示	26
 shi	祏	祏	10
 shi	筮	筮	12
 shi	絁	絁	10
@@ -90262,8 +90262,8 @@ shi	襫	襫	10
 shi	视	眎	20
 shi	视	眡	20
 shi	视	視	28
-shi	誓	誓	26
-shi	识	識	23
+shi	誓	誓	27
+shi	识	識	26
 shi	试	試	35
 shi	诗	詩	29
 shi	谥	諡	13
@@ -90271,15 +90271,15 @@ shi	谥	謚	5
 shi	豕	豕	14
 shi	贳	貰	10
 shi	轼	軾	15
-shi	适	適	21
+shi	适	適	24
 shi	逝	逝	24
 shi	邿	邿	10
 shi	酾	釃	10
-shi	释	釋	22
+shi	释	釋	24
 shi	铈	鈰	12
-shi	食	食	29
+shi	食	食	30
 shi	饣	飠	16
-shi	饰	飾	23
+shi	饰	飾	24
 shi	驶	駛	24
 shi	鲥	鰣	12
 shi	鸤	鳲	10
@@ -92260,20 +92260,20 @@ shi zuo	试作	試作	10
 shi zuo	试做	試做	10
 shi zuo	诗作	詩作	16
 shi zuo yong zhe	始作俑者	始作俑者	20
-shou	兽	獸	26
+shou	兽	獸	27
 shou	収	収	16
 shou	受	受	35
-shou	售	售	24
+shou	售	售	25
 shou	夀	夀	10
 shou	守	守	30
 shou	寿	壽	26
 shou	手	手	37
 shou	扌	扌	15
-shou	授	授	21
+shou	授	授	22
 shou	掱	掱	10
 shou	收	收	33
 shou	熟	熟	23
-shou	狩	狩	15
+shou	狩	狩	16
 shou	瘦	瘦	28
 shou	绶	綬	13
 shou	艏	艏	12
@@ -93024,7 +93024,7 @@ shu	俞	俞	14
 shu	倏	倏	12
 shu	倏	倐	4
 shu	倏	儵	4
-shu	叔	叔	20
+shu	叔	叔	23
 shu	塾	塾	15
 shu	墅	墅	18
 shu	姝	姝	14
@@ -93041,21 +93041,21 @@ shu	抒	抒	16
 shu	摅	攄	10
 shu	摴	摴	10
 shu	数	數	32
-shu	暑	暑	15
+shu	暑	暑	16
 shu	曙	曙	16
-shu	术	術	28
-shu	束	束	26
+shu	术	術	29
+shu	束	束	27
 shu	杸	杸	10
-shu	枢	樞	15
+shu	枢	樞	16
 shu	树	樹	32
 shu	梳	梳	24
 shu	橾	橾	10
-shu	殊	殊	18
+shu	殊	殊	20
 shu	殳	殳	12
 shu	毹	毹	10
 shu	沐	沐	10
 shu	沭	沭	16
-shu	淑	淑	19
+shu	淑	淑	20
 shu	漱	漱	20
 shu	漱	潄	12
 shu	澍	澍	16
@@ -93072,9 +93072,9 @@ shu	纾	紓	16
 shu	署	署	25
 shu	翛	翛	10
 shu	腧	腧	10
-shu	舒	舒	22
+shu	舒	舒	23
 shu	菽	菽	13
-shu	蔬	蔬	17
+shu	蔬	蔬	18
 shu	薯	薯	25
 shu	薯	藷	17
 shu	蜀	蜀	17
@@ -93083,7 +93083,7 @@ shu	襡	襡	10
 shu	赎	贖	26
 shu	踈	踈	10
 shu	输	輸	33
-shu	述	述	23
+shu	述	述	24
 shu	钃	钃	10
 shu	陎	陎	10
 shu	黍	黍	15
@@ -94630,10 +94630,10 @@ shui zu xiang	水族箱	水族箱	16
 shun	吮	吮	21
 shun	揗	揗	10
 shun	楯	楯	14
-shun	瞬	瞬	18
+shun	瞬	瞬	19
 shun	舜	舜	20
 shun	蕣	蕣	10
-shun	顺	順	28
+shun	顺	順	29
 shun	𥆧	瞤	10
 shun bian	顺便	順便	31
 shun cha	顺差	順差	12
@@ -94901,15 +94901,15 @@ si	㟃	㟃	10
 si	䦉	䦉	10
 si	丝	絲	31
 si	亖	亖	10
-si	伺	伺	15
-si	似	似	25
-si	似	佀	17
+si	伺	伺	16
+si	似	似	26
+si	似	佀	18
 si	俟	俟	15
 si	俟	竢	7
 si	偲	偲	12
 si	儩	儩	10
 si	兕	兕	12
-si	厕	廁	13
+si	厕	廁	14
 si	厮	厮	15
 si	厮	廝	23
 si	厶	厶	13
@@ -94921,7 +94921,7 @@ si	四	四	35
 si	姒	姒	13
 si	寺	寺	24
 si	巳	巳	17
-si	思	思	28
+si	思	思	29
 si	撕	撕	28
 si	斯	斯	34
 si	柶	柶	10
@@ -94939,15 +94939,15 @@ si	纟	糹	16
 si	缌	緦	10
 si	罳	罳	10
 si	耜	耜	12
-si	肆	肆	14
+si	肆	肆	16
 si	虒	虒	10
 si	蛳	螄	10
 si	覗	覗	10
 si	锶	鍶	18
 si	飔	颸	10
 si	食	食	20
-si	饲	飤	6
-si	饲	飼	14
+si	饲	飤	7
+si	饲	飼	15
 si	驷	駟	14
 si	鸶	鷥	10
 si an suan	丝氨酸	絲氨酸	10
@@ -95738,7 +95738,7 @@ song	竦	竦	12
 song	耸	聳	20
 song	菘	菘	14
 song	蜙	蜙	10
-song	讼	訟	19
+song	讼	訟	20
 song	诵	誦	15
 song	送	送	37
 song	颂	頌	20
@@ -95954,8 +95954,8 @@ sou	嗽	嗽	15
 sou	嗾	嗾	10
 sou	廀	廀	10
 sou	廋	廋	15
-sou	搜	搜	28
-sou	搜	蒐	28
+sou	搜	搜	29
+sou	搜	蒐	29
 sou	擞	擻	12
 sou	溲	溲	12
 sou	獀	獀	10
@@ -96020,22 +96020,22 @@ su	涑	涑	12
 su	溯	溯	14
 su	溯	遡	6
 su	玊	玊	10
-su	稣	穌	16
+su	稣	穌	19
 su	窣	窣	13
 su	簌	簌	12
 su	粟	粟	16
 su	素	素	28
 su	缩	縮	12
-su	肃	肅	15
+su	肃	肅	17
 su	膆	膆	10
-su	苏	囌	27
-su	苏	甦	19
-su	苏	蘇	27
-su	苏	蘓	19
+su	苏	囌	28
+su	苏	甦	20
+su	苏	蘇	28
+su	苏	蘓	20
 su	蔌	蔌	10
 su	觫	觫	10
-su	诉	愬	17
-su	诉	訴	25
+su	诉	愬	21
+su	诉	訴	29
 su	谡	謖	12
 su	速	速	28
 su	遫	遫	10
@@ -96470,7 +96470,7 @@ sui	㒸	㒸	10
 sui	䍁	繸	10
 sui	䯝	䯝	10
 sui	夊	夊	16
-sui	尿	尿	15
+sui	尿	尿	16
 sui	岁	嵗	28
 sui	岁	歲	36
 sui	檖	檖	10
@@ -96484,14 +96484,14 @@ sui	睟	睟	10
 sui	睢	睢	15
 sui	砕	砕	10
 sui	碎	碎	30
-sui	祟	祟	12
+sui	祟	祟	14
 sui	穗	穗	16
 sui	穟	穟	10
 sui	繐	繐	10
 sui	绥	綏	13
 sui	芕	芕	10
 sui	荽	荽	10
-sui	虽	雖	25
+sui	虽	雖	26
 sui	襚	襚	10
 sui	譢	譢	10
 sui	谇	誶	10
@@ -96500,7 +96500,7 @@ sui	遂	遂	19
 sui	邃	邃	14
 sui	陏	陏	10
 sui	隋	隋	12
-sui	随	隨	31
+sui	随	隨	32
 sui	隧	隧	19
 sui	雟	雟	10
 sui	髄	髄	10
@@ -96810,7 +96810,7 @@ suo	梭	梭	23
 suo	琐	瑣	16
 suo	璅	璅	10
 suo	睃	睃	10
-suo	索	索	27
+suo	索	索	28
 suo	缩	縮	25
 suo	羧	羧	14
 suo	莎	莎	26
@@ -97070,8 +97070,8 @@ ta	塌	塌	26
 ta	塔	塔	30
 ta	塔	墖	22
 ta	她	她	45
-ta	它	它	40
-ta	它	牠	40
+ta	它	它	41
+ta	它	牠	41
 ta	拓	拓	10
 ta	挞	撻	17
 ta	搨	搨	10
@@ -97274,16 +97274,16 @@ tai	台	檯	33
 tai	台	臺	33
 tai	台	颱	33
 tai	呔	呔	14
-tai	太	太	41
+tai	太	太	42
 tai	忕	忕	10
 tai	忲	忲	10
-tai	态	態	22
+tai	态	態	24
 tai	抬	抬	30
 tai	抬	擡	22
 tai	斄	斄	10
 tai	枱	枱	15
-tai	汰	汰	16
-tai	泰	泰	28
+tai	汰	汰	20
+tai	泰	泰	29
 tai	炱	炱	10
 tai	炲	炲	10
 tai	肽	肽	20
@@ -97756,7 +97756,7 @@ tan	弹	彈	31
 tan	忐	忐	12
 tan	怹	怹	10
 tan	惔	惔	10
-tan	探	探	34
+tan	探	探	35
 tan	摊	攤	24
 tan	昙	曇	15
 tan	榃	榃	10
@@ -98140,16 +98140,16 @@ tang	帑	帑	12
 tang	搪	搪	13
 tang	棠	棠	12
 tang	樘	樘	12
-tang	汤	湯	29
+tang	汤	湯	30
 tang	淌	淌	21
 tang	溏	溏	14
 tang	烫	燙	28
 tang	煻	煻	10
 tang	瑭	瑭	13
 tang	篖	篖	10
-tang	糖	糖	30
-tang	糖	醣	30
-tang	糖	餹	22
+tang	糖	糖	31
+tang	糖	醣	31
+tang	糖	餹	23
 tang	羰	羰	10
 tang	膛	膛	24
 tang	螗	螗	10
@@ -98412,7 +98412,7 @@ tao	桃	桃	26
 tao	梼	檮	10
 tao	洮	洮	14
 tao	涛	濤	21
-tao	淘	淘	22
+tao	淘	淘	23
 tao	滔	滔	18
 tao	焘	燾	14
 tao	縚	縚	10
@@ -98914,11 +98914,11 @@ ti	啼	嗁	9
 ti	嚏	嚏	17
 ti	嚔	嚔	10
 ti	媞	媞	10
-ti	屉	屜	15
-ti	弟	弟	15
+ti	屉	屜	16
+ti	弟	弟	17
 ti	悌	悌	13
 ti	悐	悐	10
-ti	惕	惕	16
+ti	惕	惕	17
 ti	提	提	34
 ti	揥	揥	10
 ti	擿	擿	10
@@ -98942,7 +98942,7 @@ ti	軆	軆	10
 ti	逖	逖	18
 ti	醍	醍	16
 ti	锑	銻	15
-ti	题	題	28
+ti	题	題	29
 ti	鬄	鬄	10
 ti	鳀	鯷	15
 ti	鶗	鶗	10
@@ -99337,7 +99337,7 @@ tian	湉	湉	10
 tian	瑱	瑱	10
 tian	甛	甛	10
 tian	甜	甜	34
-tian	田	田	27
+tian	田	田	28
 tian	畋	畋	12
 tian	畑	畑	12
 tian	睓	睓	10
@@ -100370,7 +100370,7 @@ ting	厅	廳	28
 ting	听	聽	41
 ting	圢	圢	10
 ting	婷	婷	23
-ting	庭	庭	28
+ting	庭	庭	29
 ting	廷	廷	22
 ting	挺	挺	35
 ting	朾	朾	10
@@ -100643,13 +100643,13 @@ tong	童	童	27
 tong	筒	筒	26
 tong	筒	筩	18
 tong	綂	綂	10
-tong	统	統	21
+tong	统	統	24
 tong	罿	罿	10
 tong	茼	茼	10
 tong	蓪	蓪	10
 tong	通	通	32
 tong	酮	酮	24
-tong	铜	銅	24
+tong	铜	銅	25
 tong	餇	餇	10
 tong	鲖	鮦	10
 tong an	同安	同安	10
@@ -101657,18 +101657,18 @@ tu	屠	屠	23
 tu	峹	峹	10
 tu	嵞	嵞	10
 tu	徒	徒	24
-tu	涂	塗	28
-tu	涂	涂	28
+tu	涂	塗	29
+tu	涂	涂	29
 tu	痜	痜	10
 tu	瘏	瘏	10
 tu	秃	禿	22
 tu	稌	稌	10
-tu	突	突	24
+tu	突	突	25
 tu	腯	腯	10
 tu	荼	荼	16
 tu	菟	菟	13
 tu	葖	葖	10
-tu	途	途	23
+tu	途	途	24
 tu	酴	酴	10
 tu	钍	釷	17
 tu	鵵	鵵	10
@@ -102406,7 +102406,7 @@ tun	臀	臀	25
 tun	臀	臋	17
 tun	芚	芚	12
 tun	褪	褪	12
-tun	豚	豚	17
+tun	豚	豚	18
 tun	軘	軘	10
 tun	饨	飩	12
 tun	鲀	魨	14
@@ -102498,7 +102498,7 @@ tuo	涶	涶	10
 tuo	砣	砣	17
 tuo	箨	籜	12
 tuo	紽	紽	10
-tuo	脱	脫	32
+tuo	脱	脫	33
 tuo	萚	蘀	10
 tuo	詑	詑	10
 tuo	讬	讬	22
@@ -102507,7 +102507,7 @@ tuo	跎	跎	12
 tuo	酡	酡	10
 tuo	铊	鉈	17
 tuo	阤	阤	10
-tuo	陀	陀	22
+tuo	陀	陀	23
 tuo	陁	陁	10
 tuo	饦	飥	10
 tuo	馲	馲	10
@@ -102855,8 +102855,8 @@ wa	瓦	瓦	28
 wa	穵	穵	10
 wa	窊	窊	10
 wa	腽	膃	10
-wa	蛙	蛙	21
-wa	蛙	鼃	13
+wa	蛙	蛙	22
+wa	蛙	鼃	14
 wa	袜	襪	26
 wa	袜	韈	18
 wa	袜	韤	18
@@ -102971,7 +102971,7 @@ wa zi	袜子	襪子	28
 wa zu	佤族	佤族	10
 wai	㖞	喎	10
 wai	呙	咼	10
-wai	外	外	33
+wai	外	外	34
 wai	崴	崴	19
 wai	歪	歪	27
 wai ba zi jiao	外八字脚	外八字腳	10
@@ -103259,7 +103259,7 @@ wai zu	外族	外族	14
 wai zu fu	外祖父	外祖父	20
 wai zu mu	外祖母	外祖母	20
 wai zui	歪嘴	歪嘴	10
-wan	万	萬	34
+wan	万	萬	35
 wan	丸	丸	25
 wan	刓	刓	10
 wan	剜	剜	16
@@ -103274,10 +103274,10 @@ wan	宛	宛	15
 wan	弯	彎	27
 wan	惋	惋	14
 wan	抏	抏	10
-wan	挽	挽	21
-wan	挽	輓	13
+wan	挽	挽	22
+wan	挽	輓	14
 wan	捥	捥	10
-wan	晚	晚	35
+wan	晚	晚	36
 wan	晥	晥	10
 wan	晩	晩	10
 wan	汍	汍	12
@@ -103299,12 +103299,12 @@ wan	腕	腕	24
 wan	芄	芄	10
 wan	莞	莞	10
 wan	菀	菀	14
-wan	蔓	蔓	19
+wan	蔓	蔓	20
 wan	蜿	蜿	14
-wan	豌	豌	12
+wan	豌	豌	13
 wan	踠	踠	10
 wan	鋺	鋺	10
-wan	顽	頑	16
+wan	顽	頑	17
 wan ai ke	万艾可	萬艾可	10
 wan an	万安	萬安	10
 wan an	晚安	晚安	33
@@ -103740,19 +103740,19 @@ wan zu dong wu	腕足动物	腕足動物	10
 wan zui bin yu	弯嘴滨鹬	彎嘴濱鷸	10
 wan zun	挽尊	挽尊	10
 wan zuo you	万左右	萬左右	18
-wang	亡	亡	25
-wang	亡	亾	17
+wang	亡	亡	26
+wang	亡	亾	18
 wang	妄	妄	23
 wang	尢	尢	10
 wang	尩	尩	10
 wang	尪	尪	10
-wang	往	往	34
-wang	往	徃	26
+wang	往	往	35
+wang	往	徃	27
 wang	忘	忘	35
 wang	惘	惘	14
 wang	旺	旺	23
-wang	望	望	27
-wang	望	朢	27
+wang	望	望	29
+wang	望	朢	29
 wang	枉	枉	20
 wang	汪	汪	22
 wang	王	王	32
@@ -104275,12 +104275,12 @@ wei	为	為	40
 wei	为	爲	32
 wei	亹	亹	10
 wei	伟	偉	24
-wei	伪	偽	20
-wei	伪	僞	12
-wei	位	位	37
+wei	伪	偽	22
+wei	伪	僞	14
+wei	位	位	38
 wei	偎	偎	15
-wei	卫	衛	26
-wei	危	危	22
+wei	卫	衛	27
+wei	危	危	24
 wei	味	味	30
 wei	哙	噲	10
 wei	唯	唯	30
@@ -104291,13 +104291,13 @@ wei	囗	囗	12
 wei	围	圍	28
 wei	圩	圩	15
 wei	壝	壝	10
-wei	委	委	21
-wei	威	威	27
+wei	委	委	23
+wei	威	威	28
 wei	娓	娓	14
 wei	媁	媁	10
 wei	寪	寪	13
-wei	尉	尉	18
-wei	尾	尾	25
+wei	尉	尉	20
+wei	尾	尾	26
 wei	峞	峞	10
 wei	崴	崴	12
 wei	嵬	嵬	12
@@ -104334,7 +104334,7 @@ wei	痏	痏	10
 wei	痿	痿	16
 wei	硙	磑	10
 wei	磈	磈	10
-wei	纬	緯	17
+wei	纬	緯	18
 wei	维	維	30
 wei	罻	罻	10
 wei	胃	胃	28
@@ -104352,12 +104352,12 @@ wei	褽	褽	10
 wei	讆	讆	10
 wei	讏	讏	10
 wei	诿	諉	10
-wei	谓	謂	15
+wei	谓	謂	20
 wei	躗	躗	10
 wei	躛	躛	10
-wei	违	違	22
+wei	违	違	23
 wei	逶	逶	12
-wei	遗	遺	10
+wei	遗	遺	12
 wei	鄬	鄬	10
 wei	鍏	鍏	15
 wei	闱	闈	12
@@ -104366,7 +104366,7 @@ wei	隗	隗	13
 wei	霨	霨	10
 wei	霺	霺	10
 wei	韡	韡	10
-wei	韦	韋	22
+wei	韦	韋	23
 wei	韪	韙	12
 wei	骫	骫	10
 wei	魏	魏	21
@@ -105386,7 +105386,7 @@ wen	揾	搵	13
 wen	文	文	30
 wen	榅	榲	13
 wen	汶	汶	18
-wen	温	溫	25
+wen	温	溫	26
 wen	炆	炆	14
 wen	玟	玟	16
 wen	珳	珳	10
@@ -105907,7 +105907,7 @@ wen zong li	温总理	溫總理	20
 wen zui	问罪	問罪	16
 wen zui zhi shi	问罪之师	問罪之師	10
 wen zuo diao yu tai	稳坐钓鱼台	穩坐釣魚臺	10
-weng	嗡	嗡	16
+weng	嗡	嗡	17
 weng	塕	塕	10
 weng	奣	奣	10
 weng	嵡	嵡	10
@@ -106266,14 +106266,14 @@ wu	乌	烏	25
 wu	五	五	34
 wu	亡	亡	12
 wu	仵	仵	13
-wu	伍	伍	22
-wu	侮	侮	14
+wu	伍	伍	23
+wu	侮	侮	16
 wu	俉	俉	10
 wu	倵	倵	10
 wu	兀	兀	18
-wu	务	務	22
+wu	务	務	25
 wu	勿	勿	24
-wu	午	午	23
+wu	午	午	24
 wu	卼	卼	10
 wu	吴	吳	24
 wu	吾	吾	24
@@ -106281,8 +106281,8 @@ wu	呜	嗚	27
 wu	唔	唔	30
 wu	啎	啎	10
 wu	圬	圬	12
-wu	坞	塢	22
-wu	坞	隖	14
+wu	坞	塢	23
+wu	坞	隖	15
 wu	妩	嫵	14
 wu	娒	娒	10
 wu	婺	婺	14
@@ -106308,16 +106308,16 @@ wu	杇	杇	10
 wu	杌	杌	10
 wu	梧	梧	14
 wu	橆	橆	10
-wu	武	武	25
+wu	武	武	26
 wu	毋	毋	19
-wu	污	汙	13
-wu	污	汚	13
-wu	污	污	21
+wu	污	汙	14
+wu	污	汚	14
+wu	污	污	22
 wu	沕	沕	10
 wu	洿	洿	10
 wu	浯	浯	12
 wu	焐	焐	13
-wu	物	物	30
+wu	物	物	31
 wu	牾	牾	10
 wu	珷	珷	10
 wu	甒	甒	10
@@ -106329,8 +106329,8 @@ wu	芜	蕪	15
 wu	芴	芴	12
 wu	蘁	蘁	10
 wu	蜈	蜈	14
-wu	诬	誣	12
-wu	误	誤	26
+wu	诬	誣	13
+wu	误	誤	27
 wu	迕	迕	10
 wu	遻	遻	10
 wu	邬	鄔	12
@@ -107757,27 +107757,27 @@ xi	㣟	㣟	10
 xi	㫺	㫺	10
 xi	㶉	鸂	10
 xi	䤈	䤈	10
-xi	习	習	20
+xi	习	習	23
 xi	傒	傒	10
 xi	僖	僖	14
 xi	兮	兮	28
 xi	凞	凞	10
 xi	匸	匸	16
 xi	卌	卌	10
-xi	吸	吸	31
+xi	吸	吸	32
 xi	呬	呬	12
 xi	咥	咥	10
 xi	唏	唏	18
-xi	喜	喜	28
+xi	喜	喜	30
 xi	喺	喺	10
 xi	嘻	嘻	28
 xi	嘻	譆	28
 xi	噏	噏	10
 xi	嚱	嚱	10
 xi	囍	囍	12
-xi	夕	夕	22
+xi	夕	夕	23
 xi	奚	奚	14
-xi	媳	媳	13
+xi	媳	媳	14
 xi	嬉	嬉	23
 xi	屃	屓	2
 xi	屃	屭	10
@@ -107786,17 +107786,17 @@ xi	屣	屣	14
 xi	嶲	嶲	10
 xi	巂	巂	10
 xi	巇	巇	10
-xi	希	希	27
-xi	席	席	25
-xi	席	蓆	25
+xi	希	希	28
+xi	席	席	26
+xi	席	蓆	26
 xi	徙	徙	14
 xi	徯	徯	12
 xi	怸	怸	10
 xi	恓	恓	10
-xi	息	息	22
-xi	悉	悉	19
+xi	息	息	26
+xi	悉	悉	20
 xi	悕	悕	12
-xi	惜	惜	21
+xi	惜	惜	22
 xi	憙	憙	10
 xi	戏	戯	23
 xi	戏	戲	31
@@ -107805,11 +107805,11 @@ xi	扢	扢	10
 xi	扱	扱	10
 xi	昔	昔	24
 xi	晞	晞	14
-xi	晰	晰	13
-xi	晰	晳	5
+xi	晰	晰	15
+xi	晰	晳	7
 xi	晳	晳	10
 xi	曦	曦	20
-xi	析	析	22
+xi	析	析	23
 xi	枲	枲	10
 xi	栖	棲	17
 xi	槢	槢	10
@@ -107832,12 +107832,12 @@ xi	焈	焈	10
 xi	焟	焟	10
 xi	煕	煕	10
 xi	熄	熄	23
-xi	熙	熈	10
-xi	熙	熙	18
+xi	熙	熈	11
+xi	熙	熙	19
 xi	熹	熹	12
 xi	燨	燨	10
 xi	爔	爔	10
-xi	牺	犧	12
+xi	牺	犧	18
 xi	犀	犀	20
 xi	玺	璽	20
 xi	瘜	瘜	10
@@ -107854,21 +107854,21 @@ xi	穸	穸	10
 xi	窸	窸	14
 xi	簁	簁	10
 xi	粞	粞	12
-xi	系	係	29
-xi	系	系	29
-xi	系	繫	29
+xi	系	係	30
+xi	系	系	30
+xi	系	繫	30
 xi	緆	緆	10
 xi	縰	縰	10
 xi	繋	繋	10
 xi	纚	纚	10
-xi	细	細	26
+xi	细	細	27
 xi	绤	綌	10
 xi	羲	羲	16
 xi	翕	翕	13
 xi	翖	翖	10
 xi	肸	肸	10
 xi	肹	肹	10
-xi	腊	腊	17
+xi	腊	腊	18
 xi	膝	厀	16
 xi	膝	膝	24
 xi	舄	舄	12
@@ -107885,10 +107885,10 @@ xi	蟋	蟋	14
 xi	蟢	蟢	10
 xi	蠵	蠵	10
 xi	衋	衋	10
-xi	袭	襲	25
+xi	袭	襲	26
 xi	裼	裼	10
 xi	褶	褶	12
-xi	西	西	32
+xi	西	西	33
 xi	覤	覤	10
 xi	觋	覡	14
 xi	觽	觽	10
@@ -108914,13 +108914,13 @@ xia	丅	丅	10
 xia	下	下	41
 xia	侠	俠	29
 xia	匣	匣	18
-xia	厦	廈	12
+xia	厦	廈	14
 xia	吓	嚇	33
 xia	呷	呷	17
 xia	唬	唬	15
-xia	夏	夏	26
+xia	夏	夏	27
 xia	夓	夓	10
-xia	峡	峽	15
+xia	峡	峽	16
 xia	暇	暇	15
 xia	柙	柙	10
 xia	煆	煆	10
@@ -108928,7 +108928,7 @@ xia	狎	狎	14
 xia	狭	狹	22
 xia	狭	陿	14
 xia	瑕	瑕	18
-xia	瞎	瞎	29
+xia	瞎	瞎	30
 xia	硖	硤	12
 xia	碬	碬	10
 xia	祫	祫	12
@@ -108937,7 +108937,7 @@ xia	舝	舝	14
 xia	舺	舺	10
 xia	蕸	蕸	10
 xia	虾	蝦	26
-xia	辖	轄	16
+xia	辖	轄	17
 xia	遐	遐	14
 xia	鎋	鎋	10
 xia	陜	陜	10
@@ -109393,7 +109393,7 @@ xian	伭	伭	10
 xian	佡	佡	10
 xian	僩	僩	10
 xian	僴	僴	10
-xian	先	先	37
+xian	先	先	38
 xian	冼	冼	17
 xian	县	縣	26
 xian	咁	咁	27
@@ -109402,9 +109402,9 @@ xian	咸	鹹	24
 xian	姺	姺	10
 xian	娴	嫺	6
 xian	娴	嫻	14
-xian	嫌	嫌	25
+xian	嫌	嫌	26
 xian	孅	孅	10
-xian	宪	憲	18
+xian	宪	憲	19
 xian	岘	峴	13
 xian	崄	嶮	10
 xian	幰	幰	10
@@ -109415,7 +109415,7 @@ xian	憸	憸	10
 xian	挦	撏	10
 xian	掀	掀	21
 xian	撊	撊	10
-xian	显	顯	26
+xian	显	顯	27
 xian	暹	暹	20
 xian	杴	杴	10
 xian	氙	氙	15
@@ -109426,7 +109426,7 @@ xian	燹	燹	10
 xian	狝	獮	10
 xian	猃	獫	10
 xian	献	獻	27
-xian	现	現	28
+xian	现	現	32
 xian	痫	癇	17
 xian	癎	癎	13
 xian	祆	祆	15
@@ -109447,9 +109447,9 @@ xian	莶	薟	10
 xian	藓	蘚	15
 xian	蚬	蜆	14
 xian	蚿	蚿	10
-xian	衔	啣	11
-xian	衔	衘	11
-xian	衔	銜	19
+xian	衔	啣	12
+xian	衔	衘	12
+xian	衔	銜	20
 xian	见	見	26
 xian	豏	豏	10
 xian	贤	賢	25
@@ -109463,17 +109463,17 @@ xian	铦	銛	10
 xian	锨	鍁	12
 xian	闲	閑	26
 xian	闲	閒	26
-xian	限	限	24
+xian	限	限	25
 xian	险	險	28
 xian	陷	陷	27
 xian	霰	霰	12
 xian	韅	韅	10
 xian	韱	韱	10
 xian	馅	餡	22
-xian	鲜	尟	16
-xian	鲜	尠	16
-xian	鲜	鮮	24
-xian	鲜	鱻	24
+xian	鲜	尟	17
+xian	鲜	尠	17
+xian	鲜	鮮	25
+xian	鲜	鱻	25
 xian	鹇	鷳	2
 xian	鹇	鷴	10
 xian	𤞤	玁	10
@@ -110205,8 +110205,8 @@ xian zuo	现做	現做	10
 xian zuo	闲坐	閑坐	18
 xiang	㿝	㿝	10
 xiang	乡	鄉	24
-xiang	享	享	23
-xiang	享	亯	15
+xiang	享	享	24
+xiang	享	亯	16
 xiang	像	像	41
 xiang	厢	廂	24
 xiang	向	向	38
@@ -110224,7 +110224,7 @@ xiang	欀	欀	10
 xiang	湘	湘	24
 xiang	珦	珦	10
 xiang	瓖	瓖	10
-xiang	相	相	31
+xiang	相	相	32
 xiang	祥	祥	21
 xiang	箱	箱	30
 xiang	缃	緗	15
@@ -110236,7 +110236,7 @@ xiang	蚃	蠁	10
 xiang	蟓	蟓	10
 xiang	衖	衖	10
 xiang	襄	襄	15
-xiang	详	詳	21
+xiang	详	詳	22
 xiang	象	象	34
 xiang	鄕	鄕	10
 xiang	镶	鑲	22
@@ -110245,7 +110245,7 @@ xiang	项	項	32
 xiang	飨	饗	16
 xiang	饷	餉	16
 xiang	饷	饟	8
-xiang	香	香	29
+xiang	香	香	30
 xiang	骧	驤	14
 xiang	鲞	鯗	10
 xiang	𬙋	纕	10
@@ -110986,19 +110986,19 @@ xiao	宵	宵	22
 xiao	小	小	40
 xiao	崤	崤	10
 xiao	恔	恔	10
-xiao	效	俲	16
-xiao	效	傚	24
-xiao	效	効	16
-xiao	效	效	24
-xiao	晓	曉	21
+xiao	效	俲	17
+xiao	效	傚	25
+xiao	效	効	17
+xiao	效	效	25
+xiao	晓	曉	22
 xiao	枭	梟	18
 xiao	枵	枵	10
-xiao	校	校	28
+xiao	校	校	29
 xiao	櫹	櫹	10
 xiao	歊	歊	13
 xiao	歗	歗	10
 xiao	洨	洨	10
-xiao	消	消	26
+xiao	消	消	27
 xiao	淆	殽	7
 xiao	淆	淆	15
 xiao	潇	瀟	12
@@ -111013,14 +111013,14 @@ xiao	筱	筱	20
 xiao	箫	簫	23
 xiao	篠	篠	15
 xiao	绡	綃	16
-xiao	肖	肖	24
+xiao	肖	肖	25
 xiao	萧	蕭	21
 xiao	薢	薢	10
 xiao	虓	虓	10
 xiao	蛸	蛸	10
 xiao	蟏	蠨	10
 xiao	逍	逍	18
-xiao	销	銷	21
+xiao	销	銷	22
 xiao	霄	霄	14
 xiao	骁	驍	12
 xiao	髇	髐	10
@@ -112134,13 +112134,13 @@ xie	㐖	㐖	10
 xie	㙦	㙦	10
 xie	㶸	㶸	10
 xie	些	些	38
-xie	亵	褻	17
+xie	亵	褻	18
 xie	偕	偕	21
 xie	偰	偰	10
 xie	写	寫	37
 xie	劦	劦	10
 xie	勰	勰	12
-xie	协	協	22
+xie	协	協	24
 xie	卨	卨	12
 xie	卸	卸	25
 xie	叶	叶	10
@@ -112150,8 +112150,8 @@ xie	屑	屑	24
 xie	屧	屧	10
 xie	嶰	嶰	10
 xie	廨	廨	12
-xie	懈	懈	13
-xie	挟	挾	14
+xie	懈	懈	14
+xie	挟	挾	15
 xie	揳	揳	10
 xie	携	㩗	15
 xie	携	㩦	15
@@ -112160,12 +112160,12 @@ xie	携	攜	23
 xie	撷	擷	12
 xie	斜	斜	23
 xie	旪	旪	10
-xie	械	械	18
+xie	械	械	19
 xie	楔	楔	18
 xie	榭	榭	16
 xie	歇	歇	27
-xie	泄	泄	13
-xie	泄	洩	21
+xie	泄	泄	14
+xie	泄	洩	22
 xie	泻	瀉	20
 xie	渫	渫	10
 xie	滊	滊	10
@@ -112184,8 +112184,8 @@ xie	緤	緤	10
 xie	绁	紲	12
 xie	绁	絏	4
 xie	缬	纈	15
-xie	胁	脅	17
-xie	胁	脇	9
+xie	胁	脅	20
+xie	胁	脇	12
 xie	薤	薤	12
 xie	蝎	蝎	11
 xie	蝎	蠍	19
@@ -112194,10 +112194,10 @@ xie	蟹	蠏	16
 xie	血	血	25
 xie	褉	褉	15
 xie	襭	襭	10
-xie	解	解	14
+xie	解	解	15
 xie	觧	觧	10
 xie	谐	諧	18
-xie	谢	謝	32
+xie	谢	謝	34
 xie	躞	躞	12
 xie	躠	躠	10
 xie	邂	邂	14
@@ -112592,20 +112592,20 @@ xin	忄	忄	12
 xin	忻	忻	17
 xin	新	新	38
 xin	昕	昕	20
-xin	欣	欣	20
+xin	欣	欣	22
 xin	歆	歆	17
 xin	炘	炘	12
 xin	焮	焮	10
 xin	舋	舋	10
-xin	芯	芯	18
+xin	芯	芯	19
 xin	莘	莘	10
 xin	薪	薪	24
 xin	衅	釁	16
-xin	辛	辛	25
+xin	辛	辛	26
 xin	鑫	鑫	24
 xin	锌	鋅	20
 xin	镡	鐔	10
-xin	馨	馨	13
+xin	馨	馨	14
 xin	𫷷	廞	10
 xin ai	心爱	心愛	25
 xin an	心安	心安	18
@@ -113477,7 +113477,7 @@ xin zui shen mi	心醉神迷	心醉神迷	18
 xin zuo	新作	新作	19
 xing	㽮	㽮	10
 xing	侀	侀	12
-xing	兴	興	24
+xing	兴	興	27
 xing	刑	刑	25
 xing	型	型	31
 xing	姓	姓	29
@@ -113488,14 +113488,14 @@ xing	幸	幸	28
 xing	形	形	28
 xing	性	性	34
 xing	悻	悻	10
-xing	惺	惺	20
+xing	惺	惺	21
 xing	擤	擤	19
 xing	星	星	32
 xing	曐	曐	10
 xing	杏	杏	22
 xing	涬	涬	10
 xing	煋	煋	14
-xing	猩	猩	15
+xing	猩	猩	17
 xing	皨	皨	10
 xing	省	省	12
 xing	硎	硎	13
@@ -114133,10 +114133,10 @@ xing zou	行走	行走	25
 xing zuo	星座	星座	24
 xing zuo yun shi	星座运势	星座運勢	10
 xiong	㐫	㐫	10
-xiong	兄	兄	25
-xiong	凶	兇	28
-xiong	凶	凶	28
-xiong	匈	匈	13
+xiong	兄	兄	27
+xiong	凶	兇	29
+xiong	凶	凶	29
+xiong	匈	匈	14
 xiong	恟	恟	10
 xiong	敻	敻	10
 xiong	汹	洶	14
@@ -114145,7 +114145,7 @@ xiong	胸	胷	22
 xiong	胸	胸	30
 xiong	芎	芎	12
 xiong	诇	詗	10
-xiong	雄	雄	24
+xiong	雄	雄	25
 xiong an	凶案	兇案	10
 xiong an	雄安	雄安	10
 xiong an xin qu	雄安新区	雄安新區	10
@@ -114318,7 +114318,7 @@ xiong zhong	胸中	胸中	18
 xiong zhong wu shu	胸中无数	胸中無數	10
 xiong zhuang	雄壮	雄壯	16
 xiong zhui	胸椎	胸椎	16
-xiu	休	休	28
+xiu	休	休	29
 xiu	修	修	31
 xiu	修	脩	23
 xiu	咻	咻	25
@@ -114337,7 +114337,7 @@ xiu	秀	秀	32
 xiu	糔	糔	10
 xiu	绣	綉	13
 xiu	绣	繡	21
-xiu	羞	羞	25
+xiu	羞	羞	26
 xiu	脩	脩	13
 xiu	臭	臭	10
 xiu	茠	茠	10
@@ -114593,11 +114593,11 @@ xu	圩	圩	15
 xu	垿	垿	10
 xu	墟	墟	17
 xu	姁	姁	10
-xu	婿	壻	9
-xu	婿	婿	17
+xu	婿	壻	10
+xu	婿	婿	18
 xu	媭	嬃	10
 xu	嬬	嬬	10
-xu	序	序	20
+xu	序	序	22
 xu	徐	徐	20
 xu	恤	䘏	19
 xu	恤	卹	27
@@ -114605,7 +114605,7 @@ xu	恤	恤	27
 xu	恤	賉	19
 xu	慉	慉	12
 xu	戌	戌	12
-xu	旭	旭	21
+xu	旭	旭	22
 xu	旴	旴	10
 xu	昫	昫	10
 xu	栩	栩	14
@@ -114627,8 +114627,8 @@ xu	糈	糈	10
 xu	絮	絮	18
 xu	緖	緖	10
 xu	縃	縃	10
-xu	绪	緒	17
-xu	续	續	23
+xu	绪	緒	20
+xu	续	續	26
 xu	胥	胥	15
 xu	芧	芧	10
 xu	蓄	蓄	22
@@ -114636,7 +114636,7 @@ xu	蓿	蓿	12
 xu	藇	藇	10
 xu	藚	藚	10
 xu	虗	虗	10
-xu	虚	虛	24
+xu	虚	虛	25
 xu	蝑	蝑	10
 xu	裇	裇	14
 xu	訹	訹	10
@@ -114644,12 +114644,12 @@ xu	许	許	30
 xu	诩	詡	14
 xu	谞	諝	10
 xu	鄦	鄦	10
-xu	酗	酗	14
+xu	酗	酗	16
 xu	醑	醑	10
 xu	鑐	鑐	10
-xu	需	需	30
-xu	须	須	26
-xu	须	鬚	26
+xu	需	需	31
+xu	须	須	27
+xu	须	鬚	27
 xu	顼	頊	13
 xu	魆	魆	10
 xu	魖	魖	10
@@ -114955,7 +114955,7 @@ xuan	喧	喧	16
 xuan	喧	諠	8
 xuan	嫙	嫙	10
 xuan	嬛	嬛	10
-xuan	宣	宣	21
+xuan	宣	宣	22
 xuan	悬	懸	25
 xuan	愃	愃	10
 xuan	揎	揎	10
@@ -114969,10 +114969,10 @@ xuan	楦	楦	12
 xuan	泫	泫	13
 xuan	渲	渲	13
 xuan	漩	漩	14
-xuan	炫	炫	24
+xuan	炫	炫	25
 xuan	烜	烜	13
 xuan	煊	煊	16
-xuan	玄	玄	21
+xuan	玄	玄	22
 xuan	玹	玹	12
 xuan	琁	琁	10
 xuan	瑄	瑄	15
@@ -115733,9 +115733,9 @@ xun	㖊	噚	10
 xun	㢲	㢲	10
 xun	侚	侚	10
 xun	偱	偱	10
-xun	勋	勛	11
-xun	勋	勲	11
-xun	勋	勳	19
+xun	勋	勛	12
+xun	勋	勲	12
+xun	勋	勳	20
 xun	卂	卂	10
 xun	噀	噀	10
 xun	埙	塤	14
@@ -115773,14 +115773,14 @@ xun	荤	葷	10
 xun	蕈	蕈	14
 xun	薰	薰	22
 xun	蟳	蟳	10
-xun	训	訓	24
-xun	讯	訊	25
-xun	询	詢	18
+xun	训	訓	25
+xun	讯	訊	26
+xun	询	詢	19
 xun	迅	迅	20
 xun	迿	迿	10
-xun	逊	遜	26
+xun	逊	遜	27
 xun	郇	郇	13
-xun	醺	醺	13
+xun	醺	醺	14
 xun	驯	馴	24
 xun	鲟	鱘	18
 xun	𫄸	纁	10
@@ -116006,7 +116006,7 @@ xun zi	荀子	荀子	10
 xun zu	寻租	尋租	17
 xx	働	働	10
 ya	丫	丫	24
-ya	亚	亞	31
+ya	亚	亞	32
 ya	伢	伢	16
 ya	压	壓	31
 ya	厓	厓	10
@@ -116024,7 +116024,7 @@ ya	揠	揠	13
 ya	枒	枒	10
 ya	桠	椏	14
 ya	氩	氬	16
-ya	涯	涯	16
+ya	涯	涯	18
 ya	漄	漄	10
 ya	煆	煆	10
 ya	牙	牙	30
@@ -116038,13 +116038,13 @@ ya	芽	芽	22
 ya	蚜	蚜	15
 ya	衙	衙	13
 ya	襾	襾	10
-ya	讶	訝	13
+ya	讶	訝	18
 ya	轧	軋	18
 ya	迓	迓	10
 ya	铔	錏	10
-ya	雅	雅	26
-ya	鸦	鴉	17
-ya	鸦	鵶	9
+ya	雅	雅	27
+ya	鸦	鴉	18
+ya	鸦	鵶	10
 ya	鸭	鴨	25
 ya	齾	齾	10
 ya ai	雅爱	雅愛	10
@@ -116504,7 +116504,7 @@ ya zuo	雅座	雅座	15
 yan	㳂	㳂	10
 yan	䜩	讌	10
 yan	䶮	龑	10
-yan	严	嚴	25
+yan	严	嚴	26
 yan	俨	儼	14
 yan	偃	偃	16
 yan	傿	傿	10
@@ -116512,7 +116512,7 @@ yan	兖	兗	12
 yan	円	円	22
 yan	剡	剡	12
 yan	匽	匽	10
-yan	厌	厭	25
+yan	厌	厭	26
 yan	厣	厴	13
 yan	咽	咽	23
 yan	咽	嚥	23
@@ -116544,7 +116544,7 @@ yan	彦	彥	12
 yan	恹	懨	15
 yan	戭	戭	10
 yan	扊	扊	10
-yan	掩	掩	21
+yan	掩	掩	22
 yan	揅	揅	10
 yan	揜	揜	10
 yan	晏	晏	13
@@ -116568,18 +116568,18 @@ yan	烟	煙	30
 yan	烟	菸	30
 yan	焉	焉	20
 yan	焔	焔	10
-yan	焰	焰	16
-yan	焰	燄	8
+yan	焰	焰	17
+yan	焰	燄	9
 yan	焱	焱	18
-yan	燕	燕	21
-yan	燕	鷰	13
+yan	燕	燕	22
+yan	燕	鷰	14
 yan	爓	爓	10
 yan	珚	珚	10
 yan	琰	琰	17
 yan	甗	甗	10
 yan	盐	鹽	27
 yan	眼	眼	33
-yan	研	研	20
+yan	研	研	22
 yan	砚	硯	19
 yan	硏	硏	12
 yan	碞	碞	10
@@ -116599,7 +116599,7 @@ yan	莚	莚	10
 yan	菸	菸	20
 yan	蜒	蜒	15
 yan	蝘	蝘	10
-yan	衍	衍	13
+yan	衍	衍	14
 yan	觃	覎	10
 yan	觾	觾	10
 yan	言	言	30
@@ -116621,11 +116621,11 @@ yan	阏	閼	13
 yan	隒	隒	10
 yan	雁	雁	16
 yan	雁	鴈	8
-yan	颜	顏	23
+yan	颜	顏	24
 yan	餍	饜	12
 yan	馣	馣	10
-yan	验	騐	16
-yan	验	驗	24
+yan	验	騐	18
+yan	验	驗	26
 yan	魇	魘	14
 yan	鰋	鰋	10
 yan	鳫	鳫	10
@@ -117505,22 +117505,22 @@ yan zi pang	言字旁	言字旁	10
 yan zi xian ni lei da wo	燕子衔泥垒大窝	燕子銜泥壘大窩	10
 yan zou	演奏	演奏	28
 yan zou zhe	演奏者	演奏者	10
-yang	仰	仰	22
+yang	仰	仰	23
 yang	佯	佯	18
 yang	养	養	32
 yang	坱	坱	10
 yang	垟	垟	13
-yang	央	央	21
+yang	央	央	22
 yang	徉	徉	13
 yang	怏	怏	10
-yang	恙	恙	15
+yang	恙	恙	16
 yang	扬	揚	25
 yang	扬	敭	17
 yang	旸	暘	10
 yang	昜	昜	10
 yang	杨	楊	24
-yang	样	樣	32
-yang	殃	殃	15
+yang	样	樣	33
+yang	殃	殃	16
 yang	氜	氜	10
 yang	氧	氧	25
 yang	泱	泱	13
@@ -118064,7 +118064,7 @@ yao	窑	窰	12
 yao	窔	窔	10
 yao	繇	繇	12
 yao	约	約	10
-yao	耀	耀	19
+yao	耀	耀	20
 yao	肴	殽	4
 yao	肴	肴	12
 yao	肴	餚	4
@@ -118076,13 +118076,13 @@ yao	葽	葽	12
 yao	蓔	蓔	10
 yao	袎	袎	10
 yao	要	要	45
-yao	谣	謠	17
-yao	谣	謡	9
+yao	谣	謠	18
+yao	谣	謡	10
 yao	轺	軺	10
 yao	遥	遙	24
-yao	邀	邀	25
+yao	邀	邀	26
 yao	邎	邎	10
-yao	钥	鑰	22
+yao	钥	鑰	23
 yao	铫	銚	10
 yao	陶	陶	10
 yao	靿	靿	10
@@ -118520,7 +118520,7 @@ yao zou	要走	要走	23
 yao zu	瑶族	瑤族	10
 yao zuo	要做	要做	26
 yao zuo shen me	要做什么	要做什麼	18
-ye	业	業	27
+ye	业	業	28
 ye	也	也	44
 ye	倻	倻	10
 ye	冶	冶	15
@@ -118543,13 +118543,13 @@ ye	晔	曄	17
 ye	曳	曳	12
 ye	椰	椰	21
 ye	殗	殗	10
-ye	液	液	27
+ye	液	液	28
 ye	漜	漜	10
 ye	烨	㷸	11
 ye	烨	燁	19
 ye	烨	爗	11
 ye	煠	煠	10
-ye	爷	爺	22
+ye	爷	爺	24
 ye	耶	耶	34
 ye	腋	腋	13
 ye	蠮	蠮	10
@@ -119037,7 +119037,7 @@ yi	劓	劓	12
 yi	劮	劮	10
 yi	勚	勩	10
 yi	匜	匜	10
-yi	医	醫	26
+yi	医	醫	28
 yi	呓	囈	14
 yi	咦	咦	24
 yi	咿	吚	10
@@ -119050,13 +119050,13 @@ yi	圯	圯	13
 yi	埶	埶	10
 yi	埸	埸	12
 yi	壹	壹	14
-yi	夷	夷	19
+yi	夷	夷	20
 yi	奕	奕	20
 yi	姨	姨	22
 yi	嫕	嫕	10
 yi	宜	宜	22
 yi	宧	宧	10
-yi	尾	尾	25
+yi	尾	尾	26
 yi	屹	屹	12
 yi	峄	嶧	12
 yi	峓	峓	10
@@ -119071,15 +119071,15 @@ yi	弌	弌	16
 yi	彛	彛	18
 yi	彝	彝	13
 yi	役	役	22
-yi	忆	憶	25
+yi	忆	憶	26
 yi	怡	怡	21
 yi	怿	懌	13
 yi	恞	恞	10
 yi	悒	悒	13
-yi	意	意	31
+yi	意	意	32
 yi	懿	懿	19
 yi	扆	扆	10
-yi	抑	抑	20
+yi	抑	抑	21
 yi	挹	挹	14
 yi	揖	揖	13
 yi	攺	攺	10
@@ -119117,11 +119117,11 @@ yi	猗	猗	13
 yi	瑿	瑿	10
 yi	瓵	瓵	10
 yi	疑	疑	26
-yi	疫	疫	18
+yi	疫	疫	19
 yi	痍	痍	14
 yi	瘗	瘞	12
 yi	癔	癔	16
-yi	益	益	21
+yi	益	益	22
 yi	眙	眙	10
 yi	睪	睪	10
 yi	矣	矣	20
@@ -119129,7 +119129,7 @@ yi	祎	禕	10
 yi	移	移	29
 yi	簃	簃	10
 yi	繄	繄	10
-yi	绎	繹	12
+yi	绎	繹	14
 yi	缢	縊	12
 yi	羿	羿	16
 yi	翊	翊	18
@@ -119143,7 +119143,7 @@ yi	胰	胰	19
 yi	臆	臆	12
 yi	舣	艤	12
 yi	艗	艗	10
-yi	艺	藝	26
+yi	艺	藝	27
 yi	艾	艾	16
 yi	苡	苡	14
 yi	苢	苢	10
@@ -119167,11 +119167,11 @@ yi	襼	襼	10
 yi	觺	觺	10
 yi	訑	訑	10
 yi	譩	譩	10
-yi	议	議	21
+yi	议	議	25
 yi	译	譯	21
 yi	诒	詒	14
 yi	诣	詣	13
-yi	谊	誼	13
+yi	谊	誼	17
 yi	豷	豷	10
 yi	貤	貤	10
 yi	贻	貽	12
@@ -119181,7 +119181,7 @@ yi	迆	迆	10
 yi	迤	迤	13
 yi	迻	迻	10
 yi	逸	逸	20
-yi	遗	遺	21
+yi	遗	遺	23
 yi	邑	邑	17
 yi	酏	酏	10
 yi	醳	醳	10
@@ -121539,15 +121539,15 @@ yin	吲	吲	10
 yin	唫	唫	10
 yin	喑	喑	13
 yin	嚚	嚚	10
-yin	因	囙	24
-yin	因	因	32
+yin	因	囙	25
+yin	因	因	33
 yin	垔	垔	12
 yin	垠	垠	14
 yin	堙	堙	10
 yin	堙	陻	2
 yin	夤	夤	10
-yin	姻	姻	14
-yin	姻	婣	6
+yin	姻	姻	19
+yin	姻	婣	11
 yin	婬	婬	10
 yin	寅	寅	13
 yin	尹	尹	20
@@ -121589,7 +121589,7 @@ yin	铟	銦	13
 yin	银	銀	28
 yin	阴	陰	26
 yin	阴	隂	18
-yin	隐	隱	24
+yin	隐	隱	25
 yin	霒	霒	10
 yin	霪	霪	13
 yin	靷	靷	10
@@ -122317,12 +122317,12 @@ yin zi qian	印子钱	印子錢	10
 yin zuo	吲唑	吲唑	10
 yin zuo	银座	銀座	18
 ying	嘤	嚶	17
-ying	婴	嬰	22
+ying	婴	嬰	23
 ying	媖	媖	10
 ying	媵	媵	12
 ying	嫈	嫈	10
 ying	嬴	嬴	17
-ying	应	應	31
+ying	应	應	32
 ying	影	影	29
 ying	撄	攖	12
 ying	映	映	24
@@ -122350,7 +122350,7 @@ ying	罂	甖	4
 ying	罂	罌	12
 ying	罃	罃	10
 ying	膺	膺	15
-ying	英	英	27
+ying	英	英	28
 ying	茔	塋	13
 ying	荥	滎	10
 ying	荧	熒	17
@@ -122365,7 +122365,7 @@ ying	蝇	蠅	21
 ying	謍	謍	10
 ying	賏	賏	10
 ying	赢	贏	36
-ying	迎	迎	22
+ying	迎	迎	24
 ying	郢	郢	16
 ying	锳	鍈	10
 ying	霙	霙	10
@@ -122374,7 +122374,7 @@ ying	颍	潁	16
 ying	颕	頴	10
 ying	颖	穎	17
 ying	鹦	鸚	15
-ying	鹰	鷹	26
+ying	鹰	鷹	27
 ying	𣸨	濙	10
 ying	𫶕	巆	10
 ying	𮐨	蘡	10
@@ -122987,10 +122987,10 @@ ying zui dou ni	鹰嘴豆泥	鷹嘴豆泥	10
 ying zuo	硬座	硬座	14
 yo	哟	喲	30
 yo	唷	唷	19
-yong	佣	佣	18
-yong	佣	傭	18
+yong	佣	佣	20
+yong	佣	傭	20
 yong	俑	俑	14
-yong	勇	勇	24
+yong	勇	勇	25
 yong	勈	勈	10
 yong	咏	詠	18
 yong	喁	喁	10
@@ -122998,7 +122998,7 @@ yong	嗈	嗈	10
 yong	埇	埇	13
 yong	墉	墉	14
 yong	壅	壅	12
-yong	庸	庸	17
+yong	庸	庸	18
 yong	廱	廱	10
 yong	恿	恿	14
 yong	恿	惥	6
@@ -123008,7 +123008,7 @@ yong	愑	愑	10
 yong	慵	慵	15
 yong	拥	擁	24
 yong	栐	栐	10
-yong	永	永	26
+yong	永	永	27
 yong	泳	泳	24
 yong	涌	涌	16
 yong	涌	湧	24
@@ -123340,19 +123340,19 @@ yong zui	用嘴	用嘴	18
 yong zuo	用作	用作	22
 you	丣	丣	10
 you	优	優	25
-you	佑	佑	22
+you	佑	佑	23
 you	侑	侑	16
 you	冘	冘	17
 you	卣	卣	12
 you	又	又	40
-you	友	友	27
+you	友	友	29
 you	右	右	31
 you	呦	呦	27
 you	囿	囿	16
 you	宥	宥	16
 you	尤	尤	25
 you	幼	幼	22
-you	幽	幽	22
+you	幽	幽	23
 you	忧	憂	22
 you	悠	悠	24
 you	懮	懮	10
@@ -123363,12 +123363,12 @@ you	柚	柚	19
 you	楢	楢	10
 you	槱	槱	10
 you	櫌	櫌	10
-you	油	油	30
+you	油	油	31
 you	泑	泑	10
-you	游	游	29
-you	游	遊	29
+you	游	游	30
+you	游	遊	30
 you	牖	牖	12
-you	犹	猶	23
+you	犹	猶	24
 you	猷	猷	15
 you	由	由	34
 you	疣	疣	20
@@ -123393,7 +123393,7 @@ you	酉	酉	13
 you	釉	釉	17
 you	铀	鈾	20
 you	铕	銪	12
-you	鱿	魷	14
+you	鱿	魷	16
 you	鲉	鮋	10
 you	麀	麀	10
 you	黝	黝	15
@@ -124505,8 +124505,8 @@ yu	于	于	36
 yu	于	於	36
 yu	亐	亐	17
 yu	伛	傴	12
-yu	余	余	24
-yu	余	餘	24
+yu	余	余	25
+yu	余	餘	25
 yu	俞	俞	14
 yu	俣	俁	12
 yu	兪	兪	10
@@ -124514,7 +124514,7 @@ yu	吁	吁	10
 yu	吁	籲	18
 yu	唹	唹	10
 yu	喁	喁	10
-yu	喻	喻	21
+yu	喻	喻	22
 yu	噳	噳	10
 yu	圄	圄	10
 yu	圉	圉	12
@@ -124522,11 +124522,11 @@ yu	域	域	22
 yu	堉	堉	10
 yu	妤	妤	17
 yu	妪	嫗	12
-yu	娱	娛	15
+yu	娱	娛	18
 yu	宇	宇	24
-yu	寓	寓	15
-yu	寓	庽	7
-yu	尉	尉	10
+yu	寓	寓	20
+yu	寓	庽	12
+yu	尉	尉	12
 yu	屿	嶼	19
 yu	峪	峪	18
 yu	崳	崳	10
@@ -124540,8 +124540,8 @@ yu	忬	忬	10
 yu	悆	悆	10
 yu	愈	愈	24
 yu	愈	癒	16
-yu	愉	愉	12
-yu	愚	愚	20
+yu	愉	愉	19
+yu	愚	愚	22
 yu	揄	揄	13
 yu	敔	敔	10
 yu	斔	斔	10
@@ -124582,7 +124582,7 @@ yu	玙	璵	10
 yu	瑀	瑀	14
 yu	瑜	瑜	26
 yu	畬	畬	10
-yu	瘀	瘀	24
+yu	瘀	瘀	25
 yu	瘉	瘉	10
 yu	瘐	瘐	10
 yu	盂	盂	16
@@ -124602,7 +124602,7 @@ yu	罭	罭	10
 yu	羭	羭	10
 yu	羽	羽	21
 yu	聿	聿	16
-yu	育	育	23
+yu	育	育	24
 yu	腴	腴	14
 yu	臾	臾	10
 yu	舁	舁	10
@@ -124620,10 +124620,10 @@ yu	薁	薁	10
 yu	虞	虞	17
 yu	蜮	蜮	10
 yu	蝓	蝓	10
-yu	裕	裕	17
+yu	裕	裕	18
 yu	褕	褕	10
 yu	觎	覦	13
-yu	誉	譽	18
+yu	誉	譽	19
 yu	语	語	31
 yu	谀	諛	15
 yu	谕	諭	23
@@ -124635,10 +124635,10 @@ yu	逾	逾	18
 yu	遇	遇	28
 yu	遹	遹	10
 yu	邘	邘	10
-yu	郁	欝	10
-yu	郁	郁	18
-yu	郁	鬰	10
-yu	郁	鬱	18
+yu	郁	欝	11
+yu	郁	郁	19
+yu	郁	鬰	11
+yu	郁	鬱	19
 yu	鄅	鄅	10
 yu	釪	釪	10
 yu	鋊	鋊	10
@@ -124653,7 +124653,7 @@ yu	预	預	26
 yu	饫	飫	10
 yu	馀	餘	17
 yu	驈	驈	10
-yu	驭	馭	16
+yu	驭	馭	17
 yu	鬻	鬻	13
 yu	魊	魊	10
 yu	魣	魣	10
@@ -125611,7 +125611,7 @@ yuan	援	援	23
 yuan	棩	棩	12
 yuan	橼	櫞	12
 yuan	沅	沅	18
-yuan	渊	淵	14
+yuan	渊	淵	15
 yuan	渕	渕	12
 yuan	湲	湲	13
 yuan	源	源	26
@@ -125624,7 +125624,7 @@ yuan	瑗	瑗	14
 yuan	眢	眢	10
 yuan	笎	笎	10
 yuan	箢	箢	10
-yuan	缘	緣	24
+yuan	缘	緣	25
 yuan	羱	羱	10
 yuan	肙	肙	10
 yuan	芫	芫	12
@@ -126247,17 +126247,17 @@ yuan zuo	原作	原作	17
 yuan zuo ban	原作版	原作版	10
 yuan zuo you	元左右	元左右	22
 yuan zuo zhe	原作者	原作者	20
-yue	乐	樂	22
+yue	乐	樂	23
 yue	刖	刖	12
 yue	哕	噦	12
 yue	岳	岳	20
 yue	岳	嶽	20
-yue	悦	悅	19
+yue	悦	悅	20
 yue	戉	戉	10
 yue	抈	抈	10
 yue	曰	曰	18
 yue	曱	曱	10
-yue	月	月	36
+yue	月	月	37
 yue	樾	樾	14
 yue	瀹	瀹	15
 yue	爚	爚	10
@@ -126268,14 +126268,14 @@ yue	礿	礿	10
 yue	禴	禴	10
 yue	籥	籥	12
 yue	粤	粵	14
-yue	约	約	32
+yue	约	約	33
 yue	说	說	24
 yue	越	越	34
 yue	趯	趯	10
 yue	跃	躍	22
-yue	钥	鑰	16
+yue	钥	鑰	17
 yue	钺	鉞	16
-yue	阅	閱	17
+yue	阅	閱	18
 yue	龠	龠	12
 yue	𫐄	軏	10
 yue	𬸚	鸑	10
@@ -126637,12 +126637,12 @@ yue zu fei	月租费	月租費	17
 yue zuo	越做	越做	18
 yun	云	云	26
 yun	云	雲	26
-yun	允	允	18
+yun	允	允	21
 yun	匀	勻	18
 yun	员	員	25
 yun	奫	奫	10
 yun	妘	妘	10
-yun	孕	孕	25
+yun	孕	孕	26
 yun	恽	惲	14
 yun	愠	慍	14
 yun	昀	昀	16
@@ -126674,10 +126674,10 @@ yun	郧	鄖	13
 yun	酝	醞	14
 yun	醖	醖	10
 yun	鋆	鋆	12
-yun	陨	隕	15
+yun	陨	隕	16
 yun	霣	霣	10
 yun	韫	韞	14
-yun	韵	韻	19
+yun	韵	韻	20
 yun	𤈶	熉	10
 yun ai	云霭	雲靄	10
 yun an	云安	雲安	10
@@ -126978,8 +126978,8 @@ za	咱	咱	19
 za	扎	紥	12
 za	扎	紮	20
 za	拶	拶	12
-za	杂	襍	17
-za	杂	雜	25
+za	杂	襍	18
+za	杂	雜	26
 za	砸	砸	33
 za	臜	臢	10
 za ban	咋办	咋辦	23
@@ -127094,7 +127094,7 @@ za zhi	杂质	雜質	18
 za zhi she	杂志社	雜誌社	23
 za zhong	杂种	雜種	30
 za zui	咂嘴	咂嘴	14
-zai	仔	仔	26
+zai	仔	仔	27
 zai	傤	儎	10
 zai	再	再	41
 zai	哉	哉	21
@@ -127103,9 +127103,9 @@ zai	宰	宰	28
 zai	崽	崽	20
 zai	扗	扗	10
 zai	栽	栽	24
-zai	灾	災	23
-zai	灾	烖	15
-zai	灾	菑	15
+zai	灾	災	24
+zai	灾	烖	16
+zai	灾	菑	16
 zai	甾	甾	15
 zai	縡	縡	10
 zai	载	載	29
@@ -127443,8 +127443,8 @@ zan	寁	寁	10
 zan	拶	拶	10
 zan	攒	攢	23
 zan	昝	昝	12
-zan	暂	暫	22
-zan	暂	蹔	22
+zan	暂	暫	23
+zan	暂	蹔	23
 zan	桚	桚	10
 zan	欑	欑	10
 zan	灒	灒	10
@@ -127581,7 +127581,7 @@ zao	唣	唣	10
 zao	噪	噪	19
 zao	噪	譟	11
 zao	慥	慥	10
-zao	早	早	36
+zao	早	早	37
 zao	枣	棗	16
 zao	梍	梍	10
 zao	澡	澡	28
@@ -127591,19 +127591,19 @@ zao	煰	煰	10
 zao	燥	燥	20
 zao	璪	璪	10
 zao	皁	皁	10
-zao	皂	皂	17
+zao	皂	皂	18
 zao	竃	竃	10
 zao	簉	簉	10
 zao	糟	糟	34
 zao	艁	艁	10
 zao	薻	薻	10
 zao	藻	藻	14
-zao	蚤	蚤	14
+zao	蚤	蚤	15
 zao	趮	趮	10
 zao	蹧	蹧	10
-zao	躁	躁	21
+zao	躁	躁	22
 zao	造	造	30
-zao	遭	遭	28
+zao	遭	遭	29
 zao an	早安	早安	28
 zao ban	早班	早班	20
 zao ban r	早班儿	早班兒	10
@@ -127836,14 +127836,14 @@ ze	咋	咋	10
 ze	啧	嘖	20
 ze	崱	崱	10
 ze	帻	幘	10
-ze	择	擇	22
+ze	择	擇	24
 ze	昃	昃	10
 ze	泽	澤	24
 ze	矠	矠	10
 ze	笮	笮	10
 ze	箦	簀	10
 ze	舴	舴	10
-ze	责	責	23
+ze	责	責	25
 ze	赜	賾	12
 ze	迮	迮	10
 ze	齚	齚	10
@@ -127943,7 +127943,7 @@ zei wo	贼窝	賊窩	16
 zei xin	贼心	賊心	16
 zei yan	贼眼	賊眼	12
 zei zang	贼赃	賊贓	15
-zen	怎	怎	30
+zen	怎	怎	32
 zen	谮	譖	14
 zen de	怎的	怎的	10
 zen hui	怎会	怎會	20
@@ -127989,16 +127989,16 @@ zen yan	谮言	譖言	10
 zen yang	怎样	怎樣	36
 zen yang zuo	怎样做	怎樣做	18
 zen yi ge chou zi liao de	怎一个愁字了得	怎一個愁字了得	10
-zeng	增	增	24
+zeng	增	增	25
 zeng	憎	憎	18
-zeng	曾	曾	31
+zeng	曾	曾	32
 zeng	橧	橧	10
 zeng	甑	甑	13
 zeng	矰	矰	10
-zeng	综	綜	14
+zeng	综	綜	15
 zeng	缯	繒	12
 zeng	罾	罾	10
-zeng	赠	贈	22
+zeng	赠	贈	23
 zeng	鄫	鄫	10
 zeng	锃	鋥	16
 zeng bai	增白	增白	17
@@ -128124,7 +128124,7 @@ zha	札	札	21
 zha	柞	柞	13
 zha	柤	柤	10
 zha	查	查	17
-zha	栅	柵	15
+zha	栅	柵	16
 zha	楂	楂	12
 zha	榨	搾	16
 zha	榨	榨	24
@@ -128284,9 +128284,9 @@ zha zi ji	炸子鸡	炸子雞	10
 zhai	侧	側	12
 zhai	债	債	26
 zhai	宅	宅	25
-zhai	寨	寨	15
-zhai	寨	砦	7
-zhai	择	擇	12
+zhai	寨	寨	16
+zhai	寨	砦	8
+zhai	择	擇	13
 zhai	摘	摘	27
 zhai	斋	亝	12
 zhai	斋	齋	20
@@ -128370,10 +128370,10 @@ zhan	偡	偡	10
 zhan	占	佔	21
 zhan	占	占	29
 zhan	呫	呫	10
-zhan	展	展	26
-zhan	崭	嶃	6
-zhan	崭	嶄	14
-zhan	战	戰	31
+zhan	展	展	27
+zhan	崭	嶃	7
+zhan	崭	嶄	15
+zhan	战	戰	32
 zhan	搌	搌	10
 zhan	斩	斬	22
 zhan	旃	旃	12
@@ -128390,10 +128390,10 @@ zhan	盏	盞	24
 zhan	瞻	瞻	16
 zhan	站	站	36
 zhan	粘	粘	26
-zhan	绽	綻	13
+zhan	绽	綻	14
 zhan	蘸	蘸	22
 zhan	襢	襢	10
-zhan	詹	詹	22
+zhan	詹	詹	23
 zhan	谵	譫	12
 zhan	轏	轏	10
 zhan	辗	輾	18
@@ -128718,18 +128718,18 @@ zhan zong	占总	占總	20
 zhan zu	占族	占族	10
 zhan zu	栈租	棧租	10
 zhan zuo	占座	占座	16
-zhang	丈	丈	19
+zhang	丈	丈	22
 zhang	仉	仉	10
 zhang	仗	仗	26
 zhang	嫜	嫜	10
 zhang	嶂	嶂	14
-zhang	帐	帳	31
+zhang	帐	帳	32
 zhang	幛	幛	13
 zhang	张	張	36
 zhang	彰	彰	20
 zhang	掌	掌	29
 zhang	暲	暲	10
-zhang	杖	杖	21
+zhang	杖	杖	22
 zhang	樟	樟	17
 zhang	涨	漲	26
 zhang	漳	漳	16
@@ -128742,7 +128742,7 @@ zhang	章	章	29
 zhang	粀	粀	10
 zhang	粻	粻	10
 zhang	胀	脹	22
-zhang	蟑	蟑	13
+zhang	蟑	蟑	14
 zhang	账	賬	24
 zhang	鄣	鄣	12
 zhang	长	長	34
@@ -129920,11 +129920,11 @@ zhe zou	折奏	摺奏	10
 zhe zu	这组	這組	19
 zhe zui	折罪	折罪	10
 zhe zuo	这座	這座	23
-zhei	这	這	33
+zhei	这	這	34
 zhei ga da	这嘎达	這嘎達	10
 zhei ga da	这疙瘩	這疙瘩	10
-zhen	侦	偵	23
-zhen	侦	遉	15
+zhen	侦	偵	24
+zhen	侦	遉	16
 zhen	圳	圳	15
 zhen	帧	幀	21
 zhen	弫	弫	10
@@ -129946,7 +129946,7 @@ zhen	瑧	瑧	10
 zhen	瑱	瑱	10
 zhen	甄	甄	20
 zhen	畛	畛	10
-zhen	疹	疹	19
+zhen	疹	疹	20
 zhen	眕	眕	10
 zhen	眞	眞	14
 zhen	真	真	43
@@ -129965,7 +129965,7 @@ zhen	葴	葴	10
 zhen	蓁	蓁	13
 zhen	薽	薽	10
 zhen	袗	袗	10
-zhen	诊	診	21
+zhen	诊	診	22
 zhen	贞	貞	22
 zhen	赈	賑	12
 zhen	轸	軫	12
@@ -130470,13 +130470,13 @@ zhen zuo	振作	振作	28
 zheng	丁	丁	10
 zheng	争	爭	28
 zheng	峥	崢	17
-zheng	征	征	24
-zheng	征	徵	24
+zheng	征	征	25
+zheng	征	徵	25
 zheng	怔	怔	14
-zheng	拯	拯	14
+zheng	拯	拯	19
 zheng	挣	掙	29
 zheng	掟	掟	13
-zheng	政	政	22
+zheng	政	政	24
 zheng	整	整	33
 zheng	正	正	38
 zheng	烝	烝	10
@@ -131128,16 +131128,16 @@ zheng zui	争嘴	爭嘴	10
 zheng zuo	争做	爭做	17
 zheng zuo	整座	整座	16
 zhi	䵹	䵹	10
-zhi	之	之	37
+zhi	之	之	38
 zhi	乿	乿	10
-zhi	侄	侄	7
-zhi	侄	妷	7
-zhi	侄	姪	15
+zhi	侄	侄	9
+zhi	侄	妷	9
+zhi	侄	姪	17
 zhi	値	値	17
-zhi	值	值	30
+zhi	值	值	31
 zhi	偫	偫	10
-zhi	制	制	28
-zhi	制	製	28
+zhi	制	制	29
+zhi	制	製	29
 zhi	卮	卮	13
 zhi	卮	巵	5
 zhi	厎	厎	10
@@ -131149,8 +131149,8 @@ zhi	只	衹	34
 zhi	只	隻	42
 zhi	吱	吱	20
 zhi	咫	咫	14
-zhi	址	址	17
-zhi	址	阯	9
+zhi	址	址	20
+zhi	址	阯	12
 zhi	埴	埴	10
 zhi	夂	夂	10
 zhi	媞	媞	17
@@ -131158,27 +131158,27 @@ zhi	寘	寘	10
 zhi	峙	峙	12
 zhi	帙	帙	12
 zhi	帙	袠	4
-zhi	帜	幟	14
+zhi	帜	幟	15
 zhi	庤	庤	12
 zhi	廌	廌	10
 zhi	彘	彘	14
 zhi	徵	徵	19
-zhi	志	志	24
-zhi	志	誌	24
+zhi	志	志	25
+zhi	志	誌	25
 zhi	忮	忮	12
 zhi	恉	恉	10
 zhi	懥	懥	10
 zhi	懫	懫	10
 zhi	戠	戠	14
-zhi	执	執	25
+zhi	执	執	26
 zhi	指	指	34
-zhi	挚	摯	15
+zhi	挚	摯	16
 zhi	掷	擲	24
 zhi	搘	搘	10
 zhi	摭	摭	12
 zhi	擿	擿	10
 zhi	支	支	33
-zhi	旨	旨	16
+zhi	旨	旨	17
 zhi	智	智	26
 zhi	枝	枝	24
 zhi	枳	枳	14
@@ -131191,7 +131191,7 @@ zhi	椥	椥	10
 zhi	榰	榰	10
 zhi	樴	樴	10
 zhi	止	止	29
-zhi	殖	殖	15
+zhi	殖	殖	17
 zhi	氏	氏	10
 zhi	汁	汁	28
 zhi	沚	沚	10
@@ -131205,17 +131205,17 @@ zhi	畤	畤	10
 zhi	疐	疐	10
 zhi	痔	痔	15
 zhi	痣	痣	24
-zhi	直	直	31
-zhi	知	知	33
+zhi	直	直	32
+zhi	知	知	34
 zhi	祉	祉	12
 zhi	祗	祗	17
-zhi	秩	秩	12
+zhi	秩	秩	14
 zhi	秷	秷	10
 zhi	稙	稙	10
-zhi	稚	稚	13
-zhi	稚	稺	5
-zhi	稚	穉	5
-zhi	窒	窒	14
+zhi	稚	稚	15
+zhi	稚	稺	7
+zhi	稚	穉	7
+zhi	窒	窒	16
 zhi	紩	紩	10
 zhi	絷	縶	10
 zhi	纸	帋	22
@@ -131229,13 +131229,13 @@ zhi	胝	胝	12
 zhi	脂	脂	24
 zhi	膣	膣	10
 zhi	至	至	31
-zhi	致	緻	27
-zhi	致	致	27
-zhi	芝	芝	19
+zhi	致	緻	28
+zhi	致	致	28
+zhi	芝	芝	20
 zhi	芷	芷	12
 zhi	蘵	蘵	10
 zhi	蛭	蛭	16
-zhi	蜘	蜘	13
+zhi	蜘	蜘	16
 zhi	袟	袟	10
 zhi	觯	觶	10
 zhi	识	識	10
@@ -132549,8 +132549,8 @@ zhong	中	中	40
 zhong	乑	乑	10
 zhong	仲	仲	18
 zhong	伀	伀	12
-zhong	众	眾	27
-zhong	众	衆	19
+zhong	众	眾	28
+zhong	众	衆	20
 zhong	冢	冢	16
 zhong	冢	塚	16
 zhong	尰	尰	10
@@ -132563,14 +132563,14 @@ zhong	泈	泈	10
 zhong	狆	狆	10
 zhong	盅	盅	18
 zhong	种	種	37
-zhong	终	終	27
-zhong	肿	腫	25
+zhong	终	終	28
+zhong	肿	腫	26
 zhong	茽	茽	10
 zhong	蚛	蚛	10
 zhong	螽	螽	10
-zhong	衷	衷	17
+zhong	衷	衷	18
 zhong	踵	踵	15
-zhong	重	重	32
+zhong	重	重	33
 zhong	钟	鍾	32
 zhong	钟	鐘	32
 zhong	锺	锺	17
@@ -133667,20 +133667,20 @@ zhou	侜	侜	10
 zhou	冑	冑	10
 zhou	周	周	36
 zhou	周	週	36
-zhou	咒	呪	18
-zhou	咒	咒	26
+zhou	咒	呪	19
+zhou	咒	咒	27
 zhou	咮	咮	10
 zhou	啁	啁	10
 zhou	喌	喌	10
 zhou	妯	妯	12
 zhou	婤	婤	10
-zhou	宙	宙	16
+zhou	宙	宙	18
 zhou	州	州	32
-zhou	帚	帚	12
-zhou	帚	箒	4
+zhou	帚	帚	13
+zhou	帚	箒	5
 zhou	怞	怞	10
 zhou	昼	晝	17
-zhou	洲	洲	23
+zhou	洲	洲	24
 zhou	甃	甃	10
 zhou	皱	皺	24
 zhou	盩	盩	10
@@ -133699,7 +133699,7 @@ zhou	菷	菷	10
 zhou	诌	謅	14
 zhou	诪	譸	10
 zhou	赒	賙	10
-zhou	轴	軸	23
+zhou	轴	軸	24
 zhou	辀	輈	10
 zhou	酎	酎	12
 zhou	騆	騆	10
@@ -133907,19 +133907,19 @@ zhou zui	周晬	周晬	10
 zhou zuo ren	周作人	周作人	16
 zhu	㝉	宁	10
 zhu	丶	丶	10
-zhu	主	主	32
+zhu	主	主	33
 zhu	伫	佇	14
 zhu	伫	竚	14
 zhu	住	住	38
 zhu	侏	侏	17
-zhu	助	助	27
-zhu	嘱	囑	15
+zhu	助	助	28
+zhu	嘱	囑	16
 zhu	壴	壴	10
 zhu	属	屬	10
 zhu	拄	拄	19
 zhu	斸	斸	10
-zhu	术	朮	12
-zhu	术	术	4
+zhu	术	朮	13
+zhu	术	术	5
 zhu	朱	朱	24
 zhu	朱	硃	24
 zhu	杼	杼	12
@@ -133935,7 +133935,7 @@ zhu	洙	洙	20
 zhu	渚	渚	20
 zhu	潴	瀦	14
 zhu	炷	炷	14
-zhu	烛	燭	18
+zhu	烛	燭	19
 zhu	煮	煑	20
 zhu	煮	煮	28
 zhu	爥	爥	10
@@ -133948,8 +133948,8 @@ zhu	祝	祝	34
 zhu	窋	窋	10
 zhu	竹	竹	22
 zhu	竺	竺	12
-zhu	筑	筑	22
-zhu	筑	築	22
+zhu	筑	筑	23
+zhu	筑	築	23
 zhu	箸	筯	6
 zhu	箸	箸	14
 zhu	纻	紵	10
@@ -133958,10 +133958,10 @@ zhu	翥	翥	12
 zhu	舳	舳	10
 zhu	苎	苧	13
 zhu	茱	茱	27
-zhu	著	著	26
+zhu	著	著	27
 zhu	蓫	蓫	10
 zhu	蛀	蛀	20
-zhu	蛛	蛛	21
+zhu	蛛	蛛	22
 zhu	蠋	蠋	10
 zhu	褚	褚	12
 zhu	诛	誅	17
@@ -133969,10 +133969,10 @@ zhu	诸	諸	24
 zhu	贮	貯	19
 zhu	跦	跦	10
 zhu	躅	躅	12
-zhu	逐	逐	21
+zhu	逐	逐	22
 zhu	邾	邾	13
 zhu	铢	銖	12
-zhu	铸	鑄	20
+zhu	铸	鑄	21
 zhu	陼	陼	10
 zhu	馵	馵	10
 zhu	駯	駯	10
@@ -134777,14 +134777,14 @@ zhuai wen	转文	轉文	10
 zhuai zhe	拽着	拽著	18
 zhuan	䌸	縳	10
 zhuan	䏝	膞	10
-zhuan	专	專	26
-zhuan	专	耑	18
+zhuan	专	專	27
+zhuan	专	耑	19
 zhuan	传	傳	20
 zhuan	僎	僎	10
 zhuan	啭	囀	13
 zhuan	孨	孨	10
-zhuan	撰	撰	13
-zhuan	撰	譔	5
+zhuan	撰	撰	14
+zhuan	撰	譔	6
 zhuan	瑑	瑑	10
 zhuan	砖	塼	17
 zhuan	砖	甎	17
@@ -135167,13 +135167,13 @@ zhuang	奘	奘	10
 zhuang	妆	妝	26
 zhuang	妆	粧	18
 zhuang	幢	幢	27
-zhuang	庄	庄	12
-zhuang	庄	莊	20
+zhuang	庄	庄	13
+zhuang	庄	莊	21
 zhuang	庒	庒	10
 zhuang	戆	戇	10
 zhuang	撞	撞	33
 zhuang	桩	樁	28
-zhuang	状	狀	27
+zhuang	状	狀	28
 zhuang	獞	獞	10
 zhuang	装	裝	34
 zhuang ban	妆扮	妝扮	10
@@ -135347,7 +135347,7 @@ zhuang zu	壮族	壯族	19
 zhuang zuo	装作	裝作	26
 zhui	坠	墜	24
 zhui	惴	惴	12
-zhui	椎	椎	18
+zhui	椎	椎	19
 zhui	甀	甀	12
 zhui	硾	硾	10
 zhui	缀	綴	20
@@ -135572,7 +135572,7 @@ zhuo	浊	濁	14
 zhuo	浞	浞	10
 zhuo	涿	涿	12
 zhuo	濯	濯	16
-zhuo	灼	灼	20
+zhuo	灼	灼	21
 zhuo	琢	琢	10
 zhuo	着	着	23
 zhuo	着	著	31
@@ -135586,7 +135586,7 @@ zhuo	蝃	蝃	10
 zhuo	蠗	蠗	10
 zhuo	诼	諑	10
 zhuo	酌	酌	19
-zhuo	镯	鐲	12
+zhuo	镯	鐲	14
 zhuo	𬸦	鷟	10
 zhuo an	桌案	桌案	10
 zhuo bai	斫白	斫白	10
@@ -135742,13 +135742,13 @@ zi	剚	剚	10
 zi	吱	吱	17
 zi	呰	呰	12
 zi	呲	呲	15
-zi	咨	咨	5
-zi	咨	諮	13
+zi	咨	咨	8
+zi	咨	諮	16
 zi	嗞	嗞	19
 zi	姊	姉	14
 zi	姊	姊	22
 zi	姿	姿	23
-zi	子	子	33
+zi	子	子	34
 zi	孖	孖	14
 zi	字	字	32
 zi	孜	孜	16
@@ -135778,7 +135778,7 @@ zi	耔	耔	12
 zi	胏	胏	10
 zi	胔	胔	10
 zi	胾	胾	10
-zi	自	自	33
+zi	自	自	34
 zi	茈	茈	10
 zi	茊	茊	10
 zi	菑	菑	10
@@ -135788,7 +135788,7 @@ zi	訾	訾	14
 zi	谘	諮	6
 zi	谘	谘	14
 zi	赀	貲	12
-zi	资	資	23
+zi	资	資	24
 zi	趑	趑	15
 zi	趦	趦	10
 zi	辎	輜	10
@@ -136717,12 +136717,12 @@ zong	緫	緫	10
 zong	縂	縂	10
 zong	縦	縦	10
 zong	纵	縱	22
-zong	综	綜	14
+zong	综	綜	15
 zong	翪	翪	10
 zong	腙	腙	12
 zong	豵	豵	10
-zong	踪	踪	16
-zong	踪	蹤	24
+zong	踪	踪	18
+zong	踪	蹤	26
 zong	骔	騌	10
 zong	鬃	騣	5
 zong	鬃	鬃	13
@@ -137061,14 +137061,14 @@ zong zhuang bei bu	总装备部	總裝備部	10
 zong zi	粽子	粽子	16
 zong zu	宗族	宗族	15
 zong zuo biao	纵坐标	縱座標	10
-zou	奏	奏	23
+zou	奏	奏	24
 zou	掫	掫	10
 zou	揍	揍	30
 zou	棸	棸	10
 zou	緅	緅	10
 zou	菆	菆	10
 zou	诹	諏	14
-zou	走	走	41
+zou	走	走	42
 zou	赱	赱	13
 zou	邹	鄒	13
 zou	郰	郰	10
@@ -137265,10 +137265,10 @@ zu	租	租	30
 zu	组	組	33
 zu	菹	菹	12
 zu	葅	葅	10
-zu	诅	詛	17
+zu	诅	詛	18
 zu	足	足	28
 zu	镞	鏃	12
-zu	阻	阻	22
+zu	阻	阻	24
 zu ai	阻碍	阻礙	26
 zu an	组胺	組胺	17
 zu an suan	组氨酸	組氨酸	10
@@ -137791,7 +137791,7 @@ zun	捘	捘	10
 zun	撙	撙	10
 zun	樽	樽	19
 zun	樽	罇	11
-zun	遵	遵	18
+zun	遵	遵	20
 zun	鳟	鱒	16
 zun	𨱔	鐏	10
 zun ban	遵办	遵辦	10
@@ -137861,10 +137861,10 @@ zuo	座	座	33
 zuo	怍	怍	12
 zuo	捽	捽	10
 zuo	撮	撮	10
-zuo	昨	昨	18
+zuo	昨	昨	23
 zuo	柞	柞	10
 zuo	椊	椊	10
-zuo	琢	琢	13
+zuo	琢	琢	14
 zuo	祚	祚	16
 zuo	筰	筰	10
 zuo	胙	胙	10

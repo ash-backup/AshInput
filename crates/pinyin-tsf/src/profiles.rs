@@ -24,7 +24,13 @@ impl Lexicon {
     }
 
     pub fn entries(&self) -> Vec<Entry> {
-        self.words.iter().map(Entry::from).collect()
+        self.words.iter().map(|word| {
+            let mut entry = Entry::from(word);
+            if !word.manual_weight {
+                Engine::apply_character_prior(&mut entry);
+            }
+            entry
+        }).collect()
     }
 
     pub fn session(&self) -> io::Result<Engine> {
@@ -261,4 +267,39 @@ impl Profiles {
         }
         Ok(())
     }
+}
+
+#[test]
+fn imported_characters_keep_their_prior_and_unknown_words_use_single_characters() {
+    let item = |ch: &str, weight, manual_weight| UserWord {
+        word: Word::new(ch, ch, "yi").unwrap(),
+        weight,
+        manual_weight,
+    };
+    let lexicon = Lexicon::new(vec![
+        item("异", 2, false),
+        item("钇", 37, false),
+        item("已", 1, true),
+    ]);
+    let mut engine = lexicon.session().unwrap();
+    let mut settings = engine.settings().clone();
+    settings.candidate_limit = usize::MAX;
+    engine.set_settings(settings);
+    for ch in "yiciyuan".chars() {
+        engine.handle_key(KeyEvent::Char(ch));
+    }
+    let view = engine.preedit();
+    assert!(view.candidates.iter().all(|c| c.entry.pinyin == "yi"));
+    let rank = |ch| view.candidates.iter().position(|c| c.text == ch).unwrap();
+    assert!(rank("异") < 9);
+    assert!(rank("异") < rank("钇"));
+    assert_eq!(view.candidates[rank("已")].entry.weight, 1);
+    for ch in ["异", "次", "元"] {
+        let index = engine.preedit().candidates.iter().position(|c| c.text == ch).unwrap();
+        let result = engine.handle_key(KeyEvent::Select(index));
+        assert_eq!(result.commit.as_deref(), (ch == "元").then_some("异次元"));
+    }
+    let info = engine.take_commit_info().unwrap();
+    assert_eq!(info.new_word.unwrap().pinyin, "yi ci yuan");
+    assert_eq!(info.learned_word.as_deref(), Some("异次元"));
 }

@@ -67,6 +67,7 @@ fn pending_words_stay_local_until_an_atomic_promotion() {
     );
     let store = directory.open();
     let confirmed = vec![UserWord {
+        manual_weight: false,
         word: edited,
         weight: 55,
     }];
@@ -175,10 +176,12 @@ fn user_word_edits_and_weights_use_the_simplified_pronunciation_key() {
     let store = directory.open();
     let id = store.snapshot().unwrap().current;
     let first = UserWord {
+        manual_weight: false,
         word: word("朝阳", "朝陽", "zhao yang"),
         weight: 50,
     };
     let second = UserWord {
+        manual_weight: false,
         word: word("朝阳", "朝陽", "chao yang"),
         weight: 60,
     };
@@ -207,6 +210,7 @@ fn user_word_edits_and_weights_use_the_simplified_pronunciation_key() {
     assert_eq!(store.user_words(id).unwrap(), [first, second.clone()]);
 
     let renamed = UserWord {
+        manual_weight: false,
         word: word("朝阳花", "朝陽花", "zhao yang hua"),
         weight: 70,
     };
@@ -222,6 +226,7 @@ fn user_word_edits_and_weights_use_the_simplified_pronunciation_key() {
     assert_eq!(
         reopened.user_words(id).unwrap(),
         [UserWord {
+            manual_weight: false,
             weight: 100,
             ..renamed
         }]
@@ -353,6 +358,7 @@ fn reads_version_one_snapshots_without_ignored_words() {
     assert_eq!(
         reopened.user_words(id).unwrap(),
         [UserWord {
+            manual_weight: false,
             word: legacy_word,
             weight: 80
         }]
@@ -400,4 +406,24 @@ fn open_local_uses_the_shared_profile_directory() {
         .join("profiles")
         .join(SLOTS[0])
         .is_file());
+}
+
+#[test]
+fn legacy_character_weights_are_relative_until_manually_edited() {
+    let directory = TempDir::new();
+    let store = directory.open();
+    let id = store.snapshot().unwrap().current;
+    let imported = UserWord {
+        manual_weight: false,
+        word: word("异", "異", "yi"),
+        weight: 2,
+    };
+    assert!(!serde_json::to_string(&imported).unwrap().contains("manual_weight"));
+    let name = store.snapshot().unwrap().account(id).unwrap().name.clone();
+    assert!(store.append_user_words_if_current(id, &name, &[], &[imported]).unwrap());
+    assert!(!directory.open().user_words(id).unwrap()[0].manual_weight);
+    store.set_user_word_weight(id, "异", "yi", 1).unwrap();
+    let words = directory.open().user_words(id).unwrap();
+    assert!(words[0].manual_weight);
+    assert_eq!(words[0].weight, 1);
 }

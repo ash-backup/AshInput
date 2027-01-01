@@ -32,6 +32,10 @@ impl Cost {
         self == Self::default()
     }
 
+    pub fn mixed(self, syllables: u32) -> bool {
+        self.edits == 0 && self.fuzzy == 0 && (1..syllables).contains(&u32::from(self.incomplete))
+    }
+
     pub fn corrected(self) -> bool {
         self.edits > 0
     }

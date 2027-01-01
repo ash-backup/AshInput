@@ -640,7 +640,7 @@ unsafe fn exercise() -> Result<()> {
     let store = profile_directory.open();
     let account = store.snapshot().expect("read test profile").current;
     store.update_profile(account, |data| {
-        data.user_words.push(UserWord { word: Word::new("你", "你", "ni")?, weight: 100 });
+        data.user_words.push(UserWord { manual_weight: false, word: Word::new("你", "你", "ni")?, weight: 100 });
         Ok(())
     }).expect("seed a candidate with an association");
     let mgr: ITfThreadMgr = CoCreateInstance(&CLSID_TF_ThreadMgr, None, CLSCTX_INPROC_SERVER)?;
@@ -1759,7 +1759,7 @@ fn msctf_capital_direct_dismisses_association_on_actual_key() -> Result<()> {
         let ctx = &focus.context;
         let id = store.snapshot().unwrap().current;
         for (word, pinyin) in [("你", "ni"), ("你好吗", "ni hao ma")] {
-            store.add_user_word(id, UserWord { word: Word::new(word, word, pinyin).unwrap(), weight: 100 }).unwrap();
+            store.add_user_word(id, UserWord { manual_weight: false, word: Word::new(word, word, pinyin).unwrap(), weight: 100 }).unwrap();
         }
         type_pinyin(focus, "ni");
         assert!(focus.input(InputKey::Engine(KeyEvent::Select(candidate_index(focus, "你").unwrap())), Mode::Key));
@@ -1913,7 +1913,7 @@ fn msctf_account_words_and_commit_stay_bound_until_the_composition_ends() -> Res
         let first = store.snapshot().unwrap().current;
         let second = store.create_account("第二账号").unwrap();
         for (id, word) in [(first, "霓昊"), (second, "妮灏")] {
-            store.add_user_word(id, UserWord { word: Word::new(word, word, "ni hao").unwrap(), weight: 50 }).unwrap();
+            store.add_user_word(id, UserWord { manual_weight: false, word: Word::new(word, word, "ni hao").unwrap(), weight: 50 }).unwrap();
             store.update_profile(id, |data| {
                 data.frequencies.insert(word.into(), 5_000);
                 Ok(())
@@ -2197,32 +2197,35 @@ fn msctf_rejected_commit_does_not_record_learning_or_a_temporary_word() -> Resul
         let next_account = store.create_account("后来切换的账号").unwrap();
         let phrase = "你好中国";
         let spelling = "nihaozhongguo";
-        // Force the dynamically composed phrase to the first position without adding a user word.
-        store.update_profile(account, |data| {
-            data.frequencies.insert(phrase.into(), 10_000);
-            Ok(())
-        }).unwrap();
-        type_pinyin(focus, spelling);
-        assert_eq!(candidate_index(focus, phrase), Some(0));
-        let space = InputKey::Engine(KeyEvent::Space);
+        let draft = || {
+            type_pinyin(focus, spelling);
+            for ch in ["你", "好", "中"] {
+                let index = candidate_index(focus, ch).unwrap();
+                assert!(focus.input(InputKey::Engine(KeyEvent::Select(index)), Mode::Key));
+            }
+            InputKey::Engine(KeyEvent::Select(candidate_index(focus, "国").unwrap()))
+        };
+        let finish = draft();
+        let pending = text.value();
         let before = store.snapshot().unwrap();
-        assert!(focus.input(space.clone(), Mode::Probe));
+        assert!(focus.input(finish.clone(), Mode::Probe));
         text.reject_write.set(true);
-        assert!(!focus.input(space.clone(), Mode::Key));
-        assert_eq!(text.rejected_writes.get(), 1);
-        assert_eq!(text.value(), spelling);
+        assert!(!focus.input(finish.clone(), Mode::Key));
+        // The host rejects both the commit and the draft cleanup during reset.
+        assert_eq!(text.rejected_writes.get(), 2);
+        assert_eq!(text.value(), pending);
         assert_eq!(store.snapshot().unwrap(), before);
 
         text.reject_write.set(false);
-        assert!(!focus.input(space.clone(), Mode::Key));
+        assert!(!focus.input(finish.clone(), Mode::Key));
         assert_eq!(store.snapshot().unwrap(), before);
-        type_pinyin(focus, spelling);
+        let finish = draft();
         store.switch_account(next_account).unwrap();
-        assert!(focus.input(space, Mode::Key));
+        assert!(focus.input(finish, Mode::Key));
         assert!(text.value().ends_with(phrase));
         let after = store.snapshot().unwrap();
         let data = &after.account(account).unwrap().data;
-        assert_eq!(data.frequencies[phrase], 10_001);
+        assert_eq!(data.frequencies[phrase], 1);
         assert_eq!(data.temporary_words.len(), 1);
         assert_eq!(data.temporary_words[0].word.simplified, phrase);
         assert_eq!(data.temporary_words[0].observations, 1);
@@ -2302,7 +2305,7 @@ fn msctf_frame_page_limits_keep_clicks_and_digits_in_sync() -> Result<()> {
     with_profile_host(|focus, text, window, store| {
         let id = store.snapshot().unwrap().current;
         for word in ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬"] {
-            store.add_user_word(id, UserWord { word: Word::new(word, word, "zz").unwrap(), weight: 50 }).unwrap();
+            store.add_user_word(id, UserWord { manual_weight: false, word: Word::new(word, word, "zz").unwrap(), weight: 50 }).unwrap();
         }
         type_pinyin(focus, "zz");
         let original = window.0.take().unwrap();
@@ -2398,7 +2401,7 @@ fn msctf_association_stays_selectable_until_the_next_composition() -> Result<()>
     with_profile_host(|focus, text, window, store| {
         let id = store.snapshot().unwrap().current;
         for (word, pinyin) in [("你", "ni"), ("你好吗", "ni hao ma")] {
-            store.add_user_word(id, UserWord { word: Word::new(word, word, pinyin).unwrap(), weight: 100 }).unwrap();
+            store.add_user_word(id, UserWord { manual_weight: false, word: Word::new(word, word, pinyin).unwrap(), weight: 100 }).unwrap();
         }
         type_pinyin(focus, "ni");
         let index = candidate_index(focus, "你").unwrap();
@@ -3030,7 +3033,7 @@ fn msctf_production_com_factory_renders_a_native_candidate_scene() -> Result<()>
         let store = directory.open();
         let id = store.snapshot().unwrap().current;
         for word in ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬"] {
-            store.add_user_word(id, UserWord { word: Word::new(word, word, "zz").unwrap(), weight: 50 }).unwrap();
+            store.add_user_word(id, UserWord { manual_weight: false, word: Word::new(word, word, "zz").unwrap(), weight: 50 }).unwrap();
         }
         let manager: ITfThreadMgr = CoCreateInstance(&CLSID_TF_ThreadMgr, None, CLSCTX_INPROC_SERVER)?;
         let mut tid = 0;

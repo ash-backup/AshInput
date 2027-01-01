@@ -579,6 +579,7 @@ mod tests {
 
         let current = fixture.store.snapshot().unwrap().current;
         let word = UserWord {
+            manual_weight: false,
             word: Word::new("青竹", "青竹", "qing zhu").unwrap(),
             weight: 62,
         };
@@ -737,6 +738,7 @@ mod tests {
         fixture.ok("account.default", json!({"account_id": work}));
         fixture.ok("account.switch", json!({"account_id": work}));
         let word = UserWord {
+            manual_weight: false,
             word: Word::new("青竹", "青竹", "qing zhu").unwrap(),
             weight: 62,
         };
@@ -895,7 +897,7 @@ mod tests {
         let target = fixture.store.create_account("导入目标").unwrap();
         let seed = (0..OLD_WORD_LIMIT).map(|index| {
             let text = format!("原词{index}");
-            UserWord { word: Word::new(&text, &text, "yuan ci").unwrap(), weight: 100 }
+            UserWord { manual_weight: false, word: Word::new(&text, &text, "yuan ci").unwrap(), weight: 100 }
         }).collect::<Vec<_>>();
         fixture.store.update_profile(target, |data| {
             data.user_words.clone_from(&seed);

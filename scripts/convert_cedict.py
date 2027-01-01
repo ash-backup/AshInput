@@ -137,7 +137,10 @@ def convert():
         for pinyin in readings:
             hint = hints.get(pinyin, 0)
             if word in word_counts:
+                # Include occurrences inside words before splitting across readings.
                 count = word_counts[word]
+                if len(word) == 1:
+                    count += char_counts.get(word, 0) // 100
                 if total:
                     count = count * hint // total if hint else count // (16 * len(readings))
                 else:

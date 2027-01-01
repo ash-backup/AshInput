@@ -80,7 +80,7 @@ fn bundled_unknown_input_still_falls_back_to_the_raw_text() {
 }
 
 #[test]
-fn bundled_exact_matches_share_frequency_order_and_account_weights() {
+fn exact_chinese_keeps_first_place_when_english_has_a_higher_score() {
     let mut engine = Engine::load_default().unwrap();
     let view = type_text(&mut engine, "you");
     assert_eq!(
@@ -98,8 +98,25 @@ fn bundled_exact_matches_share_frequency_order_and_account_weights() {
     let mut settings = engine.settings().clone();
     settings.candidate_limit = 1;
     engine.set_settings(settings);
-    assert_eq!(engine.preedit().candidates[0].text, "you");
-    assert_unlearned_commit(&mut engine, KeyEvent::Space, "you");
+    assert_eq!(engine.preedit().candidates[0].kind, CandidateKind::Pinyin);
+    assert_unlearned_commit(&mut engine, KeyEvent::Enter, "You");
+    assert_eq!(type_text(&mut engine, "can").candidates[0].text, "惨");
+}
+
+#[test]
+fn frequent_mixed_chinese_can_beat_english_without_hiding_it() {
+    let mut engine = Engine::load_default().unwrap();
+    let view = type_text(&mut engine, "went");
+    assert_eq!(view.candidates[0].text, "问题");
+    assert_eq!(view.candidates[1].text, "went");
+    assert_unlearned_commit(&mut engine, KeyEvent::Select(1), "went");
+
+    type_text(&mut engine, "Went");
+    assert_eq!(engine.handle_key(KeyEvent::Space).commit.as_deref(), Some("问题"));
+    assert_eq!(engine.frequency_snapshot()["问题"], 1);
+    engine.handle_key(KeyEvent::Escape);
+    assert_eq!(type_text(&mut engine, "want").candidates[0].text, "want");
+    assert_unlearned_commit(&mut engine, KeyEvent::Enter, "want");
 }
 
 #[test]

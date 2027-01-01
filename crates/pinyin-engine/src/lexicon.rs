@@ -1,10 +1,39 @@
 use crate::{Engine, EnglishLexicon, Entry};
 use pinyin_matcher::Matcher;
+use std::collections::HashMap;
 use std::io;
+use std::sync::LazyLock;
 use std::sync::Arc;
 use zhhz::{Config, Converter};
 
 impl Engine {
+    /// Convert an imported character count to a small bonus over the
+    /// strongest standard form for the same reading. Leave new entries alone.
+    pub fn apply_character_prior(entry: &mut Entry) {
+        if entry.simplified.chars().count() != 1 {
+            return;
+        }
+        static BASE: LazyLock<HashMap<(&str, &str), i32>> = LazyLock::new(|| {
+            let mut base = HashMap::new();
+            for line in include_str!("../../../data/lexicon.tsv").lines() {
+                let mut fields = line.split('\t');
+                let (Some(py), Some(text)) = (fields.next(), fields.next()) else {
+                    continue;
+                };
+                if text.chars().count() == 1 {
+                    let score = fields.nth(1).unwrap().parse::<i32>().unwrap();
+                    let weight = base.entry((py, text)).or_insert(score);
+                    *weight = (*weight).max(score);
+                }
+            }
+            base
+        });
+        let key = (entry.pinyin.as_str(), entry.simplified.as_str());
+        if let Some(base) = BASE.get(&key) {
+            entry.weight = base + (entry.weight.max(1).ilog2() as i32 + 1) / 2;
+        }
+    }
+
     pub fn load_default() -> io::Result<Self> {
         Self::load_with_entries(Vec::new())
     }

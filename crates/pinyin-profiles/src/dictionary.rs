@@ -77,7 +77,7 @@ impl ProfileStore {
                 Some(word) => normalize_word(word)?,
                 None => pending.word,
             };
-            replace_user_word(data, None, UserWord { word, weight });
+            replace_user_word(data, None, UserWord { manual_weight: false, word, weight });
             Ok(())
         })
     }
@@ -132,6 +132,7 @@ impl ProfileStore {
 
     pub fn add_user_word(&self, id: AccountId, mut item: UserWord) -> Result<()> {
         item.word = normalize_word(item.word)?;
+        item.manual_weight = item.word.simplified.chars().count() == 1;
         self.update_profile(id, |data| {
             replace_user_word(data, None, item);
             Ok(())
@@ -148,6 +149,7 @@ impl ProfileStore {
     ) -> Result<()> {
         let key = WordKey::new(simplified, pinyin)?;
         replacement.word = normalize_word(replacement.word)?;
+        replacement.manual_weight = replacement.word.simplified.chars().count() == 1;
         self.update_profile(id, |data| {
             let index = user_word_index(data, &key)?;
             replace_user_word(data, Some(index), replacement);
@@ -171,6 +173,7 @@ impl ProfileStore {
         mut item: UserWord,
     ) -> Result<()> {
         item.word = normalize_word(item.word)?;
+        item.manual_weight = item.word.simplified.chars().count() == 1;
         self.update_profile(id, |data| {
             let index = match source {
                 DictionaryWordSource::New => None,
@@ -188,6 +191,7 @@ impl ProfileStore {
             for existing in &mut data.user_words {
                 if existing.word.simplified == item.word.simplified {
                     existing.weight = item.weight;
+                    existing.manual_weight = item.manual_weight;
                 }
             }
             replace_user_word(data, index, item);
@@ -226,7 +230,9 @@ impl ProfileStore {
         let key = WordKey::new(simplified, pinyin)?;
         self.update_profile(id, |data| {
             let index = user_word_index(data, &key)?;
-            data.user_words[index].weight = weight;
+            let item = &mut data.user_words[index];
+            item.weight = weight;
+            item.manual_weight = item.word.simplified.chars().count() == 1;
             Ok(())
         })
     }

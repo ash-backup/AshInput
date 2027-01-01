@@ -365,11 +365,18 @@ impl Engine {
             |entry: &Entry| self.frequency_bonus(entry),
         );
         let english_position = english.map(|word| {
+            let score = i64::from(word.weight);
+            // Reserve the first slot for exact Chinese. A mixed spelling
+            // (e.g. wen + t) can win that slot on frequency alone.
+            let chinese_first = search.matches.first().is_some_and(|hit| {
+                hit.exact || (hit.mixed && hit.frequency_score >= score)
+            });
             search
                 .matches
                 .iter()
-                .take_while(|hit| hit.exact && hit.frequency_score >= i64::from(word.weight))
+                .take_while(|hit| hit.exact && hit.frequency_score >= score)
                 .count()
+                .max(usize::from(chinese_first))
         });
         let corrections = self
             .english_lexicon
@@ -545,15 +552,16 @@ impl Engine {
             let traditional = self.settings.traditional;
             let whole = self
                 .matcher
-                .search_matches_for_script(
+                .composition_matches_for_script(
                     &self.view.raw,
                     &self.settings.match_options,
                     1,
                     traditional,
                     |entry| self.frequency_bonus(entry),
                 )
+                .matches
                 .into_iter()
-                .next();
+                .find(|hit| hit.consumed == self.view.raw.len());
             whole
                 .map(|hit| {
                     self.commit_candidate(Self::pinyin_candidate(hit.entry, traditional), false)

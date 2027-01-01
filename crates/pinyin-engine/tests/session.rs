@@ -327,23 +327,13 @@ fn full_pinyin_selection_learning_and_account_isolation() {
 }
 
 #[test]
-fn selecting_a_composed_phrase_changes_its_future_rank() {
+fn unknown_phrases_never_auto_commit_even_with_a_learning_bonus() {
     let mut engine = session();
+    engine.adjust_frequency("你好中国", 1000);
     let phrase = "nihaozhongguo";
-    assert_eq!(
-        type_keys(&mut engine, phrase).candidates[0].text,
-        "你好中国"
-    );
-    commits(&mut engine, Select(1), "拟好中国");
-    assert_eq!(engine.frequency_snapshot()["拟好中国"], 1);
-
-    let mut settings = engine.settings().clone();
-    settings.candidate_limit = 1;
-    engine.set_settings(settings);
-    assert_eq!(
-        type_keys(&mut engine, phrase).candidates[0].text,
-        "拟好中国"
-    );
+    assert!(type_keys(&mut engine, phrase).candidates.is_empty());
+    commits(&mut engine, Char(','), "nihaozhongguo，");
+    assert!(engine.take_commit_info().is_none());
 }
 
 #[test]
@@ -542,34 +532,24 @@ fn account_word_and_bundled_word_share_one_candidate_list() {
 }
 
 #[test]
-fn observes_composed_words_once_and_reports_learning_independently() {
-    let mut engine = session();
-    engine.handle_key(ToggleScript);
-    let list = type_keys(&mut engine, "nihaozhongguo");
-    assert!(engine.take_commit_info().is_none());
-    let candidate = &list.candidates[1];
-    assert_eq!(candidate.text, "擬好中國");
-    commits(&mut engine, Select(1), "擬好中國");
-    let info = engine.take_commit_info().unwrap();
-    assert_eq!(info.new_word.as_ref(), Some(&candidate.entry));
-    assert_eq!(info.new_word.unwrap().pinyin, "ni hao zhong guo");
-    assert_eq!(info.learned_word.as_deref(), Some("拟好中国"));
-    assert!(engine.take_commit_info().is_none());
-
-    let mut settings = engine.settings().clone();
-    settings.learning = false;
-    engine.set_settings(settings);
-    type_keys(&mut engine, "nihaozhongguo");
-    commits(&mut engine, Char(','), "擬好中國，");
-    let info = engine.take_commit_info().unwrap();
-    assert_eq!(info.new_word.as_ref(), Some(&candidate.entry));
-    assert_eq!(info.learned_word, None);
-    assert_eq!(engine.frequency_snapshot()["拟好中国"], 1);
-
-    type_keys(&mut engine, "nihaozhongguo");
-    commits(&mut engine, Space, "擬好中國");
-    assert!(!engine.handle_key(Escape).handled);
-    assert!(engine.take_commit_info().is_none());
+fn observes_drafted_words_once_and_reports_learning_independently() {
+    let mut engine = syllable_session();
+    for learning in [true, false] {
+        let mut settings = engine.settings().clone();
+        settings.learning = learning;
+        engine.set_settings(settings);
+        type_keys(&mut engine, "hongse");
+        draft_step(&mut engine, Select(2), "hongse", "洪se", "se");
+        assert!(engine.take_commit_info().is_none());
+        commits(&mut engine, Space, "洪色");
+        let info = engine.take_commit_info().unwrap();
+        let word = info.new_word.unwrap();
+        assert_eq!(word.pinyin, "hong se");
+        assert_eq!(word.simplified, "洪色");
+        assert_eq!(info.learned_word.as_deref(), learning.then_some("洪色"));
+        assert!(engine.take_commit_info().is_none());
+        assert_eq!(engine.frequency_snapshot()["洪色"], 1);
+    }
 }
 
 #[test]
@@ -600,7 +580,11 @@ fn ordinary_commits_do_not_observe_new_words() {
 fn confirmed_words_rank_after_reload_and_account_weights_can_lower_defaults() {
     let mut engine = Engine::load_default().unwrap();
     type_keys(&mut engine, "nihaozhongguo");
-    commits(&mut engine, Space, "你好中国");
+    for ch in ["你", "好", "中", "国"] {
+        let index = engine.preedit().candidates.iter().position(|c| c.text == ch).unwrap();
+        let result = engine.handle_key(Select(index));
+        assert_eq!(result.commit.as_deref(), (ch == "国").then_some("你好中国"));
+    }
     let observed = engine.take_commit_info().unwrap().new_word.unwrap();
     let alternate = Entry {
         simplified: "拟好中国".into(),
