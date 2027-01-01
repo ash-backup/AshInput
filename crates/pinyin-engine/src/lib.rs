@@ -135,7 +135,7 @@ pub struct CommitInfo {
 
 struct PinyinCandidate {
     corrected: bool,
-    draft_ranges: Option<Vec<Range<usize>>>,
+    draft_ranges: Option<(Range<usize>, Range<usize>)>,
 }
 
 pub struct Engine {
@@ -280,9 +280,13 @@ impl Engine {
         }
         if let Some(draft) = &self.draft {
             let display = draft.preedit(&self.view.raw, self.settings.traditional);
-            let matches = self.single_syllable_matches(&self.view.raw[draft.active_range()]);
             self.view.syllable = Some(display);
             self.view.can_toggle_syllable = true;
+            if !draft.single_only {
+                self.refresh_composition(draft.active_range().start);
+                return;
+            }
+            let matches = self.single_syllable_matches(&self.view.raw[draft.active_range()]);
             self.set_pinyin_candidates(matches.into_iter().map(
                 |SearchMatch { entry, corrected }| {
                     (
@@ -297,7 +301,7 @@ impl Engine {
             return;
         }
         if !self.view.raw.is_empty() {
-            self.refresh_composition();
+            self.refresh_composition(0);
             return;
         }
         let Some(prefix) = self.prefix.as_ref().filter(|_| self.settings.associations) else {
@@ -347,10 +351,11 @@ impl Engine {
         )
     }
 
-    fn refresh_composition(&mut self) {
-        let raw = &*self.view.raw;
+    fn refresh_composition(&mut self, offset: usize) {
+        let raw = &self.view.raw[offset..];
+        let english_lexicon = self.english_lexicon.filter(|_| self.draft.is_none());
         let limit = self.settings.candidate_limit;
-        let english = self.english_lexicon.and_then(|lexicon| lexicon.exact(raw));
+        let english = english_lexicon.and_then(|lexicon| lexicon.exact(raw));
         let search_pinyin = if english.is_some() {
             Matcher::composition_matches_by_frequency
         } else {
@@ -378,22 +383,22 @@ impl Engine {
                 .count()
                 .max(usize::from(chinese_first))
         });
-        let corrections = self
-            .english_lexicon
-            .filter(|_| english.is_none())
-            .map_or_else(Vec::new, |lexicon| {
-                let available = limit.saturating_sub(search.matches.len());
-                // Keep one typo suggestion selectable when incomplete pinyin
-                // fills the list. Full pinyin and the first choice keep their slots.
-                let available = if !search.exact_spelling && limit > 1 {
-                    available.max(1)
-                } else {
-                    available
-                };
-                lexicon.corrections(raw, available)
-            });
+        let corrections =
+            english_lexicon
+                .filter(|_| english.is_none())
+                .map_or_else(Vec::new, |lexicon| {
+                    let available = limit.saturating_sub(search.matches.len());
+                    // Keep one typo suggestion selectable when incomplete pinyin
+                    // fills the list. Full pinyin and the first choice keep their slots.
+                    let available = if !search.exact_spelling && limit > 1 {
+                        available.max(1)
+                    } else {
+                        available
+                    };
+                    lexicon.corrections(raw, available)
+                });
         let preferred = syllable_ranges(raw, &search.preferred_ends);
-        if let Some(ranges) = preferred.as_ref() {
+        if let Some(ranges) = preferred.as_ref().filter(|_| self.draft.is_none()) {
             let first_end = search.preferred_ends[0];
             let has_single = search.matches.iter().any(|hit| hit.consumed == first_end)
                 || self.matcher.has_single_syllable_match(
@@ -416,13 +421,14 @@ impl Engine {
                      ..
                  }| {
                     let draft_ranges = if consumed < raw_len {
+                        let count = syllable_ends.iter().position(|&end| end == consumed)? + 1;
                         let ranges = syllable_ranges(raw, &syllable_ends)?;
-                        let ranges = preferred
+                        let path = preferred
                             .as_ref()
-                            .filter(|path| path[0] == ranges[0])
-                            .cloned()
-                            .unwrap_or(ranges);
-                        Some(ranges)
+                            .filter(|path| path.starts_with(&ranges[..count]))
+                            .unwrap_or(&ranges);
+                        let absolute = |r: &Range<usize>| offset + r.start..offset + r.end;
+                        Some((absolute(&path[0]), absolute(path.get(count)?)))
                     } else {
                         None
                     };
@@ -436,7 +442,7 @@ impl Engine {
                 },
             )
             .collect();
-        if self.view.can_toggle_syllable {
+        if self.draft.is_none() && self.view.can_toggle_syllable {
             self.syllable_ranges = preferred.unwrap_or_default();
         }
         self.set_pinyin_candidates(matches);
@@ -479,16 +485,19 @@ impl Engine {
 
     fn select(&mut self, index: usize) -> Option<String> {
         let candidate = self.view.candidates.get(index)?.clone();
-        if let Some(ranges) = self
+        let mut next = None;
+        if let Some((first, remaining)) = self
             .pinyin_candidates
             .get_mut(index)
             .and_then(Option::as_mut)
             .and_then(|hit| hit.draft_ranges.take())
         {
-            self.draft = Some(SyllableDraft::new(ranges));
+            self.draft
+                .get_or_insert_with(|| SyllableDraft::new(vec![first], false));
+            next = Some(remaining);
         }
         if let Some(draft) = &mut self.draft {
-            draft.select(candidate.entry);
+            draft.select(candidate.entry, next);
             if let Some(entry) = draft.completed_entry() {
                 let candidate = Self::pinyin_candidate(entry, self.settings.traditional);
                 return Some(self.commit_candidate(candidate, true));
@@ -621,9 +630,10 @@ impl Engine {
                 handled = self.view.can_toggle_syllable;
                 if handled {
                     if self.draft.take().is_none() {
-                        self.draft = Some(SyllableDraft::new(std::mem::take(
-                            &mut self.syllable_ranges,
-                        )));
+                        self.draft = Some(SyllableDraft::new(
+                            std::mem::take(&mut self.syllable_ranges),
+                            true,
+                        ));
                     }
                     self.refresh();
                 }

@@ -270,7 +270,7 @@ impl Profiles {
 }
 
 #[test]
-fn imported_characters_keep_their_prior_and_unknown_words_use_single_characters() {
+fn imported_characters_keep_their_prior_after_word_prefixes() {
     let item = |ch: &str, weight, manual_weight| UserWord {
         word: Word::new(ch, ch, "yi").unwrap(),
         weight,
@@ -289,9 +289,12 @@ fn imported_characters_keep_their_prior_and_unknown_words_use_single_characters(
         engine.handle_key(KeyEvent::Char(ch));
     }
     let view = engine.preedit();
-    assert!(view.candidates.iter().all(|c| c.entry.pinyin == "yi"));
+    let first_single = view.candidates.iter().position(|c| c.entry.pinyin == "yi").unwrap();
+    assert!(first_single > 0);
+    assert!(view.candidates[..first_single].iter().all(|c| c.entry.pinyin == "yi ci"));
+    assert!(view.candidates[first_single..].iter().all(|c| c.entry.pinyin == "yi"));
     let rank = |ch| view.candidates.iter().position(|c| c.text == ch).unwrap();
-    assert!(rank("异") < 9);
+    assert!(rank("异") - first_single < 9);
     assert!(rank("异") < rank("钇"));
     assert_eq!(view.candidates[rank("已")].entry.weight, 1);
     for ch in ["异", "次", "元"] {

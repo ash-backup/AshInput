@@ -331,9 +331,36 @@ fn unknown_phrases_never_auto_commit_even_with_a_learning_bonus() {
     let mut engine = session();
     engine.adjust_frequency("你好中国", 1000);
     let phrase = "nihaozhongguo";
-    assert!(type_keys(&mut engine, phrase).candidates.is_empty());
+    let list = type_keys(&mut engine, phrase);
+    assert_eq!(list.candidates.len(), 2);
+    assert!(list.candidates.iter().all(|c| c.entry.pinyin == "ni hao"));
     commits(&mut engine, Char(','), "nihaozhongguo，");
     assert!(engine.take_commit_info().is_none());
+}
+
+#[test]
+fn exact_prefixes_rank_by_length_and_undo_one_word_at_a_time() {
+    let mut engine = Engine::from_tsv(concat!(
+        "ni\t你\t你\t100\nni hao\t你好\t你好\t90\nni hao ma\t你好吗\t你好嗎\t1\n",
+        "ma ya\t玛雅\t瑪雅\t5\nma\t吗\t嗎\t60\nya\t呀\t呀\t50\n",
+    ))
+    .unwrap();
+    let raw = "Ni'Hao’Ma'Ya'Ya";
+    let list = type_keys(&mut engine, raw);
+    let words: Vec<_> = list.candidates.iter().map(|c| c.text.as_str()).collect();
+    assert_eq!(words, ["你好吗", "你好", "你"]);
+    let next = draft_step(&mut engine, Select(1), raw, "你好Ma'Ya'Ya", "Ma");
+    assert_eq!(next.candidates[0].text, "玛雅");
+    draft_step(&mut engine, Space, raw, "你好玛雅Ya", "Ya");
+    draft_step(&mut engine, Backspace, raw, "你好Ma'Ya'Ya", "Ma");
+    draft_step(&mut engine, Backspace, raw, raw, "Ni");
+    draft_step(&mut engine, Space, raw, "你好吗Ya'Ya", "Ya");
+    draft_step(&mut engine, Space, raw, "你好吗呀Ya", "Ya");
+    commits(&mut engine, Space, "你好吗呀呀");
+    assert_eq!(
+        engine.take_commit_info().unwrap().new_word.unwrap().pinyin,
+        "ni hao ma ya ya"
+    );
 }
 
 #[test]

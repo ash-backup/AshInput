@@ -8,6 +8,47 @@ fn type_pinyin(engine: &mut Engine, pinyin: &str) -> Preedit {
 }
 
 #[test]
+fn bundled_word_prefixes_continue_with_the_remaining_pinyin() {
+    let mut engine = Engine::load_default().unwrap();
+    let mut settings = engine.settings().clone();
+    settings.candidate_limit = usize::MAX;
+    engine.set_settings(settings);
+    for (raw, prefix, rest, suffix, single) in [
+        ("yihanke", "遗憾", "ke", "客", "yi"),
+        ("mengxingshifen", "梦醒", "shifen", "时分", "meng"),
+    ] {
+        let list = type_pinyin(&mut engine, raw);
+        let word = list
+            .candidates
+            .iter()
+            .position(|c| c.text == prefix)
+            .unwrap();
+        let first_char = list
+            .candidates
+            .iter()
+            .position(|c| c.entry.pinyin == single)
+            .unwrap();
+        assert!(word < first_char);
+        let next = engine.handle_key(KeyEvent::Select(word));
+        assert_eq!(next.commit, None);
+        assert_eq!(next.preedit.display_text(), format!("{prefix}{rest}"));
+        let candidates = next.preedit.candidates;
+        let index = candidates.iter().position(|c| c.text == suffix).unwrap();
+        if rest == "shifen" {
+            assert!(
+                index
+                    < candidates
+                        .iter()
+                        .position(|c| c.entry.pinyin == "shi")
+                        .unwrap()
+            );
+        }
+        let done = engine.handle_key(KeyEvent::Select(index));
+        assert_eq!(done.commit, Some(format!("{prefix}{suffix}")));
+    }
+}
+
+#[test]
 fn fresh_account_ranks_common_words_and_matches_whole_phrases() {
     let bundled = Engine::load_default().unwrap();
     for (pinyin, word) in [

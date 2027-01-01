@@ -212,7 +212,7 @@ impl Matcher {
         finish(hits, limit, traditional)
     }
 
-    /// Search whole entries and first-syllable characters with a viable suffix.
+    /// Search whole entries, exact word prefixes and first-syllable characters with a viable suffix.
     /// Separators between syllables are included in the preceding raw range.
     pub fn composition_matches_for_script(
         &self,
@@ -270,8 +270,6 @@ impl Matcher {
                 compare_whole(a, b)
             }
         };
-        // Only indexed entries may cover the full input. Unknown words
-        // start with a selectable first syllable, even when paginating.
         let preferred_ends = hits
             .iter()
             .min_by(|a, b| compare(a, b))
@@ -284,6 +282,27 @@ impl Matcher {
                 exact_spelling,
                 preferred_ends,
             };
+        }
+        // Reuse the trie walk. A prefix must leave a selectable spelling,
+        // and must not break an exact input into an inexact suffix.
+        for stop in 1..end {
+            let Some(tail) = suffixes[stop] else {
+                continue;
+            };
+            if exact_spelling && !tail.cost.exact() {
+                continue;
+            }
+            for (&node, &path) in &first[stop] {
+                if !path.cost.exact() || path.ends.count_ones() < 2 {
+                    continue;
+                }
+                for &index in &self.nodes[node].words {
+                    let entry = &self.entries[index];
+                    if entry.text(traditional).chars().nth(1).is_some() {
+                        hits.push(Candidate::new(entry, path, bonus(entry)));
+                    }
+                }
+            }
         }
         // Exact input only exposes boundaries also present in an exact split.
         let exact_prefix_ends = steps[0]
@@ -300,12 +319,20 @@ impl Matcher {
                 })
         });
         hits.extend(self.single_syllable_candidates(prefixes, traditional, &bonus));
+        let prefix_len = |hit: &Candidate<'_>| {
+            if hit.path.end() == end || hit.path.ends.count_ones() == 1 {
+                0
+            } else {
+                hit.entry.text(traditional).chars().count()
+            }
+        };
         rank_by(&mut hits, limit, traditional, |a, b| {
             a.path
                 .cost
                 .corrected()
                 .cmp(&b.path.cost.corrected())
                 .then_with(|| (a.path.end() != end).cmp(&(b.path.end() != end)))
+                .then_with(|| prefix_len(b).cmp(&prefix_len(a)))
                 .then_with(|| compare(a, b))
         });
         let matches = hits

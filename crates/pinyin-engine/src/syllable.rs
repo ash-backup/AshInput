@@ -22,13 +22,15 @@ pub(crate) fn syllable_ranges(raw: &str, ends: &[usize]) -> Option<Vec<Range<usi
 pub(crate) struct SyllableDraft {
     ranges: Vec<Range<usize>>,
     selected: Vec<Entry>,
+    pub(crate) single_only: bool,
 }
 
 impl SyllableDraft {
-    pub(crate) fn new(ranges: Vec<Range<usize>>) -> Self {
+    pub(crate) fn new(ranges: Vec<Range<usize>>, single_only: bool) -> Self {
         Self {
             ranges,
             selected: Vec::new(),
+            single_only,
         }
     }
 
@@ -51,12 +53,23 @@ impl SyllableDraft {
         }
     }
 
-    pub(crate) fn select(&mut self, entry: Entry) {
+    pub(crate) fn select(&mut self, entry: Entry, next: Option<Range<usize>>) {
+        // Automatic mode keeps one active range per selection, so undo
+        // restores the previous word boundary even after resegmentation.
+        if let Some(range) = next {
+            self.ranges.push(range);
+        }
         self.selected.push(entry);
     }
 
     pub(crate) fn undo(&mut self) -> bool {
-        self.selected.pop().is_some()
+        if self.selected.pop().is_none() {
+            return false;
+        }
+        if !self.single_only {
+            self.ranges.pop();
+        }
+        true
     }
 
     pub(crate) fn completed_entry(&self) -> Option<Entry> {
