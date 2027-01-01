@@ -1438,7 +1438,8 @@ impl Focus {
         if !self.current(generation) { return Ok(false); }
         let owner = self.owner.upgrade().ok_or(TF_E_DISCONNECTED)?;
         let profiles = owner.profiles()?;
-        let tool_open = self.panel.borrow().is_some();
+        let panel_kind = self.panel.borrow().as_ref().map(|panel| panel.kind);
+        let tool_open = panel_kind.is_some();
         // Keep suggestions bound to the account and view that produced them.
         // A probe must leave them selectable until the next composition starts.
         let refresh = !tool_open && self.session.borrow().as_ref().is_none_or(|session| {
@@ -1471,7 +1472,14 @@ impl Focus {
             }
         }
         let bound = key.chord.and_then(|chord| self.session.borrow().as_ref()?.bindings.action(chord));
+        let symbol_page = key.chord.and_then(|chord| {
+            if !matches!(panel_kind, Some(PanelKind::Symbols(_))) { return None; }
+            let page = self.session.borrow().as_ref()?.bindings.page_key(chord)?;
+            // At a page boundary, keep the original key (e.g. arrow navigation).
+            self.panel.borrow_mut().as_mut()?.key(&page, true).0.then_some(page)
+        });
         if mode == Mode::SystemKey && !matches!(bound, Some(UiAction::ToggleRareCharacter | UiAction::Symbols))
+            && symbol_page.is_none()
             && (bound.is_some() || tool_open
                 || !matches!(self.candidate_input(key.chord, None), Some((InputKey::PageUp | InputKey::PageDown, false)))) {
             return Ok(false);
@@ -1504,9 +1512,16 @@ impl Focus {
             handled
         };
         if tool_open {
-            let Some(key) = key.chord.and_then(Shortcut::panel_page_key).or(key.fallback) else {
+            let paging = symbol_page.is_some();
+            let page = if panel_kind == Some(PanelKind::Accounts) {
+                key.chord.and_then(Shortcut::panel_page_key)
+            } else {
+                symbol_page
+            };
+            let Some(key) = page.or(key.fallback) else {
                 return Ok(false);
             };
+            if paging && repeat { return Ok(true); }
             let (handled, action) = self.panel.borrow_mut().as_mut()
                 .map_or((false, None), |panel| panel.key(&key, mode == Mode::Probe));
             if mode == Mode::Probe { return Ok(handled); }
@@ -1515,7 +1530,7 @@ impl Focus {
                     .map(|handled| capture(handled, space));
             }
             if handled { self.redraw(ec); }
-            return Ok(handled);
+            return Ok(capture(handled, paging));
         }
         if physical_key.is_some()
             && matches!(key.fallback, Some(InputKey::Engine(KeyEvent::Char(ch))) if ch.is_ascii_digit())

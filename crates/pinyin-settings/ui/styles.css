@@ -285,8 +285,8 @@ dialog footer { display: flex; flex: none; flex-wrap: wrap; gap: 9px; justify-co
 dialog .choice { display: flex; gap: 8px; align-items: center; }
 .choice input { min-height: auto; width: 16px; height: 16px; accent-color: var(--accent); }
 .record-controls { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
-#capture { flex: 1; padding: 20px 8px; background: var(--tint); border: 1px dashed var(--accent); }
-#capture .binding { justify-content: center; }
+.shortcut-capture { flex: 1; padding: 20px 8px; background: var(--tint); border: 1px dashed var(--accent); }
+.shortcut-capture .binding { justify-content: center; }
 #dialog-error, #dialog-progress { margin-top: 10px; }
 .summary div { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .summary dt { color: var(--muted); }

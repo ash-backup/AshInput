@@ -502,7 +502,9 @@ fn candidate_window_layout_scales_flips_and_keeps_absolute_page_indices() {
 
     let rows = (0..7).map(|_| ("。".into(), ServiceAction::InsertSymbol("。".into()))).collect();
     presentation.panel = Some(Panel::new(crate::session::PanelKind::Symbols(SymbolCategory::Common), rows, 5, 5));
-    assert_page_buttons(&presentation, Some("PageUp"), Some("PageDown"));
+    assert_page_buttons(&presentation, None, None);
+    presentation.modes.shortcuts.candidate_page_down = Some("Ctrl + J".into());
+    assert_page_buttons(&presentation, None, Some("Ctrl + J"));
 }
 
 #[test]

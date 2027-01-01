@@ -525,9 +525,10 @@
         <select id="paging-preset" data-setting="paging_preset" aria-describedby="paging-hint paging-error" ${disabled(busy)}>
           ${Object.entries(pagingPresets).map(([value, preset]) =>
             `<option value="${value}" ${value === selected ? "selected" : ""}>${preset.label}</option>`).join("")}
-          <option value="custom" disabled ${selected === "custom" ? "selected" : ""}>自定义</option>
+          <option value="custom" ${selected === "custom" ? "selected" : ""}>自定义</option>
         </select>
         <p id="paging-hint">有相邻候选页时用于翻页，其余时候按原功能处理</p>
+        ${selected === "custom" ? btn("edit-paging", "编辑自定义翻页键", "flat", disabled(busy)) : ""}
       </div></div>
     </div>`;
   }
@@ -708,84 +709,103 @@
     });
   }
 
-  function openShortcut(key) {
+  function openShortcut(key, pair = false) {
     const account = current();
     const title = shortcutTitles[key];
     const isCandidate = Object.hasOwn(candidateShortcuts, key);
     const standalone = key === "dismiss_association" ? "空格" : isCandidate
       ? "PageUp、PageDown、-、=、,、.、左箭头或右箭头" : "Shift";
     const allowed = `${standalone}，或 Ctrl / Alt 加字母、数字或句点（可附带 Shift）`;
-    let binding = shortcutBinding(account.data, key);
-    let shiftAlone = false;
-    showDialog("record", `编辑${title}快捷键`, `<p>当前账号：${esc(account.name)}</p>
+    const keys = pair ? pagingKeys : [key];
+    const patch = Object.fromEntries(keys.map((name) => [name, shortcutBinding(account.data, name)]));
+    const controls = keys.map((name, index) => {
+      const suffix = index ? "-down" : "";
+      const caption = pair ? shortcutTitles[name] : "";
+      return `<div class="record-controls">${caption}
+        <button type="button" class="shortcut-capture" id="capture${suffix}" aria-label="录制${caption}快捷键" aria-describedby="recorded-binding${suffix} record-hint dialog-error"><span id="recorded-binding${suffix}" class="binding" aria-live="polite"></span></button>
+        ${btn("clear-binding" + (pair ? "/" + name : ""), "清除", "flat", label("清除" + caption))}
+      </div>`;
+    });
+    showDialog("record", pair ? "自定义翻页快捷键" : `编辑${title}快捷键`, `<p>当前账号：${esc(account.name)}</p>
       <p id="record-hint">可录入${allowed}。${isCandidate ? "" : "单独的 Shift 在松开时录入。"}</p>
-      <div class="record-controls">
-        <button type="button" id="capture" aria-label="录制快捷键" aria-describedby="recorded-binding record-hint dialog-error"><span id="recorded-binding" class="binding" aria-live="polite"></span></button>
-        ${btn("clear-binding", "清除", "flat")}
-      </div>`, cancel() + confirm("保存"), "#capture");
-    const capture = $("#capture");
+      ${controls.join("")}`, cancel() + confirm("保存"), "#capture");
     const save = $('[data-action="submit"]', popup);
+    const captures = popup.querySelectorAll(".shortcut-capture");
     function preview(message = "") {
-      $("span", capture).innerHTML = keyCaps(binding);
-      const conflict = binding && Object.keys(shortcutTitles).find((other) => other !== key && shortcutBinding(current().data, other) === binding);
-      dialogError(message || (conflict ? `${shortcutKeyLabel(binding)} 已用于『${shortcutTitles[conflict]}』，请更换按键。` : ""));
-      save.disabled = Boolean(conflict || message);
+      keys.forEach((name, index) => {
+        $("span", captures[index]).innerHTML = keyCaps(patch[name]);
+        const binding = patch[name];
+        const conflict = binding && Object.keys(shortcutTitles).find((other) => other !== name &&
+          (Object.hasOwn(patch, other) ? patch[other] : shortcutBinding(current().data, other)) === binding);
+        if (conflict && !message) message = `${shortcutKeyLabel(binding)} 已用于『${shortcutTitles[conflict]}』，请更换按键。`;
+      });
+      dialogError(message);
+      save.disabled = Boolean(message);
     }
     function chord(event) {
       if (/^Key[A-Z]$/.test(event.code)) return event.code.slice(3);
       if (/^Digit[0-9]$/.test(event.code)) return event.code.slice(5);
       return event.code === "Period" ? "." : null;
     }
-    capture.addEventListener("keydown", (event) => {
-      if (event.key === "Tab" || event.key === "Escape" || busy) return;
-      event.preventDefault();
-      if (event.key === " ") modal.recordedSpace = true;
-      if (event.repeat) return;
-      const unmodified = !(event.ctrlKey || event.altKey || event.shiftKey || event.metaKey);
-      if (event.key === "Shift" && !event.ctrlKey && !event.altKey && !event.metaKey) {
-        shiftAlone = true;
-        return;
-      }
-      shiftAlone = false;
-      if (event.metaKey || event.key === "Meta" ||
-          (event.altKey && [" ", "F4"].includes(event.key)) ||
-          (event.ctrlKey && event.altKey && event.key === "Delete")) {
-        preview("此按键或组合由系统保留，请更换按键。");
-        return;
-      }
-      if (["Control", "Alt", "Shift"].includes(event.key)) return;
-      const altGraph = event.getModifierState("AltGraph");
-      if (isCandidate && unmodified && !altGraph && !event.isComposing && !event.code.startsWith("Numpad") &&
-          (key === "dismiss_association" ? event.key === " " : pagingSingleKeys.has(event.key))) {
-        binding = event.key === " " ? "Space" : event.key;
+    captures.forEach((capture, index) => {
+      const key = keys[index];
+      const title = shortcutTitles[key];
+      let shiftAlone = false;
+      capture.addEventListener("keydown", (event) => {
+        if (event.key === "Tab" || event.key === "Escape" || busy) return;
+        event.preventDefault();
+        if (event.key === " ") modal.recordedSpace = true;
+        if (event.repeat) return;
+        const unmodified = !(event.ctrlKey || event.altKey || event.shiftKey || event.metaKey);
+        if (event.key === "Shift" && !event.ctrlKey && !event.altKey && !event.metaKey) {
+          shiftAlone = true;
+          return;
+        }
+        shiftAlone = false;
+        if (event.metaKey || event.key === "Meta" ||
+            (event.altKey && [" ", "F4"].includes(event.key)) ||
+            (event.ctrlKey && event.altKey && event.key === "Delete")) {
+          preview("此按键或组合由系统保留，请更换按键。");
+          return;
+        }
+        if (["Control", "Alt", "Shift"].includes(event.key)) return;
+        const altGraph = event.getModifierState("AltGraph");
+        if (isCandidate && unmodified && !altGraph && !event.isComposing && !event.code.startsWith("Numpad") &&
+            (key === "dismiss_association" ? event.key === " " : pagingSingleKeys.has(event.key))) {
+          patch[key] = event.key === " " ? "Space" : event.key;
+          preview();
+          return;
+        }
+        const final = chord(event);
+        if (!final || altGraph || event.key === "Dead" || event.isComposing || !(event.ctrlKey || event.altKey)) {
+          preview(`此键无法用于${title}，请使用${allowed}。`);
+          return;
+        }
+        patch[key] = [event.ctrlKey && "Ctrl", event.altKey && "Alt", event.shiftKey && "Shift", final].filter(Boolean).join(" + ");
         preview();
-        return;
-      }
-      const final = chord(event);
-      if (!final || altGraph || event.key === "Dead" || event.isComposing || !(event.ctrlKey || event.altKey)) {
-        preview(`此键无法用于${title}，请使用${allowed}。`);
-        return;
-      }
-      binding = [event.ctrlKey && "Ctrl", event.altKey && "Alt", event.shiftKey && "Shift", final].filter(Boolean).join(" + ");
-      preview();
+      });
+      capture.addEventListener("keyup", (event) => {
+        if (event.key !== "Shift" || !shiftAlone || busy) return;
+        shiftAlone = false;
+        event.preventDefault();
+        if (isCandidate) {
+          preview(`此键无法用于${title}，请使用${allowed}。`);
+          return;
+        }
+        patch[key] = "Shift";
+        preview();
+      });
+      capture.addEventListener("blur", () => { shiftAlone = false; });
     });
-    capture.addEventListener("keyup", (event) => {
-      if (event.key !== "Shift" || !shiftAlone || busy) return;
-      shiftAlone = false;
-      event.preventDefault();
-      if (isCandidate) {
-        preview(`此键无法用于${title}，请使用${allowed}。`);
-        return;
-      }
-      binding = "Shift";
+    modal.clear = (name = key) => {
+      patch[name] = null;
       preview();
-    });
-    capture.addEventListener("blur", () => { shiftAlone = false; });
-    modal.clear = () => { binding = null; preview(); capture.focus(); };
+      captures[keys.indexOf(name)].focus();
+    };
     modal.submit = () => {
       if (save.disabled || state.current !== account.id) return;
       dialogError();
-      run(() => request("settings.shortcuts", { account_id: account.id, patch: { [key]: binding } }), {
+      run(() => request("settings.shortcuts", { account_id: account.id, patch }), {
         progress: "正在保存…",
         done: () => { closeDialog(); toast("快捷键已保存。"); },
       });
@@ -1010,7 +1030,8 @@
       case "set": update(key, value, settingValue === "true" ? true : settingValue === "false" ? false : settingValue); break;
       case "reset": openReset(); break;
       case "record": openShortcut(key); break;
-      case "clear-binding": modal?.clear(); break;
+      case "edit-paging": openShortcut(pagingKeys[0], true); break;
+      case "clear-binding": modal?.clear(key); break;
       case "export": openExport(); break;
       case "import": openImport(); break;
       case "choose-file": chooseImport(); break;
@@ -1066,7 +1087,10 @@
     const setting = event.target.dataset.setting;
     if (setting === "paging_preset") {
       const value = event.target.value;
-      if (busy || !available || popup.open || !Object.hasOwn(pagingPresets, value)) {
+      if (value === "custom" && !busy && available && !popup.open) {
+        event.target.value = pagingPreset(model());
+        openShortcut(pagingKeys[0], true);
+      } else if (busy || !available || popup.open || !Object.hasOwn(pagingPresets, value)) {
         event.target.value = pagingPreset(model());
       } else {
         savePagingPreset(value);

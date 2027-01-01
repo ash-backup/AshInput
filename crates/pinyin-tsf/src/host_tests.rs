@@ -1542,23 +1542,19 @@ fn msctf_candidate_paging_presets_respect_tools_and_ordinary_punctuation() -> Re
                 assert!(matches!(panel.kind, PanelKind::Symbols(_)));
                 (panel.range().start, panel.selection)
             };
-            host.press(VK_NEXT, true, false);
+            host.press(VK_NEXT, false, false);
+            host.press(down, true, true);
             let second = panel();
             assert!(second.0 > 0);
             assert_eq!(second.1, second.0);
-            if up == VK_LEFT {
-                host.press(up, true, false);
-                assert_eq!(panel().0, second.0);
-                host.press(down, true, false);
-            } else {
-                host.press(up, false, false);
-                host.press(down, false, false);
-            }
-            assert_eq!(panel(), second);
-            host.press(VK_NEXT, false, false);
-            host.press(VK_PRIOR, true, false);
-            assert_eq!(panel(), (0, 0));
             host.press(VK_PRIOR, false, false);
+            assert_eq!(panel(), second);
+            host.press(down, down == VK_RIGHT, false);
+            assert_eq!(panel().0, second.0);
+            host.press(up, true, true);
+            assert_eq!(panel(), (0, 0));
+            host.press(up, up == VK_LEFT, false);
+            assert_eq!(panel().0, 0);
             host.press(VK_ESCAPE, true, false);
 
             if up == VK_LEFT { continue; }
@@ -2677,6 +2673,7 @@ fn msctf_candidate_shortcuts_page_bindings_follow_the_active_view() -> Result<()
         }
 
         store.update_profile(account, |data| {
+            data.shortcuts.candidate_page_up = Some("ArrowLeft".into());
             data.shortcuts.candidate_page_down = Some("Ctrl + J".into());
             Ok(())
         }).unwrap();
@@ -2684,10 +2681,11 @@ fn msctf_candidate_shortcuts_page_bindings_follow_the_active_view() -> Result<()
         let symbol_start = || frame().panel.unwrap().range().start;
         assert_eq!(symbol_start(), 0);
         plain(VK_PRIOR, false);
-        key(VK_J, true, false, false);
-        plain(VK_NEXT, true);
+        plain(VK_NEXT, false);
+        key(VK_J, true, false, true);
         assert_eq!(symbol_start(), 5);
-        plain(VK_PRIOR, true);
+        plain(VK_PRIOR, false);
+        plain(VK_LEFT, true);
         assert_eq!(symbol_start(), 0);
         assert!(frame().action(UiAction::PageDown));
         assert!(pump_until(|| symbol_start() == 5));

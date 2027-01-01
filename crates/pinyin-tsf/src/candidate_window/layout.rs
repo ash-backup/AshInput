@@ -852,7 +852,7 @@ pub(super) fn build(
             body_top + (body_height - px(26)) / 2
         };
         let keys = &modes.shortcuts;
-        let (previous, next) = if panel.is_some() {
+        let (previous, next) = if accounts {
             (Some("PageUp".into()), Some("PageDown".into()))
         } else {
             (keys.candidate_page_up.clone(), keys.candidate_page_down.clone())
