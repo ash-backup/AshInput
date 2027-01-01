@@ -527,7 +527,7 @@
             `<option value="${value}" ${value === selected ? "selected" : ""}>${preset.label}</option>`).join("")}
           <option value="custom" ${selected === "custom" ? "selected" : ""}>自定义</option>
         </select>
-        <p id="paging-hint">有相邻候选页时用于翻页，其余时候按原功能处理</p>
+        <p id="paging-hint">在首页按上一页或在末页按下一页时，保留当前候选，不输入字符。</p>
         ${selected === "custom" ? btn("edit-paging", "编辑自定义翻页键", "flat", disabled(busy)) : ""}
       </div></div>
     </div>`;

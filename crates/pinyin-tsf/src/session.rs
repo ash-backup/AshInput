@@ -321,6 +321,10 @@ impl Session {
         self.view.has_content()
     }
 
+    pub(crate) fn has_candidates(&self) -> bool {
+        !self.view.preedit.candidates.is_empty()
+    }
+
     pub fn raw(&self) -> &str {
         &self.view.preedit.raw
     }

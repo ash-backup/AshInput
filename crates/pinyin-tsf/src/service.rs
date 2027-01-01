@@ -1474,9 +1474,7 @@ impl Focus {
         let bound = key.chord.and_then(|chord| self.session.borrow().as_ref()?.bindings.action(chord));
         let symbol_page = key.chord.and_then(|chord| {
             if !matches!(panel_kind, Some(PanelKind::Symbols(_))) { return None; }
-            let page = self.session.borrow().as_ref()?.bindings.page_key(chord)?;
-            // At a page boundary, keep the original key (e.g. arrow navigation).
-            self.panel.borrow_mut().as_mut()?.key(&page, true).0.then_some(page)
+            self.session.borrow().as_ref()?.bindings.page_key(chord)
         });
         if mode == Mode::SystemKey && !matches!(bound, Some(UiAction::ToggleRareCharacter | UiAction::Symbols))
             && symbol_page.is_none()
@@ -1524,6 +1522,9 @@ impl Focus {
             if paging && repeat { return Ok(true); }
             let (handled, action) = self.panel.borrow_mut().as_mut()
                 .map_or((false, None), |panel| panel.key(&key, mode == Mode::Probe));
+            if paging && !handled {
+                return Ok(capture(true, true));
+            }
             if mode == Mode::Probe { return Ok(handled); }
             if let Some(action) = action {
                 return self.ui_action(ec, generation, &selection, action, launch_after_edit)
@@ -1542,13 +1543,19 @@ impl Focus {
         if let Some(handled) = self.direct_input(ec, &selection, &key, mode)? {
             return Ok(handled);
         }
+        let has_chord = key.chord.is_some();
         let Some((key, passthrough)) = self.candidate_input(key.chord, key.fallback) else {
             return Ok(false);
         };
+        let paging = matches!(key, InputKey::PageUp | InputKey::PageDown);
+        // A bound key at either edge must not commit the candidate or insert punctuation.
+        if paging && has_chord && self.session.borrow().as_ref().is_some_and(|s| !s.input.would_handle(&key)) {
+            return Ok(capture(true, true));
+        }
         let digit = matches!(key, InputKey::Digit(_));
         let syllable_active = || self.session.borrow().as_ref().is_some_and(|s| s.input.syllable_active());
         let one_press = space
-            || matches!(key, InputKey::PageUp | InputKey::PageDown | InputKey::Engine(KeyEvent::ToggleSyllable))
+            || paging || matches!(key, InputKey::Engine(KeyEvent::ToggleSyllable))
             || (digit && syllable_active());
         if mode == Mode::Probe || (repeat && one_press) {
             // Some TSF hosts call KeyDown only after a positive TestKeyDown.
@@ -1648,7 +1655,7 @@ impl Focus {
             }
         }
         if let Some(page) = chord.and_then(|chord| session.bindings.page_key(chord)) {
-            if self.candidates_visible() && session.input.would_handle(&page) {
+            if self.candidates_visible() && session.input.has_candidates() {
                 return Some((page, false));
             }
         }

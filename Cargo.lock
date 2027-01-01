@@ -1506,11 +1506,11 @@ checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "pinyin-components"
-version = "1.0.6"
+version = "1.0.7"
 
 [[package]]
 name = "pinyin-engine"
-version = "1.0.6"
+version = "1.0.7"
 dependencies = [
  "pinyin-components",
  "pinyin-matcher",
@@ -1521,14 +1521,14 @@ dependencies = [
 
 [[package]]
 name = "pinyin-matcher"
-version = "1.0.6"
+version = "1.0.7"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "pinyin-profiles"
-version = "1.0.6"
+version = "1.0.7"
 dependencies = [
  "encoding_rs",
  "pinyin-matcher",
@@ -1539,7 +1539,7 @@ dependencies = [
 
 [[package]]
 name = "pinyin-settings"
-version = "1.0.6"
+version = "1.0.7"
 dependencies = [
  "pinyin-profiles",
  "serde",
@@ -1553,7 +1553,7 @@ dependencies = [
 
 [[package]]
 name = "pinyin-tsf"
-version = "1.0.6"
+version = "1.0.7"
 dependencies = [
  "pinyin-engine",
  "pinyin-profiles",

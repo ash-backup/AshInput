@@ -1429,7 +1429,7 @@ fn msctf_candidate_paging_presets_route_to_page_heads() -> Result<()> {
 }
 
 #[test]
-fn msctf_candidate_paging_presets_fall_back_at_edges_and_in_hidden_views() -> Result<()> {
+fn msctf_candidate_paging_presets_consume_edges_and_fall_back_in_hidden_views() -> Result<()> {
     with_profile_host(|focus, text, window, store| {
         let _layout = TestKeyboardLayout::activate(windows::core::w!("00000409"));
         let host = PagingHost::new(focus, text);
@@ -1464,15 +1464,15 @@ fn msctf_candidate_paging_presets_fall_back_at_edges_and_in_hidden_views() -> Re
                     assert_eq!(text.value(), before);
                     host.up(down, true);
                 }
-                host.press(vk, true, false);
-                if let Some(punctuation) = punctuation {
-                    assert!(focus.view().is_none());
-                    assert!(text.value().ends_with(&format!("{}{punctuation}", view.labels[0])));
-                } else {
-                    let end = (edge + 2).min(view.labels.len());
-                    host.at(edge, if previous { end - 1 } else { edge + usize::from(end - edge > 1) });
-                    host.press(VK_ESCAPE, true, false);
-                }
+                let before = (focus.view(), text.value(), text.writes.get());
+                host.down(vk, false, true);
+                host.down(vk, true, true);
+                host.up(vk, true);
+                assert_eq!((focus.view(), text.value(), text.writes.get()), before);
+                host.press(if previous { down } else { up }, true, true);
+                let adjacent = if previous { 2 } else { last - 2 };
+                host.at(adjacent, adjacent);
+                host.press(VK_ESCAPE, true, false);
 
                 // Compare idle, empty-result, and explicitly hidden-while-composing inputs.
                 for spelling in ["", "vvvv", "geng"] {
@@ -1549,12 +1549,12 @@ fn msctf_candidate_paging_presets_respect_tools_and_ordinary_punctuation() -> Re
             assert_eq!(second.1, second.0);
             host.press(VK_PRIOR, false, false);
             assert_eq!(panel(), second);
-            host.press(down, down == VK_RIGHT, false);
-            assert_eq!(panel().0, second.0);
+            host.press(down, true, true);
+            assert_eq!(panel(), second);
             host.press(up, true, true);
             assert_eq!(panel(), (0, 0));
-            host.press(up, up == VK_LEFT, false);
-            assert_eq!(panel().0, 0);
+            host.press(up, true, true);
+            assert_eq!(panel(), (0, 0));
             host.press(VK_ESCAPE, true, false);
 
             if up == VK_LEFT { continue; }
@@ -1568,9 +1568,10 @@ fn msctf_candidate_paging_presets_respect_tools_and_ordinary_punctuation() -> Re
                 host.at(start, start);
             }
             let before = text.value();
-            host.press(down, true, false);
-            assert!(focus.view().is_none());
-            assert_eq!(text.value(), format!("{before}{}", if down == VK_OEM_PERIOD { "。" } else { "=" }));
+            host.press(down, true, true);
+            host.at(last, last);
+            assert_eq!(text.value(), before);
+            host.press(VK_ESCAPE, true, false);
 
             for (vk, punctuation) in if up == VK_OEM_MINUS { [(up, "——"), (down, "+")] }
                 else { [(up, "《"), (down, "》")] }
@@ -2489,7 +2490,7 @@ fn msctf_candidate_window_pages_through_the_builtin_lexicon() -> Result<()> {
         assert!(first.view.preedit.candidates.iter().take(exact_count)
             .all(|candidate| candidate.entry.pinyin == "geng"));
         let last_page = (labels.len() - 1) / 9 * 9;
-        assert!(!key(VK_PRIOR));
+        assert!(key(VK_PRIOR));
         assert!(!native.native_click(UiAction::PageUp));
 
         assert!(key(VK_NEXT));
@@ -2500,7 +2501,7 @@ fn msctf_candidate_window_pages_through_the_builtin_lexicon() -> Result<()> {
             assert!(key(VK_NEXT));
             assert_eq!(frame_at(start).view.labels, labels);
         }
-        assert!(!key(VK_NEXT));
+        assert!(key(VK_NEXT));
         if labels.len() - last_page < 9 {
             assert!(!key(VK_9));
         }
@@ -2547,8 +2548,8 @@ fn msctf_candidate_window_pages_through_the_builtin_lexicon() -> Result<()> {
         let single = frame_at(0);
         assert!(single.view.labels.len() < single.view.page_size);
         assert_eq!(single.view.labels[0], "这");
-        assert!(!key(VK_PRIOR));
-        assert!(!key(VK_NEXT));
+        assert!(key(VK_PRIOR));
+        assert!(key(VK_NEXT));
         assert!(!native.native_click(UiAction::PageUp));
         assert!(!native.native_click(UiAction::PageDown));
         assert!(key(VK_1));
@@ -2633,7 +2634,7 @@ fn msctf_candidate_shortcuts_page_bindings_follow_the_active_view() -> Result<()
                     assert!(pump_until(|| frame().view.page_size == 2));
                 }
                 let writes = text.writes.get();
-                plain(VK_PRIOR, false);
+                plain(VK_PRIOR, up == Some("PageUp"));
                 match down {
                     Some("PageDown") => {
                         plain(VK_NEXT, true);
@@ -2641,7 +2642,7 @@ fn msctf_candidate_shortcuts_page_bindings_follow_the_active_view() -> Result<()
                         plain(VK_PRIOR, true);
                     }
                     Some(_) => {
-                        plain(VK_NEXT, false);
+                        plain(VK_NEXT, true);
                         key(VK_J, true, false, true);
                         assert_eq!(on_page(2).labels, first.view.labels);
                         plain(VK_PRIOR, false);
@@ -2664,7 +2665,7 @@ fn msctf_candidate_shortcuts_page_bindings_follow_the_active_view() -> Result<()
                         key(vk, ctrl, false, true);
                         on_page(start);
                     }
-                    key(vk, ctrl, false, false);
+                    key(vk, ctrl, false, true);
                     on_page(last);
                 }
                 assert_eq!(text.writes.get(), writes);
@@ -2736,8 +2737,9 @@ fn msctf_notepad_system_chord_pages_and_leaves_unbound_keys_to_the_host() -> Res
         state[VK_CONTROL.0 as usize] = 0x80;
         SetKeyboardState(&state).unwrap();
         assert!(!queued(WM_KEYDOWN, VK_K, 1 << 29, other));
-        assert!(!ctrl_alt(VK_J));
-        assert!(!alt_release());
+        assert!(ctrl_alt(VK_J));
+        assert!(queued(WM_SYSKEYUP, VK_J, 1 << 29, editor));
+        assert!(alt_release());
         assert_eq!(page(), 0);
         state[VK_RMENU.0 as usize] = 0x80;
         SetKeyboardState(&state).unwrap();
