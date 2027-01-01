@@ -5,8 +5,8 @@ use windows::Win32::UI::Accessibility::*;
 #[test]
 fn status_window_scales_pixel_bounds_and_hit_targets() {
     for (dpi, expected, hits) in [
-        (120, (323, 50), [(6, 46), (51, 91), (96, 136), (141, 181), (186, 226), (231, 271), (276, 316)]),
-        (192, (516, 80), [(10, 74), (82, 146), (154, 218), (226, 290), (298, 362), (370, 434), (442, 506)]),
+        (120, (368, 50), [(6, 46), (51, 91), (96, 136), (141, 181), (186, 226), (231, 271), (276, 316), (321, 361)]),
+        (192, (588, 80), [(10, 74), (82, 146), (154, 218), (226, 290), (298, 362), (370, 434), (442, 506), (514, 578)]),
     ] {
         let scale = Scale(dpi);
         let size = size(scale);
@@ -60,12 +60,12 @@ fn status_window_keeps_its_side_and_recovers_in_negative_work_area() {
     let scale = Scale(120);
     let (right, right_geometry) = place(host, work, scale, Side::Right, None, &[]).unwrap();
     assert_eq!(right, Side::Right);
-    assert_eq!(right_geometry.bounds, layout::rect(-413, -163, 323, 50));
+    assert_eq!(right_geometry.bounds, layout::rect(-458, -163, 368, 50));
 
     let candidate = layout::rect(-390, -155, 181, 30);
     let (left, left_geometry) = place(host, work, scale, right, None, &[candidate]).unwrap();
     assert_eq!(left, Side::Left);
-    assert_eq!(left_geometry.bounds, layout::rect(-1090, -163, 323, 50));
+    assert_eq!(left_geometry.bounds, layout::rect(-1090, -163, 368, 50));
     let notice = layout::rect(-1100, -150, 162, 29);
     assert!(place(host, work, scale, left, None, &[candidate, notice]).is_none());
     assert_eq!(
@@ -110,15 +110,15 @@ fn status_window_scales_custom_position_and_restores_it_after_avoidance() {
         place(host, work, scale, Side::Right, Some(position), obstacles).unwrap().1
     };
     let panel = at(host, Scale(96), &[]);
-    assert_eq!(panel.bounds, layout::rect(-1592, -692, 258, 40));
+    assert_eq!(panel.bounds, layout::rect(-1601, -692, 294, 40));
     assert_eq!(Relative::from_origin(panel.travel, -3000, 0), Relative { x: 0.0, y: 1.0 });
     let blocked = at(host, Scale(96), &[panel.bounds]);
     assert!(!overlaps(blocked.bounds, panel.bounds, 8));
     assert_eq!(at(host, Scale(96), &[]), panel);
 
     let resized = layout::rect(-1700, -800, 948, 712);
-    assert_eq!(at(resized, Scale(192), &[]).bounds, layout::rect(-1584, -484, 516, 80));
-    let exact = at(layout::rect(-500, -200, 274, 56), Scale(96), &[]);
+    assert_eq!(at(resized, Scale(192), &[]).bounds, layout::rect(-1602, -484, 588, 80));
+    let exact = at(layout::rect(-500, -200, 310, 56), Scale(96), &[]);
     assert_eq!(Relative::from_origin(exact.travel, 0, 0).origin(exact.travel), POINT { x: -492, y: -192 });
 }
 
@@ -216,7 +216,7 @@ pub(crate) fn exercise_window(current: impl Fn() -> StatusFrame, wait_mode: impl
     for (button, name) in Button::ALL.into_iter().zip([
         "当前中文输入，切换到英文", "当前中文标点，切换到英文标点",
         "当前半角，切换到全角", "当前简体，切换到繁体",
-        "进入生僻字模式", "打开符号面板", SETTINGS_NAME,
+        "进入生僻字模式", "打开手写匹配面板", "打开符号面板", SETTINGS_NAME,
     ]) {
         assert_eq!(accessible_name(&item), name);
         let rect = unsafe { item.BoundingRectangle() }.unwrap();

@@ -3,5 +3,9 @@ members = ["crates/*"]
 resolver = "2"
 
 [workspace.package]
-version = "1.0.8"
+version = "1.0.9"
 license = "GPL-3.0-only"
+
+# Recognition runs on pen-up in the editor's TSF apartment.
+[profile.dev.package.pinyin-handwriting]
+opt-level = 3

@@ -18,7 +18,7 @@ const input = {
 const appearance = { theme: "light", accent: "bamboo", vertical_candidates: false, font_size: 18, candidate_limit: 5 };
 const shortcuts = {
   toggle_language: "Shift", toggle_punctuation: "Ctrl + .", toggle_script: "Ctrl + Shift + F",
-  toggle_width: null, switch_account: "Ctrl + Alt + Q", rare_character: "Ctrl + Alt + R", symbols: "Ctrl + Alt + S",
+  toggle_width: null, switch_account: "Ctrl + Alt + Q", rare_character: "Ctrl + Alt + R", symbols: "Ctrl + Alt + S", handwriting: null,
   candidate_page_up: "PageUp", candidate_page_down: "PageDown", dismiss_association: "Space",
 };
 const term = { simplified: "春风", traditional: "春風", pinyin: "chun feng" };
@@ -443,6 +443,8 @@ async function verifyCandidateShortcuts(page, t, narrow) {
 
   await t.action("record/symbols").focus();
   await page.keyboard.press("Tab");
+  assert.equal(await focused(), "record/handwriting");
+  await page.keyboard.press("Tab");
   assert.equal(await preset.evaluate((el) => el === document.activeElement), true);
   for (const key of [up, down, dismiss]) {
     await page.keyboard.press("Tab");
@@ -574,7 +576,7 @@ async function verifyCandidateShortcuts(page, t, narrow) {
   const beforeReset = await accountKeys();
   const resetStart = (await writes()).length;
   await t.click("reset");
-  await dialog.getByText("将『默认账号』的 10 项快捷键恢复为默认值？").waitFor();
+  await dialog.getByText("将『默认账号』的 11 项快捷键恢复为默认值？").waitFor();
   await t.error("settings.shortcuts", "恢复写入失败");
   await save.click();
   await error.getByText("恢复写入失败").waitFor();
@@ -954,7 +956,13 @@ async function verifyCandidateShortcuts(page, t, narrow) {
     console.log("通过：七页、输入开关、四种候选、符号分类、预览模式隔离、翻页播报、账号切换隔离、词库角标及账号管理");
 
     await t.click("page/keys");
+    await t.click("record/handwriting");
+    await page.keyboard.press("Control+Alt+H");
+    await t.click("submit");
+    await page.waitForFunction(() => settingsUi.getState().accounts[0].data.shortcuts.handwriting === "Ctrl + Alt + H");
     await t.click("record/symbols");
+    await page.keyboard.press("Control+Alt+H");
+    assert.match(await page.locator("#dialog-error").innerText(), /已用于『手写匹配』/);
     await page.keyboard.press("Control+Alt+R");
     assert.match(await page.locator("#dialog-error").innerText(), /已用于『生僻字模式』/);
     assert.equal(await t.action("submit").isDisabled(), true);

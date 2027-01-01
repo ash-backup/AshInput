@@ -84,7 +84,7 @@ impl StatusFrame {
         };
         match action {
             UiAction::ToggleLanguage | UiAction::TogglePunctuation | UiAction::ToggleWidth
-            | UiAction::ToggleScript | UiAction::ToggleRareCharacter | UiAction::Symbols => {
+            | UiAction::ToggleScript | UiAction::ToggleRareCharacter | UiAction::Handwriting | UiAction::Symbols => {
                 focus.input(KeyDispatch::status(action, self.version), Mode::Click)
             }
             UiAction::Settings => focus.request_status_settings(self.version),
@@ -644,7 +644,7 @@ unsafe extern "system" fn system_key_message(code: i32, wparam: WPARAM, lparam: 
 
 impl Activation {
     // Some hosts leave Ctrl+Alt messages in their queue without dispatching
-    // the letter to TSF. Handle paging, symbols and rare-character mode here.
+    // the letter to TSF. Handle paging, tool panels and rare-character mode here.
     fn system_key(&self, message: &MSG, focused: HWND) -> bool {
         let key = VIRTUAL_KEY(message.wParam.0 as u16);
         let same_editor = !focused.is_invalid() && message.hwnd == focused;
@@ -696,7 +696,7 @@ impl Activation {
             // Avoid loading the lexicon for an unrelated chord in an idle editor.
             let action = self.profiles().ok().and_then(|profiles| profiles.idle_profile(true).ok())
                 .and_then(|profile| Bindings::new(&profile.shortcuts).action(chord));
-            if !matches!(action, Some(UiAction::ToggleRareCharacter | UiAction::Symbols)) { return false; }
+            if !matches!(action, Some(UiAction::ToggleRareCharacter | UiAction::Handwriting | UiAction::Symbols)) { return false; }
         }
         let handled = focus.input(dispatch, Mode::SystemKey);
         if handled { self.system_alt.set(Some(message.hwnd)); }
@@ -1472,18 +1472,18 @@ impl Focus {
             }
         }
         let bound = key.chord.and_then(|chord| self.session.borrow().as_ref()?.bindings.action(chord));
-        let symbol_page = key.chord.and_then(|chord| {
-            if !matches!(panel_kind, Some(PanelKind::Symbols(_))) { return None; }
+        let panel_page = key.chord.and_then(|chord| {
+            if !matches!(panel_kind, Some(PanelKind::Symbols(_) | PanelKind::Handwriting)) { return None; }
             self.session.borrow().as_ref()?.bindings.page_key(chord)
         });
-        if mode == Mode::SystemKey && !matches!(bound, Some(UiAction::ToggleRareCharacter | UiAction::Symbols))
-            && symbol_page.is_none()
+        if mode == Mode::SystemKey && !matches!(bound, Some(UiAction::ToggleRareCharacter | UiAction::Handwriting | UiAction::Symbols))
+            && panel_page.is_none()
             && (bound.is_some() || tool_open
                 || !matches!(self.candidate_input(key.chord, None), Some((InputKey::PageUp | InputKey::PageDown, false)))) {
             return Ok(false);
         }
         if let Some(action) = key.ui.take().or(bound) {
-            let tool = matches!(action, UiAction::Accounts | UiAction::Symbols);
+            let tool = matches!(action, UiAction::Accounts | UiAction::Handwriting | UiAction::Symbols);
             if tool && owner.presenter.is_none() { return Ok(false); }
             if matches!(action, UiAction::ToggleSyllable | UiAction::CommitRaw) && key.frame.is_none() {
                 return Ok(false);
@@ -1510,11 +1510,11 @@ impl Focus {
             handled
         };
         if tool_open {
-            let paging = symbol_page.is_some();
+            let paging = panel_page.is_some();
             let page = if panel_kind == Some(PanelKind::Accounts) {
                 key.chord.and_then(Shortcut::panel_page_key)
             } else {
-                symbol_page
+                panel_page
             };
             let Some(key) = page.or(key.fallback) else {
                 return Ok(false);
@@ -1732,6 +1732,17 @@ impl Focus {
                 self.panel.take();
                 let paired = matches!(symbol.as_str(), "“”" | "‘’" | "《》" | "（）");
                 return self.engine_key(ec, selection, InputKey::Engine(KeyEvent::InsertSymbol(symbol.clone())), if paired { 1 } else { 0 });
+            }
+            UiAction::Handwriting => {
+                let open = self.panel.borrow().as_ref().is_some_and(|p| p.kind == PanelKind::Handwriting);
+                self.panel.replace((!open).then(|| Panel::new(PanelKind::Handwriting, Vec::new(), 0, 9)));
+                None
+            }
+            UiAction::Stroke(_) | UiAction::UndoStroke | UiAction::ClearStrokes => {
+                if !self.panel.borrow_mut().as_mut().is_some_and(|p| p.update_handwriting(&action)) {
+                    return Ok(false);
+                }
+                None
             }
             UiAction::Symbols | UiAction::SymbolCategory(_) => {
                 let category = match action { UiAction::SymbolCategory(category) => category, _ => SymbolCategory::Common };

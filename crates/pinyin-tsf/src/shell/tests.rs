@@ -7,6 +7,7 @@ fn shell_order_states_and_bindings_match_dispatch() {
     let keys = Shortcuts {
         toggle_language: Some("Ctrl + Alt + J".into()),
         rare_character: None,
+        handwriting: Some("Ctrl + Alt + H".into()),
         ..Shortcuts::default()
     };
     let bindings = Bindings::new(&keys);
@@ -39,6 +40,7 @@ fn shell_order_states_and_bindings_match_dispatch() {
             Some(Script),
             None,
             Some(Rare),
+            Some(Handwriting),
             Some(Symbols),
             Some(Pending),
             Some(Settings)

@@ -19,14 +19,15 @@ enum Button {
     Width,
     Script,
     Rare,
+    Handwriting,
     Symbols,
     Settings,
 }
 
 impl Button {
-    const ALL: [Self; 7] = [
+    const ALL: [Self; 8] = [
         Self::Language, Self::Punctuation, Self::Width, Self::Script,
-        Self::Rare, Self::Symbols, Self::Settings,
+        Self::Rare, Self::Handwriting, Self::Symbols, Self::Settings,
     ];
     const PADDING: i32 = 5;
     const WIDTH: i32 = 32;
@@ -53,6 +54,7 @@ impl Button {
             Self::Width => ServiceAction::ToggleWidth,
             Self::Script => ServiceAction::ToggleScript,
             Self::Rare => ServiceAction::ToggleRareCharacter,
+            Self::Handwriting => ServiceAction::Handwriting,
             Self::Symbols => ServiceAction::Symbols,
             Self::Settings => ServiceAction::Settings,
         }
@@ -65,6 +67,7 @@ impl Button {
             Self::Width => if modes.full_width { "全" } else { "半" },
             Self::Script => if modes.traditional { "繁" } else { "简" },
             Self::Rare => "生",
+            Self::Handwriting => "写",
             Self::Symbols => "符",
             Self::Settings => return None,
         })
@@ -82,6 +85,7 @@ impl Button {
             Self::Script => "当前简体，切换到繁体",
             Self::Rare if modes.rare => "退出生僻字模式",
             Self::Rare => "进入生僻字模式",
+            Self::Handwriting => "打开手写匹配面板",
             Self::Symbols => "打开符号面板",
             Self::Settings => SETTINGS_NAME,
         }
@@ -94,6 +98,7 @@ impl Button {
             Self::Width => &modes.shortcuts.toggle_width,
             Self::Script => &modes.shortcuts.toggle_script,
             Self::Rare => &modes.shortcuts.rare_character,
+            Self::Handwriting => &modes.shortcuts.handwriting,
             Self::Symbols => &modes.shortcuts.symbols,
             Self::Settings => return None,
         }

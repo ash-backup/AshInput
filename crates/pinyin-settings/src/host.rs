@@ -659,7 +659,7 @@ mod tests {
         let modified = json!({
             "toggle_language": null, "toggle_punctuation": "Alt + X",
             "toggle_script": "Ctrl + 2", "toggle_width": "Alt + W", "switch_account": "Ctrl + Shift + .",
-            "rare_character": "Alt + Shift + 7", "symbols": "Ctrl + Alt + J",
+            "rare_character": "Alt + Shift + 7", "symbols": "Ctrl + Alt + J", "handwriting": "Ctrl + Alt + H",
             "candidate_page_up": "PageDown", "candidate_page_down": "PageUp",
             "dismiss_association": null,
         });
@@ -675,6 +675,7 @@ mod tests {
         assert_eq!(serde_json::to_value(&before.account(work).unwrap().data.shortcuts).unwrap(), modified);
         let slots_before = fixture.slots();
         for (patch, names) in [
+            (json!({"handwriting": "Ctrl + Alt + J"}), &["手写匹配", "符号面板"][..]),
             (json!({"candidate_page_up": "PageUp"}), &["上一页", "下一页"][..]),
             (json!({"dismiss_association": "Ctrl + Alt + J"}), &["拒绝联想", "符号面板"][..]),
             (json!({"candidate_page_up": "Space"}), &["上一页", "Space"][..]),

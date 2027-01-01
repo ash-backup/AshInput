@@ -78,7 +78,7 @@
     toggle_language: "切换中英文", toggle_punctuation: "切换中英文标点",
     toggle_script: "切换简繁体", toggle_width: "切换半角／全角",
     switch_account: "快速切换账号",
-    rare_character: "生僻字模式", symbols: "符号面板",
+    rare_character: "生僻字模式", symbols: "符号面板", handwriting: "手写匹配",
   };
   const candidateShortcuts = {
     candidate_page_up: { title: "上一页", detail: "显示上一页候选", defaultKey: "PageUp" },
@@ -100,7 +100,7 @@
   };
   const defaultShortcuts = {
     toggle_language: "Shift", toggle_punctuation: "Ctrl + .", toggle_script: "Ctrl + Shift + F",
-    toggle_width: null, switch_account: "Ctrl + Alt + Q", rare_character: "Ctrl + Alt + R", symbols: "Ctrl + Alt + S",
+    toggle_width: null, switch_account: "Ctrl + Alt + Q", rare_character: "Ctrl + Alt + R", symbols: "Ctrl + Alt + S", handwriting: null,
     ...Object.fromEntries(Object.entries(candidateShortcuts).map(([key, { defaultKey }]) => [key, defaultKey])),
   };
   const sections = {

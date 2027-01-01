@@ -1025,6 +1025,54 @@ fn msctf_status_window_syncs_click_shortcut_and_language_bar() -> Result<()> {
 }
 
 #[test]
+fn msctf_handwriting_refreshes_without_writes_then_commits_once() -> Result<()> {
+    with_profile_host(|focus, text, window, _| {
+        let owner = focus.owner.upgrade().unwrap();
+        owner.status_test_host.set(Some(HWND(1_usize as _)));
+        focus.layout(true);
+        assert!(pump_until(|| window.2.borrow().is_some()));
+        let status = window.2.borrow().as_ref().unwrap().clone();
+        assert!(status.action(UiAction::Handwriting));
+        let frame = || window.0.borrow().as_ref().unwrap().clone();
+        let wait = |n, first: Option<&str>| {
+            assert!(pump_until(|| window
+                .0
+                .borrow()
+                .as_ref()
+                .and_then(|f| f.panel.as_ref())
+                .is_some_and(|p| p.kind == PanelKind::Handwriting
+                    && p.strokes.len() == n
+                    && p.rows.first().map(|r| r.0.as_str()) == first)));
+        };
+        wait(0, None);
+        crate::candidate_window::tests::draw_horizontal_stroke(frame());
+        wait(1, Some("一"));
+        let one = frame();
+        assert!(one.action(UiAction::Stroke(vec![(128, 20), (128, 230)])));
+        wait(2, Some("十"));
+        assert!(!one.select(0));
+        assert!(focus.input(InputKey::Engine(KeyEvent::Backspace), Mode::Key));
+        wait(1, Some("一"));
+        assert!(frame().action(UiAction::ClearStrokes));
+        wait(0, None);
+        assert_eq!(text.writes.get(), 0);
+        assert!(focus.input(InputKey::Engine(KeyEvent::Escape), Mode::Key));
+        assert!(focus.panel.borrow().is_none());
+
+        assert!(focus.input(KeyDispatch::ui(UiAction::Handwriting), Mode::Key));
+        wait(0, None);
+        assert!(frame().action(UiAction::Stroke(vec![(10, 100), (185, 100)])));
+        wait(1, Some("一"));
+        let native = crate::candidate_window::CandidateWindow::new();
+        native.show(frame());
+        assert!(native.native_click(UiAction::Select(0)));
+        assert!(pump_until(|| text.value() == "一"));
+        assert_eq!(text.writes.get(), 1);
+        assert!(focus.panel.borrow().is_none());
+    })
+}
+
+#[test]
 fn msctf_status_window_opens_rare_mode_and_inserts_symbols() -> Result<()> {
     with_profile_host(|focus, text, window, _| {
         let owner = focus.owner.upgrade().unwrap();
@@ -2780,7 +2828,7 @@ fn msctf_notepad_system_chord_pages_and_leaves_unbound_keys_to_the_host() -> Res
 }
 
 #[test]
-fn msctf_system_symbols_shortcut_uses_the_active_binding() -> Result<()> {
+fn msctf_system_symbols_and_handwriting_shortcuts_use_the_active_binding() -> Result<()> {
     with_profile_host(|focus, text, window, store| {
         let owner = focus.owner.upgrade().unwrap();
         let editor = HWND(1usize as _);
@@ -2800,10 +2848,16 @@ fn msctf_system_symbols_shortcut_uses_the_active_binding() -> Result<()> {
         open(VK_S);
         store.update_profile(store.snapshot().unwrap().current, |data| {
             data.shortcuts.symbols = Some("Ctrl + Alt + J".into());
+            data.shortcuts.handwriting = Some("Ctrl + Alt + H".into());
             Ok(())
         }).unwrap();
         assert!(!key(WM_SYSKEYDOWN, VK_S));
         open(VK_J);
+        assert!(key(WM_SYSKEYDOWN, VK_H));
+        assert!(focus.panel.borrow().as_ref().is_some_and(|p| p.kind == PanelKind::Handwriting));
+        assert!(key(WM_SYSKEYUP, VK_H));
+        assert!(key(WM_SYSKEYUP, VK_MENU));
+        assert!(focus.input(InputKey::Engine(KeyEvent::Escape), Mode::Key));
         assert_eq!(text.writes.get(), 0);
         direct_keyboard(&[], false);
     })

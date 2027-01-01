@@ -46,6 +46,9 @@ enum UiAction {
     PageUp,
     PageDown,
     Category(SymbolCategory),
+    UndoStroke,
+    ClearStrokes,
+    Dismiss,
 }
 
 impl UiAction {
@@ -59,6 +62,9 @@ impl UiAction {
             Self::Menu => ServiceAction::Menu,
             Self::PageUp => ServiceAction::PageUp,
             Self::PageDown => ServiceAction::PageDown,
+            Self::UndoStroke => ServiceAction::UndoStroke,
+            Self::ClearStrokes => ServiceAction::ClearStrokes,
+            Self::Dismiss => ServiceAction::Dismiss,
             Self::Category(category) => ServiceAction::SymbolCategory(category),
         }
     }
@@ -227,7 +233,24 @@ struct Scene {
 
 struct Press {
     scene: Rc<Scene>,
-    target: Target,
+    target: Option<Target>,
+    ink: pinyin_handwriting::Stroke,
+}
+
+impl Press {
+    fn sample(&mut self, point: POINT) -> bool {
+        let Some(pad) = self.scene.layout.pad.filter(|_| self.target.is_none()) else {
+            return false;
+        };
+        let side = pad.right - pad.left - 1;
+        let normalize = |v: i32| ((v.clamp(0, side) * 255 + side / 2) / side) as u8;
+        let sample = (normalize(point.x - pad.left), normalize(point.y - pad.top));
+        if self.ink.len() >= 512 || self.ink.last() == Some(&sample) {
+            return false;
+        }
+        self.ink.push(sample);
+        true
+    }
 }
 
 struct Notification {
@@ -553,12 +576,13 @@ impl Core {
     }
 
     fn draw_frame(&self) -> bool {
-        let (scene, hover, press) = {
+        let (scene, hover, press, ink) = {
             let state = self.state.borrow();
             (
                 state.scene.clone(),
                 state.hover,
-                state.press.as_ref().map(|press| press.target),
+                state.press.as_ref().and_then(|press| press.target),
+                state.press.as_ref().map(|press| press.ink.clone()).unwrap_or_default(),
             )
         };
         let Some(scene) = scene else { return false };
@@ -577,7 +601,12 @@ impl Core {
             (11, true),
             &scene.fonts,
             &palette,
-            |canvas| canvas.candidates(&scene.layout, &palette, hover, press),
+            |canvas| {
+                canvas.candidates(&scene.layout, &palette, hover, press);
+                if let (Some(pad), Some(panel)) = (scene.layout.pad, &scene.frame.presentation.panel) {
+                    canvas.handwriting(pad, &palette, &panel.strokes, &ink);
+                }
+            },
         ) {
             if !unsafe { IsWindowVisible(hwnd).as_bool() } {
                 show_window(hwnd);
@@ -831,10 +860,15 @@ impl Core {
         let Some(scene) = state.scene.clone() else {
             return;
         };
-        let Some(target) = scene.layout.hit(point) else {
-            return;
-        };
-        state.press = Some(Press { scene, target });
+        let target = scene.layout.hit(point);
+        let mut press = Press { scene, target, ink: Vec::new() };
+        if target.is_none() {
+            if !press.scene.layout.pad.is_some_and(|pad| layout::contains(pad, point)) {
+                return;
+            }
+            press.sample(point);
+        }
+        state.press = Some(press);
         state.hover = None;
         drop(state);
         self.restart_tooltip();
@@ -854,16 +888,15 @@ impl Core {
             let mut state = self.state.borrow_mut();
             (state.press.take(), state.latest.clone())
         };
-        let Some(press) = press else { return };
+        let Some(mut press) = press else { return };
         let _ = unsafe { KillTimer(Some(self.hwnd.get()), CAPTURE_TIMER) };
         release(self.hwnd.get());
-        if point.and_then(|point| press.scene.layout.hit(point)) == Some(press.target) {
-            let frame = &press.scene.frame;
-            if latest
-                .as_ref()
-                .is_some_and(|latest| latest.tsf.version() == frame.tsf.version())
-            {
-                match press.target {
+        if latest.as_ref().is_some_and(|latest| latest.tsf.version() == press.scene.frame.tsf.version()) {
+            if let Some(target) = press.target.filter(|&target| {
+                point.and_then(|point| press.scene.layout.hit(point)) == Some(target)
+            }) {
+                let frame = &press.scene.frame;
+                match target {
                     Target::Candidate(index) => {
                         frame.tsf.select(index);
                     }
@@ -873,6 +906,9 @@ impl Core {
                         }
                     }
                 }
+            } else if !press.ink.is_empty() {
+                if let Some(point) = point { press.sample(point); }
+                press.scene.frame.tsf.action(ServiceAction::Stroke(press.ink));
             }
         }
         self.refresh(true);
@@ -890,9 +926,15 @@ impl Core {
         if self.spelling_refresh_queued.get() {
             return;
         }
-        let target = point
-            .and_then(|point| self.client_point(point))
-            .and_then(|point| self.state.borrow().scene.as_ref()?.layout.hit(point));
+        let point = point.and_then(|point| self.client_point(point));
+        if self.state.borrow().press.as_ref().is_some_and(|p| p.target.is_none()) {
+            let changed = point.is_some_and(|point| {
+                self.state.borrow_mut().press.as_mut().is_some_and(|p| p.sample(point))
+            });
+            if changed { self.draw_frame(); }
+            return;
+        }
+        let target = point.and_then(|point| self.state.borrow().scene.as_ref()?.layout.hit(point));
         let mut state = self.state.borrow_mut();
         if state.hover == target {
             return;

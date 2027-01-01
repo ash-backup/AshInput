@@ -31,6 +31,7 @@ pub enum InputKey {
 pub(crate) enum UiAction {
     Select(usize), PageUp, PageDown, ToggleLanguage, TogglePunctuation, ToggleScript, ToggleWidth,
     ToggleSyllable, CommitRaw,
+    Handwriting, Stroke(pinyin_handwriting::Stroke), UndoStroke, ClearStrokes,
     ToggleRareCharacter, Symbols, SymbolCategory(SymbolCategory), InsertSymbol(String),
     Accounts, SwitchAccount(AccountId), Menu, Settings, Dismiss,
 }
@@ -56,11 +57,12 @@ impl SymbolCategory {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum PanelKind { Symbols(SymbolCategory), Accounts }
+pub(crate) enum PanelKind { Symbols(SymbolCategory), Accounts, Handwriting }
 
 #[derive(Clone)]
 pub(crate) struct Panel {
     pub kind: PanelKind,
+    pub strokes: std::rc::Rc<Vec<pinyin_handwriting::Stroke>>,
     pub rows: Vec<(String, UiAction)>,
     pub selection: usize,
     pub capacity: usize,
@@ -68,7 +70,24 @@ pub(crate) struct Panel {
 
 impl Panel {
     pub fn new(kind: PanelKind, rows: Vec<(String, UiAction)>, selection: usize, capacity: usize) -> Self {
-        Self { kind, rows, selection, capacity }
+        Self { kind, rows, selection, capacity, strokes: Default::default() }
+    }
+
+    pub fn update_handwriting(&mut self, action: &UiAction) -> bool {
+        if self.kind != PanelKind::Handwriting { return false; }
+        let strokes = std::rc::Rc::make_mut(&mut self.strokes);
+        match action {
+            UiAction::Stroke(points) if !points.is_empty() && strokes.len() < pinyin_handwriting::MAX_STROKES => {
+                strokes.push(points.clone());
+            }
+            UiAction::UndoStroke => { strokes.pop(); }
+            UiAction::ClearStrokes => strokes.clear(),
+            _ => return false,
+        }
+        self.selection = 0;
+        self.rows = pinyin_handwriting::recognize(strokes, self.capacity * 3).into_iter()
+            .map(|ch| (ch.to_string(), UiAction::InsertSymbol(ch.to_string()))).collect();
+        true
     }
 
     pub fn range(&self) -> std::ops::Range<usize> {
@@ -83,6 +102,10 @@ impl Panel {
     pub fn key(&mut self, key: &InputKey, probe: bool) -> (bool, Option<UiAction>) {
         use InputKey::*;
         let page = self.range();
+        if matches!(key, Engine(KeyEvent::Escape)) { return (true, Some(UiAction::Dismiss)); }
+        if self.kind == PanelKind::Handwriting && matches!(key, Engine(KeyEvent::Backspace)) {
+            return (true, Some(UiAction::UndoStroke));
+        }
         if page.is_empty() { return (false, None); }
         let selection = match *key {
             Up if self.kind == PanelKind::Accounts => self.selection.saturating_sub(1),
@@ -98,7 +121,6 @@ impl Panel {
                 else { return (true, self.choose(index)); }
             }
             Engine(KeyEvent::Enter | KeyEvent::Space) => return (true, self.choose(self.selection)),
-            Engine(KeyEvent::Escape) => return (true, Some(UiAction::Dismiss)),
             _ => return (false, None),
         };
         if !probe { self.selection = selection; }

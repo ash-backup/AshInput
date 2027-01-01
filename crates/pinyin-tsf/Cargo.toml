@@ -8,6 +8,7 @@ edition = "2021"
 crate-type = ["cdylib"]
 
 [dependencies]
+pinyin-handwriting = { path = "../pinyin-handwriting" }
 pinyin-engine = { path = "../pinyin-engine" }
 pinyin-profiles = { path = "../pinyin-profiles" }
 unicode-segmentation = "1"

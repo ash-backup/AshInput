@@ -282,6 +282,64 @@ impl Canvas<'_> {
         );
     }
 
+    pub fn handwriting(
+        &self,
+        pad: RECT,
+        palette: &Palette,
+        strokes: &[pinyin_handwriting::Stroke],
+        current: &pinyin_handwriting::Stroke,
+    ) {
+        let px = |dip| self.scale.px(dip).max(1);
+        let side = pad.right - pad.left;
+        let edge = px(1);
+        self.fill(pad, palette.outline, px(7));
+        self.fill(
+            rect(
+                pad.left + edge,
+                pad.top + edge,
+                side - 2 * edge,
+                side - 2 * edge,
+            ),
+            palette.card,
+            px(6),
+        );
+        let guide = OwnedObject(unsafe { CreatePen(PS_DOT, 1, palette.outline.gdi()) }.into());
+        let origin = offset(pad, self.inset, self.inset);
+        {
+            let _selected = Selected::new(self.dc, guide.0);
+            let line = |x, y, end_x, end_y| unsafe {
+                let _ = MoveToEx(self.dc, origin.left + x, origin.top + y, None);
+                let _ = LineTo(self.dc, origin.left + end_x, origin.top + end_y);
+            };
+            line(0, side / 2, side, side / 2);
+            line(side / 2, 0, side / 2, side);
+            line(edge, edge, side - edge, side - edge);
+            line(edge, side - edge, side - edge, edge);
+        }
+        let pen = OwnedObject(unsafe { CreatePen(PS_SOLID, px(3), palette.text.gdi()) }.into());
+        let _selected = Selected::new(self.dc, pen.0);
+        let position = |v: u8| (i32::from(v) * (side - 1) + 127) / 255;
+        for stroke in strokes.iter().chain([current]) {
+            let points: Vec<_> = stroke
+                .iter()
+                .map(|&(x, y)| POINT {
+                    x: origin.left + position(x),
+                    y: origin.top + position(y),
+                })
+                .collect();
+            if let [dot] = points.as_slice() {
+                let r = px(2);
+                self.fill(
+                    rect(dot.x - self.inset - r, dot.y - self.inset - r, r * 2, r * 2),
+                    palette.text,
+                    r,
+                );
+            } else if points.len() > 1 {
+                let _ = unsafe { Polyline(self.dc, &points) };
+            }
+        }
+    }
+
     pub fn candidates(
         &self,
         layout: &Layout,

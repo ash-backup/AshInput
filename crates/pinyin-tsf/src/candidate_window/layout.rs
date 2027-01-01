@@ -103,6 +103,7 @@ pub(super) struct Button {
 pub(super) struct Layout {
     pub size: SIZE,
     valid_height: (i32, i32),
+    pub pad: Option<RECT>,
     pub raw: Option<Row>,
     pub rows: Vec<Row>,
     pub buttons: Vec<Button>,
@@ -588,6 +589,9 @@ pub(super) fn build(
     let scale = place.scale;
     let px = |dip| scale.px(dip);
     let panel = presentation.panel.as_ref();
+    if let Some(panel) = panel.filter(|panel| panel.kind == PanelKind::Handwriting) {
+        return handwriting(panel, presentation, place);
+    }
     let show_raw = panel.is_none() && !view.rare_active && !view.preedit.raw.is_empty();
     let raw_height = if show_raw { px(32) } else { 0 };
     let body_top = px(52) + raw_height;
@@ -913,6 +917,7 @@ pub(super) fn build(
             cy: height,
         },
         valid_height: (minimum_height + raw_height, maximum_height + raw_height),
+        pad: None,
         raw,
         rows,
         buttons,
@@ -922,6 +927,169 @@ pub(super) fn build(
         caret,
         divider: rect(px(10), px(43), width - 2 * px(10), px(1)),
         empty,
+    })
+}
+
+// Keep the writing square fixed while the candidate count changes.
+fn handwriting(panel: &super::Panel, presentation: &Presentation, place: &Placement) -> Fit {
+    let px = |dip| place.scale.px(dip);
+    let margin = px(12);
+    let grid = px(180);
+    let top = px(52);
+    // At high DPI the caret may split the work area into two short halves.
+    // Let origin() clamp the panel over the caret if neither side can fit it.
+    let (work_top, _, _, work_bottom) = place.sides();
+    let minimum = top + px(150) + margin;
+    let available = place.height().max(minimum.min(work_bottom - work_top));
+    let side = px(244)
+        .min(available - top - margin)
+        .min(place.width() - grid - margin * 3);
+    if side < px(150) {
+        return Fit::Unavailable;
+    }
+    let pad = rect(margin, top, side, side);
+    let left = pad.right + margin;
+    let width = left + grid + margin;
+    let height = pad.bottom + margin;
+    let page = panel.range();
+    let count = panel.strokes.len();
+    let shortcuts = &presentation.modes.shortcuts;
+    let mut buttons = vec![
+        button(
+            UiAction::UndoStroke,
+            "撤销",
+            "撤销上一笔",
+            Some("Backspace".into()),
+            rect(width - px(158), px(7), px(48), px(28)),
+            count > 0,
+        ),
+        button(
+            UiAction::ClearStrokes,
+            "清空",
+            "清空笔迹",
+            None,
+            rect(width - px(108), px(7), px(48), px(28)),
+            count > 0,
+        ),
+        button(
+            UiAction::Dismiss,
+            "关闭",
+            "关闭手写面板",
+            Some("Esc".into()),
+            rect(width - px(58), px(7), px(48), px(28)),
+            true,
+        ),
+    ];
+    let footer = pad.bottom - px(31);
+    let hint = if panel.rows.is_empty() {
+        match count {
+            0 => "按住鼠标左键书写",
+            pinyin_handwriting::MAX_STROKES => "已达笔数上限，请重写",
+            _ => "未匹配，请撤销或重写",
+        }
+        .to_owned()
+    } else {
+        buttons.extend([
+            button(
+                UiAction::PageUp,
+                "‹",
+                "上一页",
+                shortcuts.candidate_page_up.clone(),
+                rect(left, footer, px(46), px(30)),
+                page.start > 0,
+            ),
+            button(
+                UiAction::PageDown,
+                "›",
+                "下一页",
+                shortcuts.candidate_page_down.clone(),
+                rect(left + grid - px(46), footer, px(46), px(30)),
+                page.end < panel.rows.len(),
+            ),
+        ]);
+        format!(
+            "{} / {}",
+            page.start / panel.capacity + 1,
+            panel.rows.len().div_ceil(panel.capacity)
+        )
+    };
+    let cell_w = grid / 3;
+    let cell_h = (footer - top - px(3)) / 3;
+    let rows = page
+        .enumerate()
+        .map(|(i, index)| {
+            let name = panel.rows[index].0.clone();
+            let number = (i + 1).to_string();
+            let bounds = rect(
+                left + (i % 3) as i32 * cell_w,
+                top + (i / 3) as i32 * cell_h,
+                cell_w - px(2),
+                cell_h - px(2),
+            );
+            Row {
+                item: Item {
+                    target: Target::Candidate(index),
+                    bounds,
+                    enabled: true,
+                    name: name.clone(),
+                    shortcut: Some(number.clone()),
+                },
+                selected: index == panel.selection,
+                text: vec![
+                    Text {
+                        font: Font::Number,
+                        value: number,
+                        bounds: rect(0, 0, px(17), cell_h),
+                        center: true,
+                        secondary: true,
+                    },
+                    Text {
+                        font: Font::Candidate,
+                        value: name,
+                        bounds: rect(px(12), 0, cell_w - px(15), cell_h),
+                        center: true,
+                        secondary: false,
+                    },
+                ],
+            }
+        })
+        .collect();
+    Fit::Draw(Layout {
+        size: SIZE {
+            cx: width,
+            cy: height,
+        },
+        valid_height: if height == minimum {
+            (0, minimum)
+        } else {
+            (height, i32::MAX)
+        },
+        pad: Some(pad),
+        raw: None,
+        rows,
+        buttons,
+        header: Text {
+            value: format!("手写匹配 · {count} 笔"),
+            font: Font::Header,
+            bounds: rect(margin, px(7), width - px(175), px(28)),
+            center: false,
+            secondary: false,
+        },
+        header_scroll: 0,
+        underline: None,
+        caret: None,
+        divider: rect(margin, px(42), width - 2 * margin, px(1)),
+        empty: Some(Text {
+            value: hint,
+            font: Font::Detail,
+            center: true,
+            secondary: true,
+            bounds: if panel.rows.is_empty() {
+                rect(left, top, grid, side)
+            } else {
+                rect(left + px(46), footer, grid - px(92), px(30))
+            },
+        }),
     })
 }
 

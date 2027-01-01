@@ -1,0 +1,5 @@
+[package]
+name = "pinyin-handwriting"
+version.workspace = true
+license = "LGPL-3.0-only"
+edition = "2021"

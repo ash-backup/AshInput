@@ -16,6 +16,40 @@ pub(crate) fn item_point(hwnd: HWND, origin: POINT, bounds: RECT) -> LPARAM {
     LPARAM(((u32::from(point.y as u16) << 16) | u32::from(point.x as u16)) as isize)
 }
 
+pub(crate) fn draw_horizontal_stroke(frame: CandidateFrame) {
+    let window = CandidateWindow {
+        core: Rc::default(),
+    };
+    let focus = unsafe { GetFocus() };
+    window.show(frame);
+    let hwnd = window.core.hwnd.get();
+    let scene = window.core.state.borrow().scene.clone().unwrap();
+    let pad = scene.layout.pad.unwrap();
+    let at = |x| {
+        item_point(
+            hwnd,
+            scene.origin,
+            layout::rect(
+                pad.left + (pad.right - pad.left) * x / 10,
+                (pad.top + pad.bottom) / 2,
+                0,
+                0,
+            ),
+        )
+    };
+    unsafe {
+        SendMessageW(hwnd, WM_LBUTTONDOWN, None, Some(at(1)));
+        SendMessageW(hwnd, WM_MOUSEMOVE, None, Some(at(5)));
+        assert_eq!(
+            window.core.state.borrow().press.as_ref().unwrap().ink.len(),
+            2
+        );
+        SendMessageW(hwnd, WM_LBUTTONUP, None, Some(at(9)));
+    }
+    assert!(window.core.state.borrow().press.is_none());
+    assert_eq!(unsafe { GetFocus() }, focus);
+}
+
 pub(crate) fn exercise_hwnd(mut frame: CandidateFrame, update: impl FnOnce() -> CandidateFrame) {
     let focus_host = unsafe {
         CreateWindowExW(
@@ -241,7 +275,7 @@ pub(crate) fn exercise_hwnd(mut frame: CandidateFrame, update: impl FnOnce() -> 
         let state = window.core.state.borrow();
         assert_eq!(state.hover, Some(other.item.target));
         let frozen = state.press.as_ref().unwrap();
-        assert_eq!(frozen.target, row.item.target);
+        assert_eq!(frozen.target, Some(row.item.target));
         assert_eq!(frozen.scene.frame.tsf.view.highlight, frame.view.highlight);
     }
     unsafe { SendMessageW(hwnd, WM_LBUTTONUP, Some(WPARAM(0)), Some(other_point)) };
@@ -505,6 +539,55 @@ fn candidate_window_layout_scales_flips_and_keeps_absolute_page_indices() {
     assert_page_buttons(&presentation, None, None);
     presentation.modes.shortcuts.candidate_page_down = Some("Ctrl + J".into());
     assert_page_buttons(&presentation, None, Some("Ctrl + J"));
+}
+
+#[test]
+fn handwriting_fits_short_work_area_and_keeps_pad_stable_across_pages() {
+    let place = Placement {
+        anchor: layout::rect(1330, 340, 0, 40),
+        work: layout::rect(0, 0, 1366, 720),
+        scale: Scale(192),
+    };
+    let view = CandidateView {
+        preedit: Preedit::default(),
+        labels: Vec::new(),
+        rare_active: false,
+        page_size: 5,
+        page_start: 0,
+        highlight: None,
+        revision: 1,
+    };
+    let fonts = Fonts::new(place.scale, 18).unwrap();
+    let mut presentation = Presentation {
+        action: Some(Rc::new(|_| true)),
+        panel: Some(Panel::new(
+            crate::session::PanelKind::Handwriting,
+            Vec::new(),
+            0,
+            9,
+        )),
+        ..Presentation::default()
+    };
+    let build = |presentation: &Presentation| {
+        let Fit::Draw(scene) = layout::build(&view, presentation, &fonts, &place) else {
+            panic!("the handwriting panel must fit even when the caret is centered");
+        };
+        let origin = place.origin(scene.size);
+        assert!(origin.x >= 0 && origin.x + scene.size.cx <= place.work.right);
+        assert!(origin.y >= 0 && origin.y + scene.size.cy <= place.work.bottom);
+        assert!(scene.fits_height(place.height()));
+        scene
+    };
+    let empty = build(&presentation);
+    let panel = presentation.panel.as_mut().unwrap();
+    panel.rows = (0..10)
+        .map(|_| ("彧".into(), ServiceAction::InsertSymbol("彧".into())))
+        .collect();
+    panel.selection = 9;
+    let second = build(&presentation);
+    assert_eq!(empty.pad.unwrap(), second.pad.unwrap());
+    assert_eq!(second.rows.len(), 1);
+    assert_eq!(second.rows[0].item.target, Target::Candidate(9));
 }
 
 #[test]

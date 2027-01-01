@@ -22,6 +22,7 @@ pub(crate) enum Action {
     Punctuation,
     Script,
     Rare,
+    Handwriting,
     Symbols,
     Pending,
     Settings,
@@ -35,6 +36,7 @@ impl Action {
             Self::Punctuation => Some(UiAction::TogglePunctuation),
             Self::Script => Some(UiAction::ToggleScript),
             Self::Rare => Some(UiAction::ToggleRareCharacter),
+            Self::Handwriting => Some(UiAction::Handwriting),
             Self::Symbols => Some(UiAction::Symbols),
             _ => None,
         }
@@ -133,6 +135,7 @@ impl MenuState {
             ),
             Row::Separator,
             item(Rare, "生僻字".into(), modes.rare.then_some("")),
+            item(Handwriting, "手写匹配".into(), None),
             item(Symbols, "符号面板".into(), None),
         ];
         if !self.editable {

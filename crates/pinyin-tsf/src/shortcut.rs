@@ -5,7 +5,7 @@ use crate::session::{InputKey, UiAction};
 
 #[derive(Clone)]
 pub(crate) struct Bindings {
-    actions: [(Option<Shortcut>, UiAction); 7],
+    actions: [(Option<Shortcut>, UiAction); 8],
     page_up: Option<Shortcut>,
     page_down: Option<Shortcut>,
     dismiss_association: Option<Shortcut>,
@@ -23,6 +23,7 @@ impl Bindings {
                 (&settings.switch_account, UiAction::Accounts),
                 (&settings.rare_character, UiAction::ToggleRareCharacter),
                 (&settings.symbols, UiAction::Symbols),
+                (&settings.handwriting, UiAction::Handwriting),
             ].map(|(binding, action)| (parse(binding), action)),
             page_up: parse(&settings.candidate_page_up),
             page_down: parse(&settings.candidate_page_down),

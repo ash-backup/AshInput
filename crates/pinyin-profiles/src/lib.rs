@@ -245,6 +245,8 @@ pub struct Shortcuts {
     pub rare_character: Option<String>,
     #[serde(deserialize_with = "serde::Deserialize::deserialize")]
     pub symbols: Option<String>,
+    #[serde(default)]
+    pub handwriting: Option<String>,
     #[serde(default = "Shortcuts::default_candidate_page_up")]
     pub candidate_page_up: Option<String>,
     #[serde(default = "Shortcuts::default_candidate_page_down")]
@@ -277,6 +279,7 @@ impl Shortcuts {
             ("switch_account", &self.switch_account, legacy),
             ("rare_character", &self.rare_character, legacy),
             ("symbols", &self.symbols, legacy),
+            ("handwriting", &self.handwriting, legacy),
             ("candidate_page_up", &self.candidate_page_up, paging),
             ("candidate_page_down", &self.candidate_page_down, paging),
             ("dismiss_association", &self.dismiss_association, &["Space"][..]),
@@ -306,6 +309,7 @@ impl Default for Shortcuts {
             switch_account: Some("Ctrl + Alt + Q".into()),
             rare_character: Some("Ctrl + Alt + R".into()),
             symbols: Some("Ctrl + Alt + S".into()),
+            handwriting: None,
             candidate_page_up: Self::default_candidate_page_up(),
             candidate_page_down: Self::default_candidate_page_down(),
             dismiss_association: Self::default_dismiss_association(),
@@ -1379,7 +1383,7 @@ mod tests {
         let bytes = store.export_account(id, ExportSections::default()).unwrap();
         let mut export: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
         assert_eq!(export["version"], VERSION);
-        assert_eq!(export["shortcuts"].as_object().unwrap().len(), 10);
+        assert_eq!(export["shortcuts"].as_object().unwrap().len(), 11);
         assert_eq!(export["shortcuts"]["candidate_page_up"], serde_json::Value::Null);
         assert_eq!(export["shortcuts"]["candidate_page_down"], "PageUp");
         assert_eq!(export["shortcuts"]["dismiss_association"], serde_json::Value::Null);

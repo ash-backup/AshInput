@@ -19,6 +19,8 @@ $data = @(
     'LICENSE',
     'data/lexicon.tsv', 'data/README.md', 'data/CC-BY-SA-4.0.txt', 'data/Apache-2.0.txt',
     'data/english/words.tsv', 'data/english/README.md', 'data/english/LICENSE-CC-BY-SA-4.0.txt',
+    'data/handwriting/mmah.bin', 'data/handwriting/README.md',
+    'data/handwriting/LICENSE-APL.txt', 'data/handwriting/LICENSE-LGPL.txt',
     'data/rare/components.tsv', 'data/rare/README.md', 'data/rare/manifest.json',
     'data/rare/LICENSE-Apache-2.0.txt', 'data/rare/LICENSE-Unicode.txt'
 )

@@ -337,6 +337,7 @@ fn shortcut_label(action: &str) -> &str {
         "switch_account" => "快速切换账号",
         "rare_character" => "生僻字模式",
         "symbols" => "符号面板",
+        "handwriting" => "手写匹配",
         "candidate_page_up" => "上一页",
         "candidate_page_down" => "下一页",
         "dismiss_association" => "拒绝联想",
@@ -404,7 +405,7 @@ mod tests {
         let mut expected = json!({
             "toggle_language": null, "toggle_punctuation": "Alt + X",
             "toggle_script": "Ctrl + 2", "toggle_width": "Alt + W", "switch_account": "Ctrl + Shift + .",
-            "rare_character": "Alt + Shift + 7", "symbols": "Ctrl + Alt + J",
+            "rare_character": "Alt + Shift + 7", "symbols": "Ctrl + Alt + J", "handwriting": "Ctrl + Alt + H",
             "candidate_page_up": "Alt + Shift + .", "candidate_page_down": "PageUp",
             "dismiss_association": null,
         });
@@ -438,6 +439,7 @@ mod tests {
             "switch_account",
             "rare_character",
             "symbols",
+            "handwriting",
             "dismiss_association",
         ] {
             for key in ["-", "=", ",", ".", "ArrowLeft", "ArrowRight"] {
@@ -511,7 +513,7 @@ mod tests {
             json!({
                 "account_id": source,
                 "patch": {
-                    "toggle_language": null, "toggle_width": "Ctrl + W", "symbols": "Shift",
+                    "toggle_language": null, "toggle_width": "Ctrl + W", "symbols": "Shift", "handwriting": "Ctrl + Alt + H",
                     "candidate_page_up": null, "candidate_page_down": ".", "dismiss_association": null,
                 },
             }),
@@ -527,7 +529,7 @@ mod tests {
         let read_export = || serde_json::from_slice::<Value>(&fs::read(&path).unwrap()).unwrap();
         let mut export = read_export();
         assert_eq!(&export["shortcuts"], expected);
-        assert_eq!(export["shortcuts"].as_object().unwrap().len(), 10);
+        assert_eq!(export["shortcuts"].as_object().unwrap().len(), 11);
         assert!(export["shortcuts"]["candidate_page_up"].is_null());
         assert_eq!(export["shortcuts"]["candidate_page_down"], ".");
         assert!(export["shortcuts"]["dismiss_association"].is_null());
@@ -543,6 +545,7 @@ mod tests {
             "candidate_page_down",
             "dismiss_association",
             "toggle_width",
+            "handwriting",
         ] {
             assert!(fields.remove(key).is_some());
         }
@@ -555,6 +558,7 @@ mod tests {
         legacy_expected["candidate_page_down"] = json!("PageDown");
         legacy_expected["dismiss_association"] = json!("Space");
         legacy_expected["toggle_width"] = Value::Null;
+        legacy_expected["handwriting"] = Value::Null;
         assert_eq!(shortcuts_for(&imported, legacy_id), &legacy_expected);
 
         for (id, shortcuts) in [(imported_id, expected), (legacy_id, &legacy_expected)] {
